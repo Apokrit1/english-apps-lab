@@ -1,5 +1,176 @@
 const themes=["Όλες","Προφορά","Σχολικά βιβλία","Διαθεματικά","Γραμματική","Λέξεις και ορθογραφία","Μικρές τάξεις","Για εκπαιδευτικούς"]
 const apps=[["Sounds English to Me · Professional",1,"Ακουστική διάκριση ήχων της βρετανικής προφοράς, με 14 ενότητες και συνθετικές φωνές.","https://apokrit1.github.io/sounds-english-studio/",0],["Αγγλικά Ε΄ Δημοτικού",2,"Διαδραστικό σχολικό βιβλίο με ιστορίες, λεξιλόγιο, ακρόαση και εξάσκηση.","https://apokrit1.github.io/coursebook-fifth-grade-english/",3],["Αγγλικά ΣΤ΄ Δημοτικού",2,"Ψηφιακό σχολικό βιβλίο και ασκήσεις λεξιλογίου με ηχητικά παραδείγματα.","https://apokrit1.github.io/student-book-sixth-grade-english/",4],["Mediterranean Quest",3,"Διαθεματική περιπέτεια για τη Μεσόγειο, βασισμένη στην πρώτη ενότητα του βιβλίου της ΣΤ΄.","https://apokrit1.github.io/mediterranean-quest-pages/",2],["Sentence Express",4,"Βάλε τις λέξεις στη σειρά και φτιάξε προτάσεις, αρνήσεις ή ερωτήσεις στον απλό ενεστώτα. A1–A2.","https://agglikastooloimero.blogspot.com/2026/12/sentence-express.html"],["Present Simple Practice",4,"Συμπλήρωσε προτάσεις από τράπεζα λέξεων και συμβουλέψου τους κανόνες του απλού ενεστώτα.","https://appcrafting-playground-09.lovable.app/"],["Present Tense Showdown",4,"Διάλεξε ερώτηση και ξεχώρισε πότε χρησιμοποιούμε Present Simple και πότε Present Continuous.","https://present-tense-champions.lovable.app/"],["Present Playtime",4,"Εξάσκηση στη διάκριση απλού και διαρκείας ενεστώτα.","https://present-playtime-pal.lovable.app/"],["Choose the Correct Tense",4,"Επίλεξε τον κατάλληλο χρόνο με βάση τα συμφραζόμενα.","https://gemini.google.com/share/59d87159f879"],["Word Train",5,"Φτιάξε αλυσίδα αγγλικών λέξεων σε ένα παιχνίδι εναντίον του υπολογιστή.","https://word-train-adventure.lovable.app/"],["Jumble Words",5,"Βάλε τα γράμματα στη σωστή σειρά για να σχηματίσεις αγγλικές λέξεις.","https://plan-to-pinnacle.lovable.app/"],["Spell Food and Drinks",5,"Εξασκήσου στην ορθογραφία λέξεων για φαγητά και ποτά.","https://gemini.google.com/share/b2e2d083a0b3"],["Spell the Animal Names",5,"Παιχνίδι ορθογραφίας με αγγλικές ονομασίες ζώων.","https://gemini.google.com/share/e9a9d5dd71e8"],["6–7 Meme Number Speller",5,"Σύντομη εξάσκηση στη γραφή αγγλικών αριθμών.","https://gemini.google.com/share/db839cfca0b9"],["Interactive Petshop Vocabulary",5,"Οπτικό λεξικό με αγγλικό λεξιλόγιο για κατοικίδια.","https://gemini.google.com/share/ff62f2b2d3fe"],["Mood Master",5,"Δραστηριότητα λεξιλογίου για διαθέσεις και συναισθήματα.","https://gemini.google.com/share/ecfec3c823cf"],["Christmas Word Adventure",5,"Παιχνίδι με αγγλικό χριστουγεννιάτικο λεξιλόγιο.","https://learn-joy-speaks.lovable.app/"],["Color Recognition Game · Νοέμβριος",6,"Παιχνίδι αναγνώρισης των χρωμάτων στα Αγγλικά.","https://share.gemini.google/S7AmOmwHP0L9"],["Color Recognition Game · Μάρτιος",6,"Δεύτερη δραστηριότητα αναγνώρισης των χρωμάτων, από την ανάρτηση του Μαρτίου.","https://gemini.google.com/share/17635c1cfc3f"],["Pop the Letters A–E",6,"Παιχνίδι αναγνώρισης των πρώτων αγγλικών γραμμάτων.","https://gemini.google.com/share/959e8c4ace4c"],["Balloon Pop · P, Q, R",6,"Αναγνώρισε τα αγγλικά γράμματα P, Q και R.","https://gemini.google.com/share/dce24f18f753"],["Balloon Keys Game",6,"Παιχνίδι με μπαλόνια για εξοικείωση με γράμματα και πλήκτρα.","https://balloonkeys-guhrq4jq.manus.space/"],["Αγγλικά Α΄ Δημοτικού · Α0",6,"Διαδραστικό υλικό πρώτης επαφής με τα Αγγλικά.","https://poe.com/preview/or1AO4vUDnQgUbh4Tr9m"],["Cities · Reading Comprehension",3,"Εξάσκηση στην κατανόηση αγγλικού κειμένου για πόλεις.","https://gemini.google.com/share/d22b56903316"],["Igor Sikorsky",3,"Αγγλικό εκπαιδευτικό υλικό με θέμα τη ζωή και το έργο του Igor Sikorsky.","https://gemini.google.com/share/a3d55e23ebd1"],["Mythical Creatures and Their Hobbies",3,"Διαθεματική δραστηριότητα στα Αγγλικά με μυθικά πλάσματα και χόμπι.","https://egpdr3lk7z7w.space.minimax.io/"],["Math Tug of War",3,"Διαδραστικό παιχνίδι μαθηματικών σε μορφή διελκυστίνδας.","https://tug-o-math-fun.lovable.app/"],["A Different School · Unit 2",2,"Συμπληρωματική δραστηριότητα για τη σχολική ενότητα A Different School.","https://gemini.google.com/share/5732e38d4353"],["Nadine’s Daily Routine · Unit 2",2,"Δραστηριότητα για καθημερινές συνήθειες με τη Nadine.","https://gemini.google.com/share/a2ffb15f4d51"],["Αγγλικά Δ΄ · Unit 2, δραστηριότητα 1",2,"Η πρώτη διαδραστική δραστηριότητα της ανάρτησης για την ενότητα 2 της Δ΄ Δημοτικού.","https://gemini.google.com/share/399f401b652f"],["Αγγλικά Δ΄ · Unit 2, δραστηριότητα 2",2,"Η δεύτερη διαδραστική δραστηριότητα της ίδιας ενότητας.","https://gemini.google.com/share/08f5f102c0ae"],["Animal Chores Platform 3.0",4,"Ιστορία και δραστηριότητες με ζώα που κάνουν δουλειές του σπιτιού, για χρήση του Present Continuous.","https://agglikastooloimero.blogspot.com/2025/12/animal-chores-platform-30.html"],["App Creator Studio",7,"Εργαλείο για εκπαιδευτικούς που θέλουν να σχεδιάζουν διαδραστικές δραστηριότητες χωρίς κώδικα.","https://teach-app-craft.lovable.app/"],["Coloring Pages for All",7,"Εργαλείο για δημιουργία χρωμοσελίδων και αξιοποίησή τους στο μάθημα.","https://gemini.google.com/share/49edefc652d7"],["Sports Matching Game",5,"Παιχνίδι αντιστοίχισης για λεξιλόγιο αθλημάτων.","https://9jaunua58rxx.space.minimax.io/"],["A Minimal Pairs Game",1,"Ακουστική εξάσκηση με ζευγάρια αγγλικών λέξεων που διαφέρουν σε έναν ήχο.","https://oghrayro.manus.space/versions/v0.8/"]]
+const english = {
+  "https://apokrit1.github.io/sounds-english-studio/": [
+    "Sounds English to Me · Professional",
+    "Practise distinguishing British English speech sounds across 14 sections, using synthetic voices."
+  ],
+  "https://apokrit1.github.io/coursebook-fifth-grade-english/": [
+    "Grade 5 English",
+    "An interactive coursebook with stories, vocabulary, listening and practice activities."
+  ],
+  "https://apokrit1.github.io/student-book-sixth-grade-english/": [
+    "Grade 6 English",
+    "A digital coursebook and vocabulary exercises with audio examples."
+  ],
+  "https://apokrit1.github.io/mediterranean-quest-pages/": [
+    "Mediterranean Quest",
+    "A cross-curricular adventure around the Mediterranean, based on Unit 1 of the Grade 6 coursebook."
+  ],
+  "https://agglikastooloimero.blogspot.com/2026/12/sentence-express.html": [
+    "Sentence Express",
+    "Put words in order to form affirmative sentences, negatives or questions in the present simple. A1–A2."
+  ],
+  "https://appcrafting-playground-09.lovable.app/": [
+    "Present Simple Practice",
+    "Complete sentences using a word bank and refer to the present simple grammar rules."
+  ],
+  "https://present-tense-champions.lovable.app/": [
+    "Present Tense Showdown",
+    "Choose a question and decide when to use the present simple or present continuous."
+  ],
+  "https://present-playtime-pal.lovable.app/": [
+    "Present Playtime",
+    "Practise telling the present simple and present continuous apart."
+  ],
+  "https://gemini.google.com/share/59d87159f879": [
+    "Choose the Correct Tense",
+    "Choose the appropriate tense from the context."
+  ],
+  "https://word-train-adventure.lovable.app/": [
+    "Word Train",
+    "Build a chain of English words in a game against the computer."
+  ],
+  "https://plan-to-pinnacle.lovable.app/": [
+    "Jumble Words",
+    "Rearrange letters to form English words."
+  ],
+  "https://gemini.google.com/share/b2e2d083a0b3": [
+    "Spell Food and Drinks",
+    "Practise spelling English words for food and drinks."
+  ],
+  "https://gemini.google.com/share/e9a9d5dd71e8": [
+    "Spell the Animal Names",
+    "A spelling game featuring English animal names."
+  ],
+  "https://gemini.google.com/share/db839cfca0b9": [
+    "6–7 Meme Number Speller",
+    "Quick practice in spelling English numbers."
+  ],
+  "https://gemini.google.com/share/ff62f2b2d3fe": [
+    "Interactive Petshop Vocabulary",
+    "A visual dictionary of English vocabulary for pets."
+  ],
+  "https://gemini.google.com/share/ecfec3c823cf": [
+    "Mood Master",
+    "A vocabulary activity about moods and feelings."
+  ],
+  "https://learn-joy-speaks.lovable.app/": [
+    "Christmas Word Adventure",
+    "A game featuring English Christmas vocabulary."
+  ],
+  "https://share.gemini.google/S7AmOmwHP0L9": [
+    "Color Recognition Game · November",
+    "A game for recognising colours in English."
+  ],
+  "https://gemini.google.com/share/17635c1cfc3f": [
+    "Color Recognition Game · March",
+    "A second colour recognition activity from the March blog post."
+  ],
+  "https://gemini.google.com/share/959e8c4ace4c": [
+    "Pop the Letters A–E",
+    "A game for recognising the first letters of the English alphabet."
+  ],
+  "https://gemini.google.com/share/dce24f18f753": [
+    "Balloon Pop · P, Q, R",
+    "Recognise the English letters P, Q and R."
+  ],
+  "https://balloonkeys-guhrq4jq.manus.space/": [
+    "Balloon Keys Game",
+    "A balloon game introducing letters and keyboard keys."
+  ],
+  "https://poe.com/preview/or1AO4vUDnQgUbh4Tr9m": [
+    "Grade 1 English · A0",
+    "Interactive material for children taking their first steps in English."
+  ],
+  "https://gemini.google.com/share/d22b56903316": [
+    "Cities · Reading Comprehension",
+    "Practise reading comprehension with an English text about cities."
+  ],
+  "https://gemini.google.com/share/a3d55e23ebd1": [
+    "Igor Sikorsky",
+    "English learning material about the life and work of Igor Sikorsky."
+  ],
+  "https://egpdr3lk7z7w.space.minimax.io/": [
+    "Mythical Creatures and Their Hobbies",
+    "A cross-curricular English activity about mythical creatures and hobbies."
+  ],
+  "https://tug-o-math-fun.lovable.app/": [
+    "Math Tug of War",
+    "An interactive maths game in a tug-of-war format."
+  ],
+  "https://gemini.google.com/share/5732e38d4353": [
+    "A Different School · Unit 2",
+    "An additional activity for the coursebook unit A Different School."
+  ],
+  "https://gemini.google.com/share/a2ffb15f4d51": [
+    "Nadine’s Daily Routine · Unit 2",
+    "Explore daily routines with Nadine."
+  ],
+  "https://gemini.google.com/share/399f401b652f": [
+    "Grade 4 English · Unit 2, Activity 1",
+    "The first interactive activity from the Grade 4 Unit 2 blog post."
+  ],
+  "https://gemini.google.com/share/08f5f102c0ae": [
+    "Grade 4 English · Unit 2, Activity 2",
+    "The second interactive activity from the same unit."
+  ],
+  "https://agglikastooloimero.blogspot.com/2025/12/animal-chores-platform-30.html": [
+    "Animal Chores Platform 3.0",
+    "A story and activities about animals doing household chores, practising the present continuous."
+  ],
+  "https://teach-app-craft.lovable.app/": [
+    "App Creator Studio",
+    "A tool for teachers who want to create interactive activities without coding."
+  ],
+  "https://gemini.google.com/share/49edefc652d7": [
+    "Coloring Pages for All",
+    "A tool for creating colouring pages and using them in the classroom."
+  ],
+  "https://9jaunua58rxx.space.minimax.io/": [
+    "Sports Matching Game",
+    "A matching game for sports vocabulary."
+  ],
+  "https://oghrayro.manus.space/versions/v0.8/": [
+    "A Minimal Pairs Game",
+    "Listening practice with pairs of English words that differ by one sound."
+  ]
+};
+const enThemes = ["All","Pronunciation","Coursebooks","Cross-curricular","Grammar","Vocabulary & Spelling","Young Learners","For Teachers"];
+const translations = {
+ el:{title:"Εφαρμογές Αγγλικών",name:"Απόστολος Κριτσινιώτης",intro:"Ψηφιακά βιβλία, παιχνίδια και εργαλεία για το μάθημα των Αγγλικών.",footer:"Απόστολος Κριτσινιώτης · Εκπαιδευτικός Αγγλικών ΠΕ06",nav:"Θεματικές",applications:"Εφαρμογές",language:"Γλώσσα",login:"Απαιτείται σύνδεση Google",count:n=>n===1?"1 εφαρμογή":n+" εφαρμογές"},
+ en:{title:"English Learning Apps",name:"Apostolos Kritsiniotis",intro:"Digital coursebooks, games and tools for English language learning.",footer:"Apostolos Kritsiniotis · English Language Teacher (PE06)",nav:"Categories",applications:"Applications",language:"Language",login:"Google sign-in required",count:n=>n===1?"1 app":n+" apps"}
+};
+let language="el", activeCategory=0;
+try {const query=new URLSearchParams(location.search).get("lang");const saved=localStorage.getItem("english-apps-lab-language"); if(query==="en"||query==="el")language=query;else if(saved==="en")language=saved;}catch{}
+function setLanguage(next){
+ language=next==="en"?"en":"el";
+ try{localStorage.setItem("english-apps-lab-language",language)}catch{}
+ try{const u=new URL(location.href);u.searchParams.set('lang',language);history.replaceState(null,'',u.href)}catch{}
+ const t=translations[language];
+ document.documentElement.lang=language;
+ document.title=t.title+" · English Apps Lab";
+ document.querySelector("#author-name").textContent=t.name;
+ document.querySelector("h1").textContent=t.title;
+ document.querySelector("#intro").textContent=t.intro;
+ document.querySelector("footer").textContent=t.footer;
+ document.querySelector("nav").setAttribute("aria-label",t.nav);
+ document.querySelector("section").setAttribute("aria-label",t.applications);
+ document.querySelector("#language-switch").setAttribute("aria-label",t.language);
+ document.querySelectorAll("#language-switch button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===language));
+ document.querySelectorAll("nav button").forEach((b,i)=>b.textContent=(language==="en"?enThemes:themes)[i]);
+ render(activeCategory);
+}
 const star=(x,y,s,c='white')=>`<path transform="translate(${x} ${y}) scale(${s})" fill="${c}" d="M0 -12Q1 -1 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12"/>`
 const art=[
 `<rect width="400" height="210" fill="#c6b5fb"/><circle cx="200" cy="112" r="130" fill="#b29af2"/>
@@ -25,6 +196,8 @@ function book(i){
 const glyphs=['','↔','▤','◎','Aa','ABC','★','✎'];
 const palette=['','#6041a6','#a33660','#007367','#3055a8','#895521','#4a6577','#704d87'];
 function render(k){
+ activeCategory=k;
+ const words=translations[language], labels=language==='en'?enThemes:themes;
  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
  const grid=document.querySelector('section');
  grid.replaceChildren();
@@ -38,16 +211,17 @@ function render(k){
    const tile=document.createElement('div');tile.className='app-icon';tile.style.color=palette[t];tile.setAttribute('aria-hidden','true');tile.textContent=glyphs[t];link.append(tile);
   }
   const article=document.createElement('article');
-  const label=document.createElement('small');label.style.color=palette[t];label.textContent=themes[t];
-  const h=document.createElement('h2');h.textContent=title;
-  const p=document.createElement('p');p.textContent=desc;article.append(label,h,p);
+  const label=document.createElement('small');label.style.color=palette[t];label.textContent=labels[t];
+  const h=document.createElement('h2');h.textContent=language==='en'?(english[url]?.[0]??title):title;
+  const p=document.createElement('p');p.textContent=language==='en'?(english[url]?.[1]??desc):desc;article.append(label,h,p);
   if(/^https:\/\/(share\.)?gemini\.google(?:\.com)?\//.test(url)){
-   const login=document.createElement('span');login.className='app-note';login.textContent='Απαιτείται σύνδεση Google';article.append(login);
+   const login=document.createElement('span');login.className='app-note';login.textContent=words.login;article.append(login);
   }
   link.append(article);grid.append(link);
  }
- document.querySelector('#app-count').textContent=grid.children.length+' εφαρμογές';
+ document.querySelector('#app-count').textContent=words.count(grid.children.length);
 }
 themes.forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>render(i);document.querySelector('nav').append(b)});
-render(0);
+document.querySelectorAll('#language-switch button').forEach(b=>b.onclick=()=>setLanguage(b.dataset.lang));
+setLanguage(language);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(r=>r.update()).catch(()=>{});
