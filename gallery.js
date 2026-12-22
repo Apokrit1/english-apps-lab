@@ -207,6 +207,8 @@ function render(k){
   link.href=url;link.target='_blank';link.rel='noopener noreferrer';
   if(i!==undefined){
    link.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 400 210">'+(art[i]||book(i))+'</svg>');
+  }else if(illustratedCovers[url]){
+   link.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 400 210">'+illustratedCovers[url]+'</svg>');
   }else{
    const tile=document.createElement('div');tile.className='app-icon';tile.style.color=palette[t];tile.setAttribute('aria-hidden','true');tile.textContent=glyphs[t];link.append(tile);
   }

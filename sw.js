@@ -1,5 +1,5 @@
-const CACHE='english-apps-lab-github-pages-v2';
-const shell=['./','./index.html','./portfolio.css?v=2','./gallery.js?v=2'];
+const CACHE='english-apps-lab-github-pages-v3';
+const shell=['./','./index.html','./portfolio.css?v=2','./covers.js?v=3','./gallery.js?v=3'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(shell)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('english-apps-lab-github-pages-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
