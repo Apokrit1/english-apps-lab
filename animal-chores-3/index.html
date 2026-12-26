@@ -1271,6 +1271,13 @@ video {
 <script src="./audio-questions.js"></script>
 <script src="./audio-answers.js"></script>
 <script src="./audio-ebook-narration.js"></script>
+<style id="ac-voice-styles">
+.ac-voice-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45rem;margin-top:.6rem;font-size:.88rem}
+.ac-voice-controls label{font-weight:600;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.ac-voice-controls select{max-width:100%;padding:.4rem .55rem;border:1px solid #fff;border-radius:.5rem;background:#fff;color:#1f2937;font:inherit;min-height:40px}
+.ac-voice-controls select:focus-visible{outline:3px solid #facc15;outline-offset:3px}
+.ac-voice-status{flex-basis:100%;text-align:center;line-height:1.3;font-size:.78rem}
+</style>
 </head>
 <body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition-colors duration-300">
     <div class="min-h-screen flex flex-col">
@@ -1288,6 +1295,13 @@ video {
                         </button>
                     </div>
                 </div>
+            <div class="ac-voice-controls">
+          <label>Voice / Φωνή <select data-ac-voice aria-label="Voice / Φωνή">
+              <option value="legacy" selected>Original neural voice (Legacy)</option>
+              <option value="maisie">Maisie — added British voice</option>
+          </select></label>
+          <span class="ac-voice-status" data-ac-voice-status role="status" aria-live="polite">Original recordings / Αρχικές ηχογραφήσεις</span>
+      </div>
             </header>
 
             <main class="flex-grow flex flex-col items-center justify-center p-4 md:p-8">
@@ -1466,6 +1480,13 @@ video {
                         </div>
                     </div>
                 </div>
+            <div class="ac-voice-controls">
+          <label>Voice / Φωνή <select data-ac-voice aria-label="Voice / Φωνή">
+              <option value="legacy" selected>Original neural voice</option>
+              <option value="maisie">Maisie — added British voice</option>
+          </select></label>
+          <span class="ac-voice-status" data-ac-voice-status role="status" aria-live="polite">Original recordings / Αρχικές ηχογραφήσεις</span>
+      </div>
             </header>
 
             <main class="flex-grow flex flex-col items-center justify-center p-4 md:p-8">
@@ -1592,6 +1613,13 @@ video {
         <div id="ebook-page" class="min-h-screen flex-col hidden">
             <header class="bg-orange-600 dark:bg-orange-700 text-white py-4 px-4 shadow-md">
                 <h1 class="text-xl md:text-2xl font-bold text-center">📖 What are the animals doing?</h1>
+            <div class="ac-voice-controls">
+          <label>Voice / Φωνή <select data-ac-voice aria-label="Voice / Φωνή">
+              <option value="legacy" selected>Original neural voice</option>
+              <option value="maisie">Maisie — added British voice</option>
+          </select></label>
+          <span class="ac-voice-status" data-ac-voice-status role="status" aria-live="polite">Original recordings / Αρχικές ηχογραφήσεις</span>
+      </div>
             </header>
 
             <main class="flex-grow flex flex-col items-center justify-center p-4 md:p-8">
@@ -1716,7 +1744,60 @@ const allGameLayouts = [ document.getElementById('game1-layout'), document.getEl
 // ================== UTILITY & CORE FUNCTIONS ==================
 function shuffleArray(array) { const newArray = [...array]; for (let i = newArray.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [newArray[i], newArray[j]] = [newArray[j], newArray[i]]; } return newArray; }
 function stopCurrentAudio() { if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; currentAudio = null; } }
-function playAudio(url) { stopCurrentAudio(); if (url) { const id = url.replace(/^ac-audio:/, ''); const clip = window.AC_AUDIO[id]; if(!clip) return; currentAudio = new Audio('data:audio/mpeg;base64,'+clip); currentAudio.play().catch(e => console.error("Audio playback failed:", e)); } }
+const LEGACY_AUDIO_FILES = {"1508f76a50ffccdbfcf9ba106f938b11f5ed9e1a4e7e1e89c806f5dfc0e5d855":"1508f76a50ffccdbfcf9ba106f938b11f5ed9e1a4e7e1e89c806f5dfc0e5d855.mp3","e014397d8976d43fbdd1f79c0208ff3ad7c72858f2525912f77ab9e9464675b5":"e014397d8976d43fbdd1f79c0208ff3ad7c72858f2525912f77ab9e9464675b5.mp3","cdb00f6ede8b9e992e5281f68808bb25334f62c12daddf0dbcb0579d8f6e080b":"cdb00f6ede8b9e992e5281f68808bb25334f62c12daddf0dbcb0579d8f6e080b.mp3","51dc7c4fd6d66f04fd1927ebe4b024d47bda08dfb9e2e6d4c66f99db68e3d0ec":"51dc7c4fd6d66f04fd1927ebe4b024d47bda08dfb9e2e6d4c66f99db68e3d0ec.mp3","ef6c9ea709dedb1473b53af1725c2a4a3b867090188453bfe1f6423d682af784":"ef6c9ea709dedb1473b53af1725c2a4a3b867090188453bfe1f6423d682af784.mp3","f3493a5f320ceb68e280e0e3f42d0b2883ef9f53fd73e673f87ad3c87cc495c4":"f3493a5f320ceb68e280e0e3f42d0b2883ef9f53fd73e673f87ad3c87cc495c4.mp3","fcfd0a040fd5e271a3fe803ef8c7b4555e549a231d6ebe8b1e45ea048cc6a3ef":"fcfd0a040fd5e271a3fe803ef8c7b4555e549a231d6ebe8b1e45ea048cc6a3ef.mp3","a9f3799a0278f8c7f83e2b9d8b84b492701ffe6c466b22b04a483c98eda18fa8":"a9f3799a0278f8c7f83e2b9d8b84b492701ffe6c466b22b04a483c98eda18fa8.mp3","8e8000d16e924608b5d22a773b83c90305a3e8b281fcec427aecbf57e90c5732":"8e8000d16e924608b5d22a773b83c90305a3e8b281fcec427aecbf57e90c5732.mp3","033f5d2cd1d99f283c17087a97c53b897488e1cc21bc19080932400baa5bfc6f":"033f5d2cd1d99f283c17087a97c53b897488e1cc21bc19080932400baa5bfc6f.mp3","c0c3fa63ab0a0975d9ea8e25e25d131fe800131d61ef7e3eb0322c0637a733ee":"c0c3fa63ab0a0975d9ea8e25e25d131fe800131d61ef7e3eb0322c0637a733ee.mp3","c7d5c1e9b2ec3de14c0e2157dce3b415899ab1a298d07d1c687c51f226dd390d":"c7d5c1e9b2ec3de14c0e2157dce3b415899ab1a298d07d1c687c51f226dd390d.mp3","f418a60d3e6892c27b63c0ef6297f36fcf58b9e14f61b8b084571d1fd18f7bb5":"f418a60d3e6892c27b63c0ef6297f36fcf58b9e14f61b8b084571d1fd18f7bb5.mp3","60fed15a0a55c05ff9b5a38103dffcd192e4a1997204e8eefa5961e290f000d4":"60fed15a0a55c05ff9b5a38103dffcd192e4a1997204e8eefa5961e290f000d4.mp3","acfedde8a5f508191fde8e2dc346a815a9d4bfcad56346fb6954a610c6842fc2":"acfedde8a5f508191fde8e2dc346a815a9d4bfcad56346fb6954a610c6842fc2.mp3","149d4fcabbfb608f32bb8b4c54e4d789371bd099ffef30ffdce00545650a92ac":"149d4fcabbfb608f32bb8b4c54e4d789371bd099ffef30ffdce00545650a92ac.mp3","8f011f5f543e7e2976e517344ee443026cf49cf077157954b8ed203611125145":"8f011f5f543e7e2976e517344ee443026cf49cf077157954b8ed203611125145.mp3","873dd58d6e3bbd7cdca5d0cbba8799ff923326a522ae285731d916b0fc0a0d85":"873dd58d6e3bbd7cdca5d0cbba8799ff923326a522ae285731d916b0fc0a0d85.mp3","21a329bbdd8312cb8e29eaac1e5438af8fdbe3a8f99104228150a55a7eedbaaf":"21a329bbdd8312cb8e29eaac1e5438af8fdbe3a8f99104228150a55a7eedbaaf.mp3","c7117f2ddbdf6bf06822184b63ec30e06f3592106513cb3bf4d1b9f0edde909b":"c7117f2ddbdf6bf06822184b63ec30e06f3592106513cb3bf4d1b9f0edde909b.mp3","d740858fe0286c1396d362ddf69d89bdcc9a184abe1fdd29e2f91aa6b243b6d0":"d740858fe0286c1396d362ddf69d89bdcc9a184abe1fdd29e2f91aa6b243b6d0.mp3","b0ccda65b126aa1b5556c4f71f33388534119f26ed18e3b1b061d56756c5dd96":"b0ccda65b126aa1b5556c4f71f33388534119f26ed18e3b1b061d56756c5dd96.mp3","ebe6c85f0e899861acd86f9376fce07df31965484394e3098c9e0da15af47d9e":"ebe6c85f0e899861acd86f9376fce07df31965484394e3098c9e0da15af47d9e.mp3","4b87f1ab118410165c37581befe8a0cb7ac29b9aaaff95b3c08fc3231432c91b":"4b87f1ab118410165c37581befe8a0cb7ac29b9aaaff95b3c08fc3231432c91b.mp3","eecd6d9f0e2ec35b7b3425c65bf4c76f4bfb8138318f3076ac2334aa842e0941":"eecd6d9f0e2ec35b7b3425c65bf4c76f4bfb8138318f3076ac2334aa842e0941.mp3","e765b0b52f30079d89dd69e23d5c6c67c013782b281dd1a4b44d351390b00258":"e765b0b52f30079d89dd69e23d5c6c67c013782b281dd1a4b44d351390b00258.mp3","ff8249603d1c9981f706d4811d8a5fa9d86d273b2d71bc27bd95909d89b54780":"ff8249603d1c9981f706d4811d8a5fa9d86d273b2d71bc27bd95909d89b54780.mp3","4ad7853cd8a61aed1253a3a552128673a4d9a8e3ce738c4438ed157cc78e6d1b":"4ad7853cd8a61aed1253a3a552128673a4d9a8e3ce738c4438ed157cc78e6d1b.mp3","e90e32b18f1136a17f6f588538bc6c51a69108bd3037bbe39dcfcc4e9be20c87":"e90e32b18f1136a17f6f588538bc6c51a69108bd3037bbe39dcfcc4e9be20c87.mp3","7f7ff25e270eba713b0fd2bd9c809d7c3ac0b12de2f683a21f946900d000675b":"7f7ff25e270eba713b0fd2bd9c809d7c3ac0b12de2f683a21f946900d000675b.mp3","5617892c934c1a073cfde412c4b3b079b03e8340d03194a3bcfd4c050c37f597":"5617892c934c1a073cfde412c4b3b079b03e8340d03194a3bcfd4c050c37f597.mp3","6a758d8516807d32fd37d9070b7cc39ef5e5d8d7810cf0aeb645bde686e713d4":"6a758d8516807d32fd37d9070b7cc39ef5e5d8d7810cf0aeb645bde686e713d4.mp3","a690a85ae3d1d6d6c0f2bdf991ebb7345a14be757418a18577f6200453c5c860":"a690a85ae3d1d6d6c0f2bdf991ebb7345a14be757418a18577f6200453c5c860.mp3","96b551d54711f443d882f6ca2e82f560f66f8a49dc6e67a1e088643050f5f775":"96b551d54711f443d882f6ca2e82f560f66f8a49dc6e67a1e088643050f5f775.mp3","b0deca2c0cc94ddc29b6be34c6cfc33b1546c07ed8ff162883b1bc7330166371":"b0deca2c0cc94ddc29b6be34c6cfc33b1546c07ed8ff162883b1bc7330166371.mp3","d5ce2ef1afccda29be41eabebe6b1f6952607fe1c932005c59131b3b503cd73d":"d5ce2ef1afccda29be41eabebe6b1f6952607fe1c932005c59131b3b503cd73d.mp3","3b8da3b4dc32d0c18e4f6cbba553e30b0696d131c33d9c5a71c505a29a5d004c":"3b8da3b4dc32d0c18e4f6cbba553e30b0696d131c33d9c5a71c505a29a5d004c.mp3","bb22ab3eb294da66b7d3e60987719858a03a726dc6e03ce69d9b7336957a73b0":"bb22ab3eb294da66b7d3e60987719858a03a726dc6e03ce69d9b7336957a73b0.mp3","1aed1f4b2f51c439251f1ae32880abd9146231f74d6d3b14e791b9a82a558147":"1aed1f4b2f51c439251f1ae32880abd9146231f74d6d3b14e791b9a82a558147.mp3","496d875dca0661b00739ccffdcd67b48de608d33234ba8d762d6dfae81a116d4":"496d875dca0661b00739ccffdcd67b48de608d33234ba8d762d6dfae81a116d4.mp3","3f7df17080d948131b050c6a5b3cda2ac1ad50096a8e7ed0fa9604fbc2b0f0cc":"3f7df17080d948131b050c6a5b3cda2ac1ad50096a8e7ed0fa9604fbc2b0f0cc.mp3","4a973b77aca2084090837c5b1ee81d3f55d7664ede224861bba1bb7c2027cc7a":"4a973b77aca2084090837c5b1ee81d3f55d7664ede224861bba1bb7c2027cc7a.wav","3fcfcb07355b87b5026fbb1da14aa33c9f0c2d408f06847c0e75a04a2e80b905":"3fcfcb07355b87b5026fbb1da14aa33c9f0c2d408f06847c0e75a04a2e80b905.wav","34b1b13637bfcdd5c209a5c060e660586b14d69bba7b4ff27d9ce5d43d45c8db":"34b1b13637bfcdd5c209a5c060e660586b14d69bba7b4ff27d9ce5d43d45c8db.wav","c86be83c68e7a72e402e75b0f9a2ff1c0647659388ffd9726ac834b897cb8c77":"c86be83c68e7a72e402e75b0f9a2ff1c0647659388ffd9726ac834b897cb8c77.wav","ab2c63c3bfed0879fe3d0e400581a72397edefba42e19122eebc54d88afb923c":"ab2c63c3bfed0879fe3d0e400581a72397edefba42e19122eebc54d88afb923c.wav","93f449560185a139adcbe95662e54a22ce8e2a8d364251e9080108d69626a85a":"93f449560185a139adcbe95662e54a22ce8e2a8d364251e9080108d69626a85a.wav","71664e1039bfa9862b962793658a4f52542321e870da31c38f9649cc92ec6b8e":"71664e1039bfa9862b962793658a4f52542321e870da31c38f9649cc92ec6b8e.wav","27add79146e55847116a9024def5d75f862e34e513e0bbef2b90cada89743dcd":"27add79146e55847116a9024def5d75f862e34e513e0bbef2b90cada89743dcd.wav","a6e34445540e10357d0c2353dcef194c4981914dbd63cf0e03c8ba238ecf6b0c":"a6e34445540e10357d0c2353dcef194c4981914dbd63cf0e03c8ba238ecf6b0c.wav","67aa2b070884016d80a97bb082a27c7e1d91540893fb873739e33b539fcb91f7":"67aa2b070884016d80a97bb082a27c7e1d91540893fb873739e33b539fcb91f7.wav","a63441537bb4857a8332a14f67d64cabc5410885957d320d567cd74fe3f26a7d":"a63441537bb4857a8332a14f67d64cabc5410885957d320d567cd74fe3f26a7d.wav","2cbefe7cef7372e537034feb6d0058dba1e947735ffcdf7638a6bd032da17ce7":"2cbefe7cef7372e537034feb6d0058dba1e947735ffcdf7638a6bd032da17ce7.wav","e063c8c5f5d59b1ed2cdb18b9b7ed9ca6c283f5669f2c9d98bfb6c9ce9519cb0":"e063c8c5f5d59b1ed2cdb18b9b7ed9ca6c283f5669f2c9d98bfb6c9ce9519cb0.wav","e5acaebac04985f40b4752dd47932a275343e4df86e91b0e4c5c980a2e27924a":"e5acaebac04985f40b4752dd47932a275343e4df86e91b0e4c5c980a2e27924a.wav","52b18043a76ad37cbd99af9c73c3b05b2056ea34652730c98db0174a4c43a85f":"52b18043a76ad37cbd99af9c73c3b05b2056ea34652730c98db0174a4c43a85f.wav","5d37cad54bd561637a1df5ec3cae5a130a06c5be6ce4808e84e8d83792cecf5a":"5d37cad54bd561637a1df5ec3cae5a130a06c5be6ce4808e84e8d83792cecf5a.wav"};
+let activeVoiceVariant = 'legacy';
+function setVoiceStatus(text) {
+    document.querySelectorAll('[data-ac-voice-status]').forEach(node => { node.textContent = text; });
+}
+function setVoiceVariant(variant) {
+    activeVoiceVariant = variant === 'maisie' ? 'maisie' : 'legacy';
+    stopCurrentAudio();
+    document.querySelectorAll('[data-ac-voice]').forEach(select => { select.value = activeVoiceVariant; });
+    setVoiceStatus(activeVoiceVariant === 'legacy' ? 'Original recordings / Αρχικές ηχογραφήσεις' : 'Maisie — added voice / Πρόσθετη φωνή');
+}
+function initializeVoiceSelector() {
+    document.querySelectorAll('[data-ac-voice]').forEach(select => {
+        select.addEventListener('change', event => setVoiceVariant(event.target.value));
+    });
+    setVoiceVariant('legacy');
+}
+function playAudio(url) {
+    stopCurrentAudio();
+    if (!url) return;
+    const id = url.replace(/^ac-audio:/, '');
+    if (!/^[a-f0-9]{64}$/.test(id)) return;
+    let src;
+    if (activeVoiceVariant === 'legacy') {
+        const file = LEGACY_AUDIO_FILES[id];
+        if (!file) { setVoiceStatus('Original recording not found / Η αρχική ηχογράφηση δεν βρέθηκε.'); return; }
+        src = './legacy-audio/' + file;
+    } else {
+        const clip = window.AC_AUDIO[id];
+        if (!clip) {
+            setVoiceStatus('Added voice recording unavailable / Η πρόσθετη ηχογράφηση δεν είναι διαθέσιμη');
+            return;
+        }
+        src = 'data:audio/mpeg;base64,' + clip;
+    }
+    const clip = new Audio(src);
+    const requestedVariant = activeVoiceVariant;
+    currentAudio = clip;
+    const reportPlaybackError = (error) => {
+        if (currentAudio !== clip) return;
+        const text = error?.name === 'NotAllowedError'
+            ? 'Tap Listen again / Πατήστε ξανά Ακρόαση'
+            : requestedVariant === 'legacy'
+                ? 'Original recording unavailable. Select Maisie for the added voice / Η αρχική ηχογράφηση δεν είναι διαθέσιμη.'
+                : 'Added voice playback failed. Try the original / Δεν ήταν δυνατή η αναπαραγωγή.';
+        setVoiceStatus(text);
+        console.error('Audio playback failed:', error);
+    };
+    clip.addEventListener('error', reportPlaybackError, {once:true});
+    clip.addEventListener('playing', () => {
+        if (currentAudio === clip) setVoiceStatus(requestedVariant === 'legacy' ? 'Original recordings / Αρχικές ηχογραφήσεις' : 'Maisie — added voice / Πρόσθετη φωνή');
+    }, {once:true});
+    clip.play().catch(reportPlaybackError);
+}
 function showPage(page) { [homePage, gamePage, ebookPage].forEach(p => p.classList.add('hidden')); page.classList.remove('hidden'); page.classList.add('flex'); }
 function loadProgress() { const saved = localStorage.getItem('animalChoresProgress'); if (saved) Object.assign(userProgress, JSON.parse(saved)); updateProgressDisplay(); }
 function saveProgress() { localStorage.setItem('animalChoresProgress', JSON.stringify(userProgress)); }
@@ -1840,6 +1921,7 @@ function playStoryAudio() { playAudio(voices[selectedVoiceKey].ebook_narration[e
 // ================== EVENT LISTENERS ==================
 document.addEventListener('DOMContentLoaded', () => {
     loadProgress();
+    initializeVoiceSelector();
     document.getElementById('theme-toggle').addEventListener('click', () => { document.documentElement.classList.toggle('dark'); const icon = document.querySelector('#theme-toggle i'); icon.classList.toggle('fa-moon'); icon.classList.toggle('fa-sun'); });
     document.getElementById('stats-btn').addEventListener('click', () => { document.getElementById('stats-total-games').textContent = userProgress.totalGames; document.getElementById('stats-total-score').textContent = userProgress.totalScore; document.getElementById('stats-modal').classList.remove('hidden'); });
     document.getElementById('close-stats').addEventListener('click', () => document.getElementById('stats-modal').classList.add('hidden'));
@@ -1875,5 +1957,5 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(()=>{});</script></body>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{});</script></body>
 </html>
