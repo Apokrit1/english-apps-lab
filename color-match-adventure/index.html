@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Match Adventure - Pre-Junior English</title>
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="tailwind.css">
+    <!-- Google Fonts: Fredoka for rounded, super-legible pre-reader friendly letters -->
+    <link rel="stylesheet" href="local-fonts.css">
+    <!-- Phosphor Icons -->
+    
+
+    <style>
+        :root {
+            --font-kid: 'Fredoka', 'Comic Sans MS', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: #f0f9ff;
+            background-image: radial-gradient(#bae6fd 1.5px, transparent 1.5px), radial-gradient(#bae6fd 1.5px, #f0f9ff 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .kid-title {
+            font-family: var(--font-kid);
+        }
+
+        /* Metallic & Special Sheen Effects for Golden, Silver, and Fluo Yellow */
+        .sheen-golden {
+            background: linear-gradient(135deg, #FFD700 0%, #FFF3A1 35%, #FFD700 55%, #DFB100 85%, #FFD700 100%) !important;
+            position: relative;
+            overflow: hidden;
+        }
+        .sheen-silver {
+            background: linear-gradient(135deg, #C0C0C0 0%, #F5F5F5 35%, #C0C0C0 55%, #9E9E9E 85%, #C0C0C0 100%) !important;
+            position: relative;
+            overflow: hidden;
+        }
+        .sheen-fluo {
+            box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.7), 0 0 12px rgba(204, 255, 0, 0.55);
+        }
+
+        /* Subtle animated sparkle overlay on screen */
+        .sparkle-overlay::after {
+            content: "✨";
+            position: absolute;
+            top: 4px;
+            right: 6px;
+            font-size: 16px;
+            line-height: 1;
+            pointer-events: none;
+            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25));
+        }
+
+        /* Custom Marker Button Styling */
+        .marker-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .marker-btn:hover {
+            transform: translateY(-6px) scale(1.06);
+        }
+        .marker-btn.active-marker {
+            transform: translateY(-10px) scale(1.14);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3), 0 0 0 4px #1e293b;
+            z-index: 10;
+        }
+
+        /* Drawing Canvas inside Empty Box */
+        .color-canvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        /* Pop animation for stars & cards */
+        @keyframes popBounce {
+            0% { transform: scale(0.7); }
+            50% { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: popBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.6); }
+            70% { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+        .pulse-audio {
+            animation: pulseRing 1.5s infinite;
+        }
+
+        /* ==========================================
+           DEDICATED PRINT WORKSHEET STYLES (A4/Letter)
+           ========================================== */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 8mm;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            body {
+                background: #ffffff !important;
+                background-image: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            /* Hide interactive UI elements when printing */
+            .no-print {
+                display: none !important;
+            }
+            /* Show print-only worksheet header */
+            .print-only {
+                display: flex !important;
+            }
+            /* Ensure Worksheet View is visible even if printed from another state */
+            #worksheetView {
+                display: block !important;
+            }
+            #quizView {
+                display: none !important;
+            }
+            /* Fit all 16 cards neatly in a 2-column x 8-row grid on a single A4/Letter page */
+            #cardsGrid {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px 14px !important;
+                margin-top: 6px !important;
+            }
+            .color-card {
+                border: 2px solid #cbd5e1 !important;
+                border-radius: 12px !important;
+                padding: 7px 12px !important;
+                box-shadow: none !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                background: #ffffff !important;
+            }
+            .color-card-header {
+                margin-bottom: 5px !important;
+            }
+            .color-title-text {
+                font-size: 16pt !important;
+                line-height: 1.1 !important;
+                color: #0f172a !important;
+            }
+            .boxes-row {
+                gap: 10px !important;
+            }
+            .solid-color-box, .empty-color-box {
+                height: 62px !important;
+                border-radius: 10px !important;
+            }
+            /* Keep empty box completely clean for physical markers/pencils unless user wants their digital coloring printed */
+            .empty-color-box {
+                border: 2.5px dashed #475569 !important;
+                background-color: #ffffff !important;
+            }
+            .print-hide-canvas .color-canvas {
+                display: none !important;
+            }
+            .box-caption {
+                font-size: 8pt !important;
+                margin-top: 2px !important;
+                color: #475569 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 pb-16">
+
+    <!-- Confetti Overlay Canvas (No Print) -->
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 no-print"></canvas>
+
+    <!-- ==========================================
+         PRINT-ONLY WORKSHEET HEADER (Student Name & Date)
+         ========================================== -->
+    <div class="print-only hidden flex-col border-b-2 border-slate-800 pb-2 mb-2">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="kid-title text-2xl font-bold text-slate-900">🌈 Let's Learn 16 Colors! — Color Match Worksheet</h1>
+                <p class="text-xs text-slate-600 font-semibold">Pre-Junior English • Look at the solid color box and color the empty box next to it with your markers or coloring pencils!</p>
+            </div>
+            <div class="text-right text-sm font-bold text-slate-800 space-y-1">
+                <div>Name: _______________________________</div>
+                <div>Date: __________________  Stars: ⭐⭐⭐⭐⭐</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         INTERACTIVE TOP NAVIGATION & HEADER (No Print)
+         ========================================== -->
+    <header class="no-print bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-40 border-b-4 border-sky-200">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- App Logo & Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-500 via-amber-400 to-sky-500 flex items-center justify-center text-white shadow-md transform -rotate-3">
+                        <i class="ph-fill ph-palette text-3xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="kid-title text-2xl sm:text-3xl font-bold text-slate-800 tracking-tight leading-none">
+                            Color Match <span class="text-sky-600">Adventure!</span>
+                        </h1>
+                        <p class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5">
+                            Pre-Reading English • 16 Colors Worksheet & Audio Game
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mode Switcher & Print Button -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <!-- Tab 1: Worksheet & Digital Coloring -->
+                    <button id="tabWorksheetBtn" onclick="switchMode('worksheet')"
+                        class="kid-title flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-base sm:text-lg transition-all shadow-sm bg-sky-500 text-white ring-4 ring-sky-200">
+                        <i class="ph-fill ph-paint-brush-broad text-xl"></i>
+                        <span>16-Color Worksheet</span>
+                    </button>
+
+                    <!-- Tab 2: Listen & Find Audio Game -->
+                    <button id="tabQuizBtn" onclick="switchMode('quiz')"
+                        class="kid-title flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-base sm:text-lg transition-all shadow-sm bg-amber-100 hover:bg-amber-200 text-amber-900">
+                        <i class="ph-fill ph-ear text-xl"></i>
+                        <span>Listen & Find Game</span>
+                    </button>
+
+                    <!-- Print Worksheet Button -->
+                    <button onclick="printBlankWorksheet()"
+                        class="kid-title flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-base sm:text-lg bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white shadow-md transition-all"
+                        title="Print clean A4/Letter worksheet for real markers and coloring pencils">
+                        <i class="ph-bold ph-printer text-xl"></i>
+                        <span class="hidden md:inline">Print Worksheet (For Markers & Pencils)</span>
+                        <span class="md:hidden">Print</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Teacher Voice Engine Bar (AI Studio British Female Voice + Forced en-GB Offline Fallback) -->
+            <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-extrabold text-slate-600 flex items-center gap-1">
+                        <i class="ph-fill ph-microphone-stage text-sky-600 text-sm"></i>
+                        Teacher Voice:
+                    </span>
+
+                    <!-- Engine Toggle Pill -->
+                    <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200">
+                        <button id="voiceModeAiBtn" onclick="setVoiceMode('ai')"
+                            class="flex items-center gap-1 px-2.5 py-1 rounded-lg font-extrabold transition-all bg-white text-sky-700 shadow-sm">
+                            <span>🎙️ Recorded voices (British Female)</span>
+                        </button>
+                        <button id="voiceModeBrowserBtn" onclick="setVoiceMode('browser')"
+                            class="flex items-center gap-1 px-2.5 py-1 rounded-lg font-extrabold transition-all text-slate-600 hover:text-slate-900">
+                            <span>🇬🇧 Device voice (optional)</span>
+                        </button>
+                    </div>
+
+                    <!-- Studio Voice Persona Selector -->
+                    <select id="aiVoicePersonaSelect" onchange="changeAiVoicePersona(this.value)"
+                        class="bg-sky-50 border border-sky-200 text-sky-900 font-extrabold rounded-xl px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-sky-300 cursor-pointer"
+                        title="Choose recorded British female teacher voice">
+                        <option value="Aoede" selected>🎙️ Sonia (British English)</option>
+                        <option value="Leda">🎙️ Libby (British English)</option>
+                        <option value="Kore">🎙️ Maisie (British English)</option>
+                        <option value="Sulafat">🎙️ Hollie (British English)</option>
+                    </select>
+                </div>
+
+                <!-- Preload Cache Status & Test Button -->
+                <div class="flex items-center gap-2">
+                    <div id="voiceCacheStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-bold">
+                        <span id="voiceStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span id="voiceStatusText">Recorded audio: 0/16 cached</span>
+                    </div>
+
+                    <button id="preloadVoicesBtn" onclick="preloadAllColorVoices()"
+                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-extrabold transition-all"
+                        title="Pre-load all 16 color pronunciations for zero-delay classroom tapping">
+                        <i class="ph-bold ph-cloud-arrow-down text-sm"></i>
+                        <span>Pre-load 16 Colors</span>
+                    </button>
+
+                    <button onclick="testCurrentVoice()"
+                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold transition-all"
+                        title="Hear a sample greeting">
+                        <i class="ph-fill ph-speaker-high text-sm text-sky-600"></i>
+                        <span>Test Voice</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         MAIN CONTENT CONTAINER
+         ========================================== -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-4">
+
+        <!-- ==========================================
+             VIEW 1: 16-COLOR WORKSHEET & DIGITAL MARKERS
+             ========================================== -->
+        <section id="worksheetView">
+
+            <!-- Interactive Marker / Colored Pencil Toolbar (No Print) -->
+            <div class="no-print bg-white rounded-3xl shadow-lg border-4 border-amber-200 p-4 mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3 pb-2 border-b-2 border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">🖍️</span>
+                        <div>
+                            <h2 class="kid-title text-lg sm:text-xl font-bold text-slate-800 leading-tight">
+                                Pick a Marker or Colored Pencil!
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-500 font-semibold">
+                                Tap a color below to hear its name, then color inside the matching empty dashed box!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tool Mode Controls & Progress Counter -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- Star Counter Badge -->
+                        <div class="flex items-center gap-1.5 bg-amber-50 border-2 border-amber-300 px-3.5 py-1.5 rounded-2xl">
+                            <i class="ph-fill ph-star text-amber-400 text-xl"></i>
+                            <span id="matchedCounter" class="kid-title font-bold text-lg text-amber-900">0 / 16</span>
+                            <span class="text-xs font-extrabold text-amber-700 uppercase">Matched</span>
+                        </div>
+
+                        <!-- Coloring Mode Toggle: Crayon Scribble vs Instant Fill -->
+                        <div class="inline-flex rounded-2xl bg-slate-100 p-1 border border-slate-200">
+                            <button id="toolBrushBtn" onclick="setDrawTool('brush')"
+                                class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-white text-slate-800 shadow-sm">
+                                <i class="ph-fill ph-pencil-circle text-base text-sky-600"></i>
+                                <span>Marker Draw</span>
+                            </button>
+                            <button id="toolFillBtn" onclick="setDrawTool('fill')"
+                                class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:text-slate-900">
+                                <i class="ph-fill ph-paint-bucket text-base text-pink-500"></i>
+                                <span>Tap to Fill</span>
+                            </button>
+                        </div>
+
+                        <!-- Speak All / Reset Buttons -->
+                        <button onclick="clearAllBoxes()"
+                            class="flex items-center gap-1 px-3 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs sm:text-sm border border-rose-200 transition-all"
+                            title="Erase all empty boxes to start over">
+                            <i class="ph-bold ph-eraser text-base"></i>
+                            <span>Clear All</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 16 Interactive Markers Palette Row -->
+                <div id="markerPalette" class="grid grid-cols-4 sm:grid-cols-8 lg:grid-cols-16 gap-2 pt-2">
+                    <!-- Populated dynamically by JS -->
+                </div>
+
+                <!-- Active Selected Marker Banner -->
+                <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-600">
+                    <div class="flex items-center gap-2">
+                        <span>Selected Marker:</span>
+                        <span id="activeMarkerBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full border-2 border-slate-300 bg-white font-extrabold text-slate-800 shadow-sm">
+                            <span id="activeMarkerSwatch" class="w-4 h-4 rounded-full inline-block border border-slate-400"></span>
+                            <span id="activeMarkerName">Red</span>
+                        </span>
+                        <button onclick="speakCurrentMarker()" class="inline-flex items-center gap-1 text-sky-600 hover:text-sky-700 underline ml-1">
+                            <i class="ph-fill ph-speaker-high"></i> Say it again
+                        </button>
+                    </div>
+                    <div class="text-slate-500 flex items-center gap-1">
+                        <i class="ph-fill ph-info text-sky-500"></i>
+                        <span>Tip: Tap any card's 🔊 button to hear the color spoken aloud!</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 16-Color Cards Grid (Both Screen & Print) -->
+            <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <!-- Populated dynamically by JS -->
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             VIEW 2: "LISTEN & FIND THE COLOR!" MINI-GAME
+             ========================================== -->
+        <section id="quizView" class="hidden no-print">
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border-4 border-amber-300 p-5 sm:p-8 text-center">
+                <!-- Top Score & Progress -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <span class="text-3xl">🎧</span>
+                        <div class="text-left">
+                            <h2 class="kid-title text-xl sm:text-2xl font-bold text-slate-800">Listen & Find the Color!</h2>
+                            <p class="text-xs sm:text-sm font-bold text-slate-500">Tap the big speaker, listen to the English color word, and tap the matching color!</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <!-- Difficulty Toggle (4 choices vs 8 choices vs All 16) -->
+                        <div class="inline-flex rounded-2xl bg-slate-100 p-1 border border-slate-200 text-xs font-extrabold">
+                            <button id="diff4Btn" onclick="setQuizDifficulty(4)" class="px-3 py-1.5 rounded-xl bg-white text-slate-800 shadow-sm">4 Colors</button>
+                            <button id="diff8Btn" onclick="setQuizDifficulty(8)" class="px-3 py-1.5 rounded-xl text-slate-600">8 Colors</button>
+                            <button id="diff16Btn" onclick="setQuizDifficulty(16)" class="px-3 py-1.5 rounded-xl text-slate-600">All 16</button>
+                        </div>
+
+                        <div class="bg-amber-100 border-2 border-amber-300 px-4 py-1.5 rounded-2xl flex items-center gap-1.5">
+                            <i class="ph-fill ph-trophy text-amber-500 text-xl"></i>
+                            <span id="quizScoreText" class="kid-title text-xl font-bold text-amber-900">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Giant Audio Prompt Button for Pre-Readers -->
+                <div class="my-4 flex flex-col items-center">
+                    <button id="quizSpeakBtn" onclick="speakQuizPrompt()"
+                        class="pulse-audio group relative inline-flex items-center gap-4 px-8 py-5 rounded-3xl bg-gradient-to-b from-sky-400 to-sky-600 hover:from-sky-500 hover:to-sky-700 active:scale-95 text-white shadow-xl transition-all cursor-pointer">
+                        <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center">
+                            <i class="ph-fill ph-speaker-high text-4xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-xs uppercase tracking-wider font-extrabold text-sky-100">Tap to Listen</div>
+                            <div id="quizPromptLabel" class="kid-title text-2xl sm:text-4xl font-bold">Find: ???</div>
+                        </div>
+                    </button>
+
+                    <!-- Show/Hide written word helper for emerging readers -->
+                    <label class="mt-3 inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-500 cursor-pointer">
+                        <input type="checkbox" id="showWordHintToggle" checked onchange="updateQuizPromptDisplay()" class="rounded text-sky-500 focus:ring-sky-400 w-4 h-4">
+                        <span>Show color word on button</span>
+                    </label>
+                </div>
+
+                <!-- Feedback Message Banner -->
+                <div id="quizFeedback" class="h-10 flex items-center justify-center my-2">
+                    <span class="kid-title text-lg sm:text-xl font-bold text-slate-600">👆 Tap the matching color below!</span>
+                </div>
+
+                <!-- Color Choices Grid -->
+                <div id="quizChoicesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mt-4">
+                    <!-- Populated dynamically by JS -->
+                </div>
+
+                <!-- Next Question Button -->
+                <div class="mt-8 pt-4 border-t border-slate-100 flex justify-center">
+                    <button onclick="nextQuizRound()"
+                        class="kid-title inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-base shadow-md transition-all">
+                        <i class="ph-bold ph-arrows-clockwise text-lg"></i>
+                        <span>Skip / Next Color</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         CELEBRATION MODAL (When all 16 boxes are matched!)
+         ========================================== -->
+    <div id="celebrationModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-4 border-amber-300 animate-pop">
+            <div class="text-6xl mb-3">🏆🌈🎉</div>
+            <h3 class="kid-title text-3xl font-bold text-slate-800 mb-2">Amazing Job!</h3>
+            <p class="text-slate-600 font-bold mb-6">
+                You colored and matched all <span class="text-sky-600 font-extrabold">16 English colors</span>!
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="closeCelebrationModal()"
+                    class="kid-title px-6 py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-lg shadow-md">
+                    Keep Exploring
+                </button>
+                <button onclick="closeCelebrationModal(); clearAllBoxes();"
+                    class="kid-title px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold text-lg shadow-md">
+                    Color Again!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================
+           EXACT 16 COLORS SPECIFICATION
+           ========================================== */
+        const COLORS = [
+            { id: 1,  name: "Red",         hex: "#f44336", textDark: false },
+            { id: 2,  name: "Blue",        hex: "#2196f3", textDark: false },
+            { id: 3,  name: "Green",       hex: "#4caf50", textDark: false },
+            { id: 4,  name: "Yellow",      hex: "#ffeb3b", textDark: true  },
+            { id: 5,  name: "Orange",      hex: "#ff6600", textDark: false },
+            { id: 6,  name: "Purple",      hex: "#9c27b0", textDark: false },
+            { id: 7,  name: "Pink",        hex: "#f06292", textDark: false },
+            { id: 8,  name: "Black",       hex: "#212121", textDark: false },
+            { id: 9,  name: "White",       hex: "#ffffff", textDark: true,  isWhite: true },
+            { id: 10, name: "Brown",       hex: "#795548", textDark: false },
+            { id: 11, name: "Golden",      hex: "#FFD700", textDark: true,  sheen: "golden" },
+            { id: 12, name: "Silver",      hex: "#C0C0C0", textDark: true,  sheen: "silver" },
+            { id: 13, name: "Violet",      hex: "#8A2BE2", textDark: false },
+            { id: 14, name: "Gray",        hex: "#9E9E9E", textDark: false },
+            { id: 15, name: "Light Blue",  hex: "#03A9F4", textDark: false },
+            { id: 16, name: "Fluo Yellow", hex: "#CCFF00", textDark: true,  sheen: "fluo" }
+        ];
+
+        /* ==========================================
+           STATE MANAGEMENT
+           ========================================== */
+        let currentMode = 'worksheet'; // 'worksheet' | 'quiz'
+        let selectedMarker = COLORS[0];
+        let drawTool = 'brush'; // 'brush' | 'fill'
+        let matchedCardIds = new Set();
+        const canvasMap = new Map(); // cardId -> { canvas, ctx, inkPixels }
+
+        // Audio Quiz State
+        let quizDifficulty = 4;
+        let currentQuizTarget = null;
+        let quizScore = 0;
+        let quizLocked = false;
+        let quizRoundSerial=0;
+
+        // Web Audio Synthesizer for Cheerful Kid Sound Effects
+        let audioCtx = null;
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {try{audioCtx=new AudioContextClass({sampleRate:24000});}catch(e){audioCtx=new AudioContextClass();}}
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSoundEffect(type) {
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                if (type === 'pop') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.09);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === 'success') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                    notes.forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                        gain.gain.setValueAtTime(0.22, now + idx * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.08);
+                        osc.stop(now + idx * 0.08 + 0.25);
+                    });
+                } else if (type === 'oops') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(240, now);
+                    osc.frequency.linearRampToValueAtTime(170, now + 0.22);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.24);
+                }
+            } catch (e) {
+                // Ignore audio errors on restricted devices
+            }
+        }
+
+        /* ==========================================
+           UPGRADED NATURAL BRITISH FEMALE VOICE ENGINE
+           1) Pre-recorded Microsoft Edge Neural audio (local cache)
+           2) Strictly Forced British English (en-GB) Female Browser Fallback
+           ========================================== */
+        const LOCAL_SPEECH = {"Aoede":{"file":"voice-aoede.mp3","voice":"en-GB-SoniaNeural","clips":{"Hello children! Let's learn our colours!":{"start":0.0,"duration":3.89},"Hello children! Let's colour and match all sixteen colours together!":{"start":4.03,"duration":5.54},"Amazing job! You matched all sixteen colors!":{"start":9.71,"duration":4.54},"Red":{"start":14.39,"duration":0.76},"Find... Red!":{"start":15.29,"duration":2.28},"Great job! Red!":{"start":17.71,"duration":2.5},"Yes! That is Red!":{"start":20.35,"duration":2.66},"Oops! That is Red.":{"start":23.15,"duration":2.55},"Can you find Red?":{"start":25.84,"duration":1.39},"That is Red.":{"start":27.37,"duration":1.1},"Try again! Find Red.":{"start":28.61,"duration":3.01},"Blue":{"start":31.76,"duration":0.77},"Find... Blue!":{"start":32.67,"duration":2.37},"Great job! Blue!":{"start":35.18,"duration":2.59},"Yes! That is Blue!":{"start":37.91,"duration":2.75},"Oops! That is Blue.":{"start":40.8,"duration":2.66},"Can you find Blue?":{"start":43.6,"duration":1.49},"That is Blue.":{"start":45.23,"duration":1.22},"Try again! Find Blue.":{"start":46.59,"duration":3.12},"Green":{"start":49.85,"duration":0.8},"Find... Green!":{"start":50.79,"duration":2.44},"Great job! Green!":{"start":53.37,"duration":2.66},"Yes! That is Green!":{"start":56.17,"duration":2.82},"Oops! That is Green.":{"start":59.13,"duration":2.69},"Can you find Green?":{"start":61.96,"duration":1.52},"That is Green.":{"start":63.62,"duration":1.23},"Try again! Find Green.":{"start":64.99,"duration":3.18},"Yellow":{"start":68.31,"duration":0.87},"Find... Yellow!":{"start":69.32,"duration":2.44},"Great job! Yellow!":{"start":71.9,"duration":2.66},"Yes! That is Yellow!":{"start":74.7,"duration":2.79},"Oops! That is Yellow.":{"start":77.63,"duration":2.67},"Can you find Yellow?":{"start":80.44,"duration":1.58},"That is Yellow.":{"start":82.16,"duration":1.22},"Try again! Find Yellow.":{"start":83.52,"duration":3.18},"Orange":{"start":86.84,"duration":0.8},"Find... Orange!":{"start":87.78,"duration":2.45},"Great job! Orange!":{"start":90.37,"duration":2.67},"Yes! That is Orange!":{"start":93.18,"duration":2.85},"Oops! That is Orange.":{"start":96.17,"duration":2.72},"Can you find Orange?":{"start":99.03,"duration":1.59},"That is Orange.":{"start":100.76,"duration":1.27},"Try again! Find Orange.":{"start":102.17,"duration":3.21},"Purple":{"start":105.52,"duration":0.87},"Find... Purple!":{"start":106.53,"duration":2.52},"Great job! Purple!":{"start":109.19,"duration":2.74},"Yes! That is Purple!":{"start":112.07,"duration":2.91},"Oops! That is Purple.":{"start":115.12,"duration":2.78},"Can you find Purple?":{"start":118.04,"duration":1.6},"That is Purple.":{"start":119.78,"duration":1.32},"Try again! Find Purple.":{"start":121.24,"duration":3.25},"Pink":{"start":124.63,"duration":0.74},"Find... Pink!":{"start":125.51,"duration":2.33},"Great job! Pink!":{"start":127.98,"duration":2.55},"Yes! That is Pink!":{"start":130.67,"duration":2.73},"Oops! That is Pink.":{"start":133.54,"duration":2.61},"Can you find Pink?":{"start":136.29,"duration":1.44},"That is Pink.":{"start":137.87,"duration":1.16},"Try again! Find Pink.":{"start":139.17,"duration":3.14},"Black":{"start":142.45,"duration":0.76},"Find... Black!":{"start":143.35,"duration":2.36},"Great job! Black!":{"start":145.85,"duration":2.58},"Yes! That is Black!":{"start":148.57,"duration":2.72},"Oops! That is Black.":{"start":151.43,"duration":2.62},"Can you find Black?":{"start":154.19,"duration":1.5},"That is Black.":{"start":155.83,"duration":1.17},"Try again! Find Black.":{"start":157.14,"duration":3.15},"White":{"start":160.43,"duration":0.86},"Find... White!":{"start":161.43,"duration":2.42},"Great job! White!":{"start":163.99,"duration":2.64},"Yes! That is White!":{"start":166.77,"duration":2.76},"Oops! That is White.":{"start":169.67,"duration":2.65},"Can you find White?":{"start":172.46,"duration":1.57},"That is White.":{"start":174.17,"duration":1.21},"Try again! Find White.":{"start":175.52,"duration":3.13},"Brown":{"start":178.79,"duration":0.81},"Find... Brown!":{"start":179.74,"duration":2.47},"Great job! Brown!":{"start":182.35,"duration":2.69},"Yes! That is Brown!":{"start":185.18,"duration":2.86},"Oops! That is Brown.":{"start":188.18,"duration":2.7},"Can you find Brown?":{"start":191.02,"duration":1.53},"That is Brown.":{"start":192.69,"duration":1.26},"Try again! Find Brown.":{"start":194.09,"duration":3.2},"Golden":{"start":197.43,"duration":0.91},"Find... Golden!":{"start":198.48,"duration":2.49},"Great job! Golden!":{"start":201.11,"duration":2.71},"Yes! That is Golden!":{"start":203.96,"duration":2.95},"Oops! That is Golden.":{"start":207.05,"duration":2.8},"Can you find Golden?":{"start":209.99,"duration":1.64},"That is Golden.":{"start":211.77,"duration":1.34},"Try again! Find Golden.":{"start":213.25,"duration":3.31},"Silver":{"start":216.7,"duration":0.96},"Find... Silver!":{"start":217.8,"duration":2.54},"Great job! Silver!":{"start":220.48,"duration":2.76},"Yes! That is Silver!":{"start":223.38,"duration":2.91},"Oops! That is Silver.":{"start":226.43,"duration":2.75},"Can you find Silver?":{"start":229.32,"duration":1.57},"That is Silver.":{"start":231.03,"duration":1.31},"Try again! Find Silver.":{"start":232.48,"duration":3.24},"Violet":{"start":235.86,"duration":0.94},"Find... Violet!":{"start":236.94,"duration":2.55},"Great job! Violet!":{"start":239.63,"duration":2.79},"Yes! That is Violet!":{"start":242.56,"duration":2.9},"Oops! That is Violet.":{"start":245.6,"duration":2.77},"Can you find Violet?":{"start":248.51,"duration":1.62},"That is Violet.":{"start":250.27,"duration":1.33},"Try again! Find Violet.":{"start":251.74,"duration":3.29},"Gray":{"start":255.17,"duration":0.73},"Find... Gray!":{"start":256.04,"duration":2.36},"Great job! Gray!":{"start":258.54,"duration":2.58},"Yes! That is Gray!":{"start":261.26,"duration":2.83},"Oops! That is Gray.":{"start":264.23,"duration":2.7},"Can you find Gray?":{"start":267.07,"duration":1.49},"That is Gray.":{"start":268.7,"duration":1.24},"Try again! Find Gray.":{"start":270.08,"duration":3.18},"Light Blue":{"start":273.4,"duration":1.14},"Find... Light Blue!":{"start":274.68,"duration":2.69},"Great job! Light Blue!":{"start":277.51,"duration":2.91},"Yes! That is Light Blue!":{"start":280.56,"duration":3.04},"Oops! That is Light Blue.":{"start":283.74,"duration":2.91},"Can you find Light Blue?":{"start":286.79,"duration":1.73},"That is Light Blue.":{"start":288.66,"duration":1.46},"Try again! Find Light Blue.":{"start":290.26,"duration":3.41},"Fluo Yellow":{"start":293.81,"duration":1.35},"Find... Fluo Yellow!":{"start":295.3,"duration":2.96},"Great job! Fluo Yellow!":{"start":298.4,"duration":3.18},"Yes! That is Fluo Yellow!":{"start":301.72,"duration":3.21},"Oops! That is Fluo Yellow.":{"start":305.07,"duration":3.11},"Can you find Fluo Yellow?":{"start":308.32,"duration":2.06},"That is Fluo Yellow.":{"start":310.52,"duration":1.67},"Try again! Find Fluo Yellow.":{"start":312.33,"duration":3.68}}},"Leda":{"file":"voice-leda.mp3","voice":"en-GB-LibbyNeural","clips":{"Hello children! Let's learn our colours!":{"start":0.0,"duration":3.89},"Hello children! Let's colour and match all sixteen colours together!":{"start":4.03,"duration":5.54},"Amazing job! You matched all sixteen colors!":{"start":9.71,"duration":4.54},"Red":{"start":14.39,"duration":0.76},"Find... Red!":{"start":15.29,"duration":2.28},"Great job! Red!":{"start":17.71,"duration":2.5},"Yes! That is Red!":{"start":20.35,"duration":2.66},"Oops! That is Red.":{"start":23.15,"duration":2.55},"Can you find Red?":{"start":25.84,"duration":1.38},"That is Red.":{"start":27.36,"duration":1.1},"Try again! Find Red.":{"start":28.6,"duration":3.01},"Blue":{"start":31.75,"duration":0.77},"Find... Blue!":{"start":32.66,"duration":2.37},"Great job! Blue!":{"start":35.17,"duration":2.59},"Yes! That is Blue!":{"start":37.9,"duration":2.75},"Oops! That is Blue.":{"start":40.79,"duration":2.66},"Can you find Blue?":{"start":43.59,"duration":1.49},"That is Blue.":{"start":45.22,"duration":1.22},"Try again! Find Blue.":{"start":46.58,"duration":3.12},"Green":{"start":49.84,"duration":0.8},"Find... Green!":{"start":50.78,"duration":2.44},"Great job! Green!":{"start":53.36,"duration":2.66},"Yes! That is Green!":{"start":56.16,"duration":2.82},"Oops! That is Green.":{"start":59.12,"duration":2.69},"Can you find Green?":{"start":61.95,"duration":1.52},"That is Green.":{"start":63.61,"duration":1.23},"Try again! Find Green.":{"start":64.98,"duration":3.18},"Yellow":{"start":68.3,"duration":0.87},"Find... Yellow!":{"start":69.31,"duration":2.44},"Great job! Yellow!":{"start":71.89,"duration":2.66},"Yes! That is Yellow!":{"start":74.69,"duration":2.79},"Oops! That is Yellow.":{"start":77.62,"duration":2.67},"Can you find Yellow?":{"start":80.43,"duration":1.58},"That is Yellow.":{"start":82.15,"duration":1.22},"Try again! Find Yellow.":{"start":83.51,"duration":3.18},"Orange":{"start":86.83,"duration":0.8},"Find... Orange!":{"start":87.77,"duration":2.45},"Great job! Orange!":{"start":90.36,"duration":2.67},"Yes! That is Orange!":{"start":93.17,"duration":2.85},"Oops! That is Orange.":{"start":96.16,"duration":2.72},"Can you find Orange?":{"start":99.02,"duration":1.58},"That is Orange.":{"start":100.74,"duration":1.27},"Try again! Find Orange.":{"start":102.15,"duration":3.21},"Purple":{"start":105.5,"duration":0.87},"Find... Purple!":{"start":106.51,"duration":2.52},"Great job! Purple!":{"start":109.17,"duration":2.74},"Yes! That is Purple!":{"start":112.05,"duration":2.91},"Oops! That is Purple.":{"start":115.1,"duration":2.78},"Can you find Purple?":{"start":118.02,"duration":1.6},"That is Purple.":{"start":119.76,"duration":1.32},"Try again! Find Purple.":{"start":121.22,"duration":3.25},"Pink":{"start":124.61,"duration":0.74},"Find... Pink!":{"start":125.49,"duration":2.33},"Great job! Pink!":{"start":127.96,"duration":2.55},"Yes! That is Pink!":{"start":130.65,"duration":2.73},"Oops! That is Pink.":{"start":133.52,"duration":2.61},"Can you find Pink?":{"start":136.27,"duration":1.44},"That is Pink.":{"start":137.85,"duration":1.16},"Try again! Find Pink.":{"start":139.15,"duration":3.14},"Black":{"start":142.43,"duration":0.76},"Find... Black!":{"start":143.33,"duration":2.36},"Great job! Black!":{"start":145.83,"duration":2.58},"Yes! That is Black!":{"start":148.55,"duration":2.72},"Oops! That is Black.":{"start":151.41,"duration":2.62},"Can you find Black?":{"start":154.17,"duration":1.5},"That is Black.":{"start":155.81,"duration":1.17},"Try again! Find Black.":{"start":157.12,"duration":3.15},"White":{"start":160.41,"duration":0.86},"Find... White!":{"start":161.41,"duration":2.42},"Great job! White!":{"start":163.97,"duration":2.64},"Yes! That is White!":{"start":166.75,"duration":2.76},"Oops! That is White.":{"start":169.65,"duration":2.65},"Can you find White?":{"start":172.44,"duration":1.57},"That is White.":{"start":174.15,"duration":1.21},"Try again! Find White.":{"start":175.5,"duration":3.13},"Brown":{"start":178.77,"duration":0.81},"Find... Brown!":{"start":179.72,"duration":2.47},"Great job! Brown!":{"start":182.33,"duration":2.69},"Yes! That is Brown!":{"start":185.16,"duration":2.86},"Oops! That is Brown.":{"start":188.16,"duration":2.7},"Can you find Brown?":{"start":191.0,"duration":1.53},"That is Brown.":{"start":192.67,"duration":1.26},"Try again! Find Brown.":{"start":194.07,"duration":3.2},"Golden":{"start":197.41,"duration":0.91},"Find... Golden!":{"start":198.46,"duration":2.49},"Great job! Golden!":{"start":201.09,"duration":2.71},"Yes! That is Golden!":{"start":203.94,"duration":2.95},"Oops! That is Golden.":{"start":207.03,"duration":2.8},"Can you find Golden?":{"start":209.97,"duration":1.64},"That is Golden.":{"start":211.75,"duration":1.34},"Try again! Find Golden.":{"start":213.23,"duration":3.31},"Silver":{"start":216.68,"duration":0.96},"Find... Silver!":{"start":217.78,"duration":2.54},"Great job! Silver!":{"start":220.46,"duration":2.76},"Yes! That is Silver!":{"start":223.36,"duration":2.91},"Oops! That is Silver.":{"start":226.41,"duration":2.75},"Can you find Silver?":{"start":229.3,"duration":1.57},"That is Silver.":{"start":231.01,"duration":1.31},"Try again! Find Silver.":{"start":232.46,"duration":3.24},"Violet":{"start":235.84,"duration":0.94},"Find... Violet!":{"start":236.92,"duration":2.55},"Great job! Violet!":{"start":239.61,"duration":2.79},"Yes! That is Violet!":{"start":242.54,"duration":2.9},"Oops! That is Violet.":{"start":245.58,"duration":2.77},"Can you find Violet?":{"start":248.49,"duration":1.62},"That is Violet.":{"start":250.25,"duration":1.33},"Try again! Find Violet.":{"start":251.72,"duration":3.29},"Gray":{"start":255.15,"duration":0.73},"Find... Gray!":{"start":256.02,"duration":2.36},"Great job! Gray!":{"start":258.52,"duration":2.58},"Yes! That is Gray!":{"start":261.24,"duration":2.83},"Oops! That is Gray.":{"start":264.21,"duration":2.7},"Can you find Gray?":{"start":267.05,"duration":1.49},"That is Gray.":{"start":268.68,"duration":1.24},"Try again! Find Gray.":{"start":270.06,"duration":3.18},"Light Blue":{"start":273.38,"duration":1.14},"Find... Light Blue!":{"start":274.66,"duration":2.69},"Great job! Light Blue!":{"start":277.49,"duration":2.91},"Yes! That is Light Blue!":{"start":280.54,"duration":3.04},"Oops! That is Light Blue.":{"start":283.72,"duration":2.91},"Can you find Light Blue?":{"start":286.77,"duration":1.73},"That is Light Blue.":{"start":288.64,"duration":1.46},"Try again! Find Light Blue.":{"start":290.24,"duration":3.41},"Fluo Yellow":{"start":293.79,"duration":1.35},"Find... Fluo Yellow!":{"start":295.28,"duration":2.96},"Great job! Fluo Yellow!":{"start":298.38,"duration":3.18},"Yes! That is Fluo Yellow!":{"start":301.7,"duration":3.21},"Oops! That is Fluo Yellow.":{"start":305.05,"duration":3.11},"Can you find Fluo Yellow?":{"start":308.3,"duration":2.06},"That is Fluo Yellow.":{"start":310.5,"duration":1.67},"Try again! Find Fluo Yellow.":{"start":312.31,"duration":3.68}}},"Kore":{"file":"voice-kore.mp3","voice":"en-GB-MaisieNeural","clips":{"Hello children! Let's learn our colours!":{"start":0.0,"duration":3.89},"Hello children! Let's colour and match all sixteen colours together!":{"start":4.03,"duration":5.54},"Amazing job! You matched all sixteen colors!":{"start":9.71,"duration":4.54},"Red":{"start":14.39,"duration":0.76},"Find... Red!":{"start":15.29,"duration":2.28},"Great job! Red!":{"start":17.71,"duration":2.5},"Yes! That is Red!":{"start":20.35,"duration":2.66},"Oops! That is Red.":{"start":23.15,"duration":2.55},"Can you find Red?":{"start":25.84,"duration":1.39},"That is Red.":{"start":27.37,"duration":1.1},"Try again! Find Red.":{"start":28.61,"duration":3.01},"Blue":{"start":31.76,"duration":0.77},"Find... Blue!":{"start":32.67,"duration":2.37},"Great job! Blue!":{"start":35.18,"duration":2.59},"Yes! That is Blue!":{"start":37.91,"duration":2.75},"Oops! That is Blue.":{"start":40.8,"duration":2.66},"Can you find Blue?":{"start":43.6,"duration":1.49},"That is Blue.":{"start":45.23,"duration":1.22},"Try again! Find Blue.":{"start":46.59,"duration":3.12},"Green":{"start":49.85,"duration":0.8},"Find... Green!":{"start":50.79,"duration":2.44},"Great job! Green!":{"start":53.37,"duration":2.66},"Yes! That is Green!":{"start":56.17,"duration":2.82},"Oops! That is Green.":{"start":59.13,"duration":2.69},"Can you find Green?":{"start":61.96,"duration":1.52},"That is Green.":{"start":63.62,"duration":1.23},"Try again! Find Green.":{"start":64.99,"duration":3.18},"Yellow":{"start":68.31,"duration":0.87},"Find... Yellow!":{"start":69.32,"duration":2.44},"Great job! Yellow!":{"start":71.9,"duration":2.66},"Yes! That is Yellow!":{"start":74.7,"duration":2.79},"Oops! That is Yellow.":{"start":77.63,"duration":2.67},"Can you find Yellow?":{"start":80.44,"duration":1.58},"That is Yellow.":{"start":82.16,"duration":1.22},"Try again! Find Yellow.":{"start":83.52,"duration":3.18},"Orange":{"start":86.84,"duration":0.8},"Find... Orange!":{"start":87.78,"duration":2.45},"Great job! Orange!":{"start":90.37,"duration":2.67},"Yes! That is Orange!":{"start":93.18,"duration":2.85},"Oops! That is Orange.":{"start":96.17,"duration":2.72},"Can you find Orange?":{"start":99.03,"duration":1.58},"That is Orange.":{"start":100.75,"duration":1.27},"Try again! Find Orange.":{"start":102.16,"duration":3.21},"Purple":{"start":105.51,"duration":0.87},"Find... Purple!":{"start":106.52,"duration":2.52},"Great job! Purple!":{"start":109.18,"duration":2.74},"Yes! That is Purple!":{"start":112.06,"duration":2.91},"Oops! That is Purple.":{"start":115.11,"duration":2.78},"Can you find Purple?":{"start":118.03,"duration":1.6},"That is Purple.":{"start":119.77,"duration":1.32},"Try again! Find Purple.":{"start":121.23,"duration":3.25},"Pink":{"start":124.62,"duration":0.74},"Find... Pink!":{"start":125.5,"duration":2.33},"Great job! Pink!":{"start":127.97,"duration":2.55},"Yes! That is Pink!":{"start":130.66,"duration":2.73},"Oops! That is Pink.":{"start":133.53,"duration":2.61},"Can you find Pink?":{"start":136.28,"duration":1.44},"That is Pink.":{"start":137.86,"duration":1.16},"Try again! Find Pink.":{"start":139.16,"duration":3.14},"Black":{"start":142.44,"duration":0.76},"Find... Black!":{"start":143.34,"duration":2.36},"Great job! Black!":{"start":145.84,"duration":2.58},"Yes! That is Black!":{"start":148.56,"duration":2.72},"Oops! That is Black.":{"start":151.42,"duration":2.62},"Can you find Black?":{"start":154.18,"duration":1.5},"That is Black.":{"start":155.82,"duration":1.18},"Try again! Find Black.":{"start":157.14,"duration":3.15},"White":{"start":160.43,"duration":0.86},"Find... White!":{"start":161.43,"duration":2.42},"Great job! White!":{"start":163.99,"duration":2.64},"Yes! That is White!":{"start":166.77,"duration":2.76},"Oops! That is White.":{"start":169.67,"duration":2.65},"Can you find White?":{"start":172.46,"duration":1.57},"That is White.":{"start":174.17,"duration":1.21},"Try again! Find White.":{"start":175.52,"duration":3.13},"Brown":{"start":178.79,"duration":0.81},"Find... Brown!":{"start":179.74,"duration":2.47},"Great job! Brown!":{"start":182.35,"duration":2.69},"Yes! That is Brown!":{"start":185.18,"duration":2.86},"Oops! That is Brown.":{"start":188.18,"duration":2.7},"Can you find Brown?":{"start":191.02,"duration":1.53},"That is Brown.":{"start":192.69,"duration":1.26},"Try again! Find Brown.":{"start":194.09,"duration":3.2},"Golden":{"start":197.43,"duration":0.91},"Find... Golden!":{"start":198.48,"duration":2.49},"Great job! Golden!":{"start":201.11,"duration":2.71},"Yes! That is Golden!":{"start":203.96,"duration":2.95},"Oops! That is Golden.":{"start":207.05,"duration":2.8},"Can you find Golden?":{"start":209.99,"duration":1.64},"That is Golden.":{"start":211.77,"duration":1.34},"Try again! Find Golden.":{"start":213.25,"duration":3.31},"Silver":{"start":216.7,"duration":0.97},"Find... Silver!":{"start":217.81,"duration":2.54},"Great job! Silver!":{"start":220.49,"duration":2.76},"Yes! That is Silver!":{"start":223.39,"duration":2.91},"Oops! That is Silver.":{"start":226.44,"duration":2.75},"Can you find Silver?":{"start":229.33,"duration":1.57},"That is Silver.":{"start":231.04,"duration":1.31},"Try again! Find Silver.":{"start":232.49,"duration":3.24},"Violet":{"start":235.87,"duration":0.94},"Find... Violet!":{"start":236.95,"duration":2.55},"Great job! Violet!":{"start":239.64,"duration":2.79},"Yes! That is Violet!":{"start":242.57,"duration":2.9},"Oops! That is Violet.":{"start":245.61,"duration":2.77},"Can you find Violet?":{"start":248.52,"duration":1.62},"That is Violet.":{"start":250.28,"duration":1.33},"Try again! Find Violet.":{"start":251.75,"duration":3.29},"Gray":{"start":255.18,"duration":0.73},"Find... Gray!":{"start":256.05,"duration":2.36},"Great job! Gray!":{"start":258.55,"duration":2.58},"Yes! That is Gray!":{"start":261.27,"duration":2.83},"Oops! That is Gray.":{"start":264.24,"duration":2.7},"Can you find Gray?":{"start":267.08,"duration":1.49},"That is Gray.":{"start":268.71,"duration":1.24},"Try again! Find Gray.":{"start":270.09,"duration":3.18},"Light Blue":{"start":273.41,"duration":1.14},"Find... Light Blue!":{"start":274.69,"duration":2.69},"Great job! Light Blue!":{"start":277.52,"duration":2.91},"Yes! That is Light Blue!":{"start":280.57,"duration":3.04},"Oops! That is Light Blue.":{"start":283.75,"duration":2.91},"Can you find Light Blue?":{"start":286.8,"duration":1.73},"That is Light Blue.":{"start":288.67,"duration":1.46},"Try again! Find Light Blue.":{"start":290.27,"duration":3.41},"Fluo Yellow":{"start":293.82,"duration":1.35},"Find... Fluo Yellow!":{"start":295.31,"duration":2.96},"Great job! Fluo Yellow!":{"start":298.41,"duration":3.18},"Yes! That is Fluo Yellow!":{"start":301.73,"duration":3.21},"Oops! That is Fluo Yellow.":{"start":305.08,"duration":3.11},"Can you find Fluo Yellow?":{"start":308.33,"duration":2.06},"That is Fluo Yellow.":{"start":310.53,"duration":1.67},"Try again! Find Fluo Yellow.":{"start":312.34,"duration":3.68}}},"Sulafat":{"file":"voice-sulafat.mp3","voice":"en-GB-HollieNeural","clips":{"Hello children! Let's learn our colours!":{"start":0.0,"duration":3.89},"Hello children! Let's colour and match all sixteen colours together!":{"start":4.03,"duration":5.54},"Amazing job! You matched all sixteen colors!":{"start":9.71,"duration":4.54},"Red":{"start":14.39,"duration":0.76},"Find... Red!":{"start":15.29,"duration":2.28},"Great job! Red!":{"start":17.71,"duration":2.5},"Yes! That is Red!":{"start":20.35,"duration":2.66},"Oops! That is Red.":{"start":23.15,"duration":2.55},"Can you find Red?":{"start":25.84,"duration":1.38},"That is Red.":{"start":27.36,"duration":1.1},"Try again! Find Red.":{"start":28.6,"duration":3.01},"Blue":{"start":31.75,"duration":0.77},"Find... Blue!":{"start":32.66,"duration":2.37},"Great job! Blue!":{"start":35.17,"duration":2.59},"Yes! That is Blue!":{"start":37.9,"duration":2.75},"Oops! That is Blue.":{"start":40.79,"duration":2.66},"Can you find Blue?":{"start":43.59,"duration":1.49},"That is Blue.":{"start":45.22,"duration":1.22},"Try again! Find Blue.":{"start":46.58,"duration":3.12},"Green":{"start":49.84,"duration":0.8},"Find... Green!":{"start":50.78,"duration":2.44},"Great job! Green!":{"start":53.36,"duration":2.66},"Yes! That is Green!":{"start":56.16,"duration":2.82},"Oops! That is Green.":{"start":59.12,"duration":2.69},"Can you find Green?":{"start":61.95,"duration":1.52},"That is Green.":{"start":63.61,"duration":1.23},"Try again! Find Green.":{"start":64.98,"duration":3.18},"Yellow":{"start":68.3,"duration":0.87},"Find... Yellow!":{"start":69.31,"duration":2.44},"Great job! Yellow!":{"start":71.89,"duration":2.66},"Yes! That is Yellow!":{"start":74.69,"duration":2.79},"Oops! That is Yellow.":{"start":77.62,"duration":2.67},"Can you find Yellow?":{"start":80.43,"duration":1.58},"That is Yellow.":{"start":82.15,"duration":1.22},"Try again! Find Yellow.":{"start":83.51,"duration":3.18},"Orange":{"start":86.83,"duration":0.8},"Find... Orange!":{"start":87.77,"duration":2.45},"Great job! Orange!":{"start":90.36,"duration":2.67},"Yes! That is Orange!":{"start":93.17,"duration":2.85},"Oops! That is Orange.":{"start":96.16,"duration":2.72},"Can you find Orange?":{"start":99.02,"duration":1.59},"That is Orange.":{"start":100.75,"duration":1.27},"Try again! Find Orange.":{"start":102.16,"duration":3.21},"Purple":{"start":105.51,"duration":0.87},"Find... Purple!":{"start":106.52,"duration":2.52},"Great job! Purple!":{"start":109.18,"duration":2.74},"Yes! That is Purple!":{"start":112.06,"duration":2.91},"Oops! That is Purple.":{"start":115.11,"duration":2.78},"Can you find Purple?":{"start":118.03,"duration":1.6},"That is Purple.":{"start":119.77,"duration":1.32},"Try again! Find Purple.":{"start":121.23,"duration":3.25},"Pink":{"start":124.62,"duration":0.74},"Find... Pink!":{"start":125.5,"duration":2.33},"Great job! Pink!":{"start":127.97,"duration":2.55},"Yes! That is Pink!":{"start":130.66,"duration":2.73},"Oops! That is Pink.":{"start":133.53,"duration":2.61},"Can you find Pink?":{"start":136.28,"duration":1.44},"That is Pink.":{"start":137.86,"duration":1.16},"Try again! Find Pink.":{"start":139.16,"duration":3.14},"Black":{"start":142.44,"duration":0.76},"Find... Black!":{"start":143.34,"duration":2.36},"Great job! Black!":{"start":145.84,"duration":2.58},"Yes! That is Black!":{"start":148.56,"duration":2.72},"Oops! That is Black.":{"start":151.42,"duration":2.62},"Can you find Black?":{"start":154.18,"duration":1.5},"That is Black.":{"start":155.82,"duration":1.17},"Try again! Find Black.":{"start":157.13,"duration":3.15},"White":{"start":160.42,"duration":0.86},"Find... White!":{"start":161.42,"duration":2.42},"Great job! White!":{"start":163.98,"duration":2.64},"Yes! That is White!":{"start":166.76,"duration":2.76},"Oops! That is White.":{"start":169.66,"duration":2.65},"Can you find White?":{"start":172.45,"duration":1.57},"That is White.":{"start":174.16,"duration":1.21},"Try again! Find White.":{"start":175.51,"duration":3.13},"Brown":{"start":178.78,"duration":0.81},"Find... Brown!":{"start":179.73,"duration":2.47},"Great job! Brown!":{"start":182.34,"duration":2.69},"Yes! That is Brown!":{"start":185.17,"duration":2.86},"Oops! That is Brown.":{"start":188.17,"duration":2.7},"Can you find Brown?":{"start":191.01,"duration":1.53},"That is Brown.":{"start":192.68,"duration":1.26},"Try again! Find Brown.":{"start":194.08,"duration":3.2},"Golden":{"start":197.42,"duration":0.91},"Find... Golden!":{"start":198.47,"duration":2.49},"Great job! Golden!":{"start":201.1,"duration":2.71},"Yes! That is Golden!":{"start":203.95,"duration":2.95},"Oops! That is Golden.":{"start":207.04,"duration":2.8},"Can you find Golden?":{"start":209.98,"duration":1.64},"That is Golden.":{"start":211.76,"duration":1.34},"Try again! Find Golden.":{"start":213.24,"duration":3.31},"Silver":{"start":216.69,"duration":0.96},"Find... Silver!":{"start":217.79,"duration":2.54},"Great job! Silver!":{"start":220.47,"duration":2.76},"Yes! That is Silver!":{"start":223.37,"duration":2.91},"Oops! That is Silver.":{"start":226.42,"duration":2.75},"Can you find Silver?":{"start":229.31,"duration":1.57},"That is Silver.":{"start":231.02,"duration":1.31},"Try again! Find Silver.":{"start":232.47,"duration":3.24},"Violet":{"start":235.85,"duration":0.94},"Find... Violet!":{"start":236.93,"duration":2.55},"Great job! Violet!":{"start":239.62,"duration":2.79},"Yes! That is Violet!":{"start":242.55,"duration":2.9},"Oops! That is Violet.":{"start":245.59,"duration":2.77},"Can you find Violet?":{"start":248.5,"duration":1.62},"That is Violet.":{"start":250.26,"duration":1.33},"Try again! Find Violet.":{"start":251.73,"duration":3.29},"Gray":{"start":255.16,"duration":0.73},"Find... Gray!":{"start":256.03,"duration":2.36},"Great job! Gray!":{"start":258.53,"duration":2.58},"Yes! That is Gray!":{"start":261.25,"duration":2.83},"Oops! That is Gray.":{"start":264.22,"duration":2.7},"Can you find Gray?":{"start":267.06,"duration":1.49},"That is Gray.":{"start":268.69,"duration":1.24},"Try again! Find Gray.":{"start":270.07,"duration":3.18},"Light Blue":{"start":273.39,"duration":1.14},"Find... Light Blue!":{"start":274.67,"duration":2.69},"Great job! Light Blue!":{"start":277.5,"duration":2.91},"Yes! That is Light Blue!":{"start":280.55,"duration":3.04},"Oops! That is Light Blue.":{"start":283.73,"duration":2.91},"Can you find Light Blue?":{"start":286.78,"duration":1.73},"That is Light Blue.":{"start":288.65,"duration":1.46},"Try again! Find Light Blue.":{"start":290.25,"duration":3.41},"Fluo Yellow":{"start":293.8,"duration":1.35},"Find... Fluo Yellow!":{"start":295.29,"duration":2.96},"Great job! Fluo Yellow!":{"start":298.39,"duration":3.18},"Yes! That is Fluo Yellow!":{"start":301.71,"duration":3.21},"Oops! That is Fluo Yellow.":{"start":305.06,"duration":3.11},"Can you find Fluo Yellow?":{"start":308.31,"duration":2.06},"That is Fluo Yellow.":{"start":310.51,"duration":1.67},"Try again! Find Fluo Yellow.":{"start":312.32,"duration":3.68}}}};
+        let voiceMode = 'ai'; // 'ai' | 'browser'
+        let aiVoiceName = 'Aoede'; // Warm, friendly female voice
+        const ttsAudioCache = new Map();
+        const pendingTtsRequests = new Map(); // prevents duplicate in-flight API calls
+        let activeAudioElement = null;
+        let isPreloadingVoices = false;
+
+        function setVoiceMode(mode) {
+            if(voiceMode!==mode){speechToken++;stopRecordedSpeech();}
+            voiceMode = mode;
+            const aiBtn = document.getElementById('voiceModeAiBtn');
+            const browserBtn = document.getElementById('voiceModeBrowserBtn');
+            const personaSelect = document.getElementById('aiVoicePersonaSelect');
+
+            if (mode === 'ai') {
+                aiBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg font-extrabold transition-all bg-white text-sky-700 shadow-sm';
+                browserBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg font-extrabold transition-all text-slate-600 hover:text-slate-900';
+                if (personaSelect) personaSelect.classList.remove('opacity-50', 'pointer-events-none');
+            } else {
+                browserBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg font-extrabold transition-all bg-white text-sky-700 shadow-sm';
+                aiBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg font-extrabold transition-all text-slate-600 hover:text-slate-900';
+                if (personaSelect) personaSelect.classList.add('opacity-50', 'pointer-events-none');
+            }
+            updateVoiceCacheStatusUI();
+        }
+
+        function changeAiVoicePersona(newPersona) {
+            aiVoiceName = newPersona;
+            voiceBuffers.forEach((value,key)=>{if(key!==newPersona)voiceBuffers.delete(key);});
+            ttsAudioCache.forEach((value,key)=>{if(!key.startsWith(newPersona+':'))ttsAudioCache.delete(key);});
+            updateVoiceCacheStatusUI();
+            speakText(`Hello children! Let's learn our colours!`);
+            // Trigger background pre-fetch for the newly selected persona
+            preloadAllColorVoices(true);
+        }
+
+        function testCurrentVoice() {
+            playSoundEffect('pop');
+            speakText(`Hello children! Let's colour and match all sixteen colours together!`);
+        }
+
+        function updateVoiceCacheStatusUI() {
+            const dot = document.getElementById('voiceStatusDot');
+            const textEl = document.getElementById('voiceStatusText');
+            const badge = document.getElementById('voiceCacheStatusBadge');
+            if (!dot || !textEl || !badge) return;
+
+            if (voiceMode === 'browser') {
+                const gbVoice = getBestBritishFemaleBrowserVoice();
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold';
+                textEl.textContent = gbVoice ? `en-GB: ${gbVoice.name.slice(0, 22)}` : 'en-GB Voice Ready';
+                return;
+            }
+
+            let cachedCount = 0;
+            COLORS.forEach(c => {
+                if (ttsAudioCache.has(`${aiVoiceName}:${c.name}`)) cachedCount++;
+            });
+
+            if (cachedCount === COLORS.length) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold';
+                textEl.textContent = `Recorded voice ready (${cachedCount}/16 Instant)`;
+            } else if (isPreloadingVoices) {
+                dot.className = 'w-2 h-2 rounded-full bg-sky-500 animate-ping';
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 font-bold';
+                textEl.textContent = `Loading recorded voice (${cachedCount}/16)...`;
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-bold';
+                textEl.textContent = `Recorded audio: ${cachedCount}/16 cached`;
+            }
+        }
+
+        const voiceBuffers = new Map();
+        async function fetchRecordedAudioUrl(text, voice = aiVoiceName) {
+            const voiceData=LOCAL_SPEECH[voice];
+            if (!voiceData || !voiceData.clips[text]) throw Error('Missing recorded prompt');
+            if (!voiceBuffers.has(voice)) {
+                if (!audioCtx) {
+                    const A=window.AudioContext||window.webkitAudioContext;
+                    if(!A) throw Error('Web Audio unavailable');
+                    try{audioCtx=new A({sampleRate:24000});}catch(e){audioCtx=new A();}
+                }
+                const pending=(async()=>{
+                    const response=await fetch(voiceData.file);
+                    if(!response.ok) throw Error('Cannot load local recorded speech');
+                    const buffer=await audioCtx.decodeAudioData(await response.arrayBuffer());
+                    if(voice===aiVoiceName){for(const [t,meta] of Object.entries(voiceData.clips))
+                        ttsAudioCache.set(voice+':'+t,{...meta,buffer});}
+                    updateVoiceCacheStatusUI();
+                    return buffer;
+                })();
+                voiceBuffers.set(voice,pending);
+                pending.catch(()=>{if(voiceBuffers.get(voice)===pending)voiceBuffers.delete(voice);});
+            }
+            const buffer=await voiceBuffers.get(voice);
+            return { ...voiceData.clips[text], buffer };
+        }
+
+        // Background Pre-loader for the 16 Core Color Names so classroom taps are 100% instant
+        async function preloadAllColorVoices(silent = false) {
+            if (isPreloadingVoices) return;
+            isPreloadingVoices = true;
+            updateVoiceCacheStatusUI();
+
+            const btn = document.getElementById('preloadVoicesBtn');
+            if (btn && !silent) {
+                btn.disabled = true;
+                btn.classList.add('opacity-60');
+            }
+
+            const voiceToLoad = aiVoiceName;
+            for (const color of COLORS) {
+                if(voiceToLoad!==aiVoiceName)break;
+                const key = `${voiceToLoad}:${color.name}`;
+                if (!ttsAudioCache.has(key)) {
+                    try {
+                        await fetchRecordedAudioUrl(color.name, voiceToLoad);
+                    } catch (e) {
+                        // If rate-limited or offline, stop background preloading gracefully
+                        break;
+                    }
+                }
+            }
+
+            isPreloadingVoices = false;
+            if (btn) {
+                btn.disabled = false;
+                btn.classList.remove('opacity-60');
+            }
+            updateVoiceCacheStatusUI();
+        }
+
+        // Strictly Forced British Female Browser Voice Selector (Fallback)
+        function getBestBritishFemaleBrowserVoice() {
+            if (!('speechSynthesis' in window)) return null;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices || voices.length === 0) return null;
+
+            // Priority list of natural British English female voices across Chrome, Edge, Safari, Windows, macOS
+            const preferredNames = [
+                'Google UK English Female',
+                'Microsoft Sonia Online (Natural)',
+                'Microsoft Libby Online (Natural)',
+                'Microsoft Maisie Online (Natural)',
+                'Microsoft Hazel',
+                'Serena',
+                'Kate',
+                'Martha',
+                'Stephanie',
+                'Shelley (English (UK))'
+            ];
+
+            for (const target of preferredNames) {
+                const match = voices.find(v => v.name.toLowerCase().includes(target.toLowerCase()));
+                if (match) return match;
+            }
+
+            // Next best: Any en-GB voice that doesn't explicitly say Male/Daniel/George/Arthur/Oliver/Ryan
+            const maleKeywords = ['male', 'daniel', 'george', 'arthur', 'oliver', 'ryan', 'thomas'];
+            const enGbFemale = voices.find(v => {
+                const lang = (v.lang || '').replace('_', '-').toLowerCase();
+                const nameLower = v.name.toLowerCase();
+                return lang.startsWith('en-gb') && !maleKeywords.some(m => nameLower.includes(m));
+            });
+            if (enGbFemale) return enGbFemale;
+
+            // Next best: Any en-GB voice at all
+            const anyEnGb = voices.find(v => (v.lang || '').replace('_', '-').toLowerCase().startsWith('en-gb'));
+            if (anyEnGb) return anyEnGb;
+
+            // Last resort: Warm English female voice (e.g., Samantha, Zira, Victoria, Karen)
+            const anyEnFemale = voices.find(v => {
+                const lang = (v.lang || '').toLowerCase();
+                const nameLower = v.name.toLowerCase();
+                return lang.startsWith('en') && (
+                    nameLower.includes('female') ||
+                    nameLower.includes('samantha') ||
+                    nameLower.includes('victoria') ||
+                    nameLower.includes('karen') ||
+                    nameLower.includes('moira') ||
+                    nameLower.includes('zira')
+                );
+            });
+            return anyEnFemale || voices.find(v => (v.lang || '').toLowerCase().startsWith('en')) || null;
+        }
+
+        function speakWithBrowserBritishFemale(text, rate = 0.9) {
+            if (!('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                // Strictly force British English regardless of local OS/Greek locale
+                utter.lang = 'en-GB';
+                utter.rate = rate;
+                utter.pitch = 1.06;
+
+                const chosenVoice = getBestBritishFemaleBrowserVoice();
+                if (chosenVoice) {
+                    utter.voice = chosenVoice;
+                }
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                console.warn('Browser speech synthesis error:', e);
+            }
+        }
+
+
+        let speechToken=0;
+        let playingClip=null;
+        let deviceUtterance=null;
+        let endDevice=null;
+        function stopRecordedSpeech() {
+            if(playingClip) {
+                try { playingClip.stop(); } catch(e) {}
+                playingClip=null;
+            }
+            if('speechSynthesis' in window) window.speechSynthesis.cancel();
+            if(endDevice){ endDevice(); endDevice=null; }
+        }
+        async function playSegment(text,voice,token) {
+            const clip = await fetchRecordedAudioUrl(text,voice);
+            if(token!==speechToken) return;
+            if(audioCtx.state==='suspended') await audioCtx.resume();
+            if(token!==speechToken) return;
+            return new Promise(resolve=>{
+                const source=audioCtx.createBufferSource();
+                source.buffer=clip.buffer;
+                source.connect(audioCtx.destination);
+                playingClip=source;
+                source.onended=()=>{
+                    if(playingClip===source) playingClip=null;
+                    resolve();
+                };
+                source.start(0,clip.start,clip.duration);
+            });
+        }
+        function speechParts(text){
+            if(LOCAL_SPEECH[aiVoiceName]?.clips[text])return [text];
+            const m=text.match(/^(Oops! That is .+?\.)( Can you find .+\?)$/);
+            if(m)return [m[1],m[2].trim()];
+            const n=text.match(/^(That is .+?\.)( Try again! Find .+\.)$/);
+            if(n)return [n[1],n[2].trim()];
+            throw Error('Unexpected non-recorded speech prompt');
+        }
+        async function speakText(text, rate = 0.9) {
+            const token=++speechToken;
+            stopRecordedSpeech();
+            if(voiceMode==='browser'){
+                if(!('speechSynthesis' in window))return;
+                return new Promise(resolve=>{
+                    let done=false;
+                    function finish(){if(!done){done=true;resolve();}}
+                    endDevice=finish;
+                    const u=new SpeechSynthesisUtterance(text);
+                    deviceUtterance=u;u.lang='en-GB';u.rate=rate;u.pitch=1.06;
+                    const chosen=getBestBritishFemaleBrowserVoice();
+                    if(chosen)u.voice=chosen;
+                    u.onend=u.onerror=finish;
+                    try{speechSynthesis.speak(u);}catch(e){finish();}
+                    setTimeout(finish,12000);
+                });
+            }
+            const voice=aiVoiceName;
+            try {
+                for(const part of speechParts(text)){
+                    if(token!==speechToken)return;
+                    await playSegment(part,voice,token);
+                }
+            }catch(err){
+                if(token===speechToken) {
+                    console.warn('Local speech unavailable:',err);
+                    const status=document.getElementById('voiceStatusText');
+                    if(status) status.textContent='Audio not ready — tap Pre-load or try again';
+                }
+            }
+        }
+
+        function speakColorById(id) {
+            const colorObj = COLORS.find(c => c.id === id);
+            if (!colorObj) return;
+            playSoundEffect('pop');
+            // Highlight card briefly
+            const cardEl = document.getElementById(`color-card-${id}`);
+            if (cardEl) {
+                cardEl.classList.remove('animate-pop');
+                void cardEl.offsetWidth;
+                cardEl.classList.add('animate-pop');
+            }
+            speakText(colorObj.name);
+        }
+
+        function speakCurrentMarker() {
+            if (selectedMarker) {
+                speakText(selectedMarker.name);
+            }
+        }
+
+        /* ==========================================
+           RENDER MARKER PALETTE BAR
+           ========================================== */
+        function renderMarkerPalette() {
+            const paletteEl = document.getElementById('markerPalette');
+            paletteEl.innerHTML = '';
+
+            COLORS.forEach(color => {
+                const isSelected = selectedMarker.id === color.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `marker-btn-${color.id}`;
+                btn.className = `marker-btn group relative flex flex-col items-center p-1.5 rounded-2xl border-2 transition-all cursor-pointer ${
+                    isSelected ? 'active-marker border-slate-900 bg-amber-50' : 'border-slate-200 bg-white hover:border-slate-400'
+                }`;
+                btn.title = `${color.name} (${color.hex})`;
+                btn.onclick = () => selectMarker(color.id, true);
+
+                // Special sheen or white border
+                let sheenClass = '';
+                if (color.sheen === 'golden') sheenClass = 'sheen-golden sparkle-overlay';
+                if (color.sheen === 'silver') sheenClass = 'sheen-silver sparkle-overlay';
+                if (color.sheen === 'fluo') sheenClass = 'sheen-fluo';
+
+                const borderClass = color.isWhite ? 'border-2 border-slate-400' : 'border border-black/15';
+
+                btn.innerHTML = `
+                    <!-- Marker Cap & Nib Visual -->
+                    <div class="w-4 h-2.5 rounded-t-md ${borderClass}" style="background-color: ${color.hex};"></div>
+                    <div class="w-full h-9 rounded-xl shadow-inner ${borderClass} ${sheenClass} flex items-center justify-center"
+                         style="background-color: ${color.hex};">
+                        ${isSelected ? `<i class="ph-bold ph-check text-lg ${color.textDark ? 'text-slate-900' : 'text-white'} drop-shadow"></i>` : ''}
+                    </div>
+                    <span class="mt-1 text-[11px] font-extrabold text-slate-700 leading-tight truncate w-full text-center">
+                        ${color.name}
+                    </span>
+                `;
+                paletteEl.appendChild(btn);
+            });
+
+            updateActiveMarkerBanner();
+        }
+
+        function selectMarker(colorId, shouldSpeak = true) {
+            const found = COLORS.find(c => c.id === colorId);
+            if (!found) return;
+            selectedMarker = found;
+            renderMarkerPalette();
+            if (shouldSpeak) {
+                playSoundEffect('pop');
+                speakText(found.name);
+            }
+        }
+
+        function updateActiveMarkerBanner() {
+            const swatch = document.getElementById('activeMarkerSwatch');
+            const nameEl = document.getElementById('activeMarkerName');
+            if (swatch && nameEl && selectedMarker) {
+                swatch.style.backgroundColor = selectedMarker.hex;
+                nameEl.textContent = `${selectedMarker.name} (${selectedMarker.hex})`;
+            }
+        }
+
+        function setDrawTool(tool) {
+            drawTool = tool;
+            const brushBtn = document.getElementById('toolBrushBtn');
+            const fillBtn = document.getElementById('toolFillBtn');
+            if (tool === 'brush') {
+                brushBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-white text-slate-800 shadow-sm';
+                fillBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:text-slate-900';
+            } else {
+                fillBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-white text-slate-800 shadow-sm';
+                brushBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:text-slate-900';
+            }
+            playSoundEffect('pop');
+        }
+
+        /* ==========================================
+           RENDER 16 COLOR WORKSHEET CARDS
+           ========================================== */
+        function renderWorksheetCards() {
+            const grid = document.getElementById('cardsGrid');
+            grid.innerHTML = '';
+            canvasMap.clear();
+
+            COLORS.forEach((color, index) => {
+                const card = document.createElement('div');
+                card.id = `color-card-${color.id}`;
+                card.className = 'color-card bg-white rounded-3xl p-4 shadow-md border-2 border-slate-200 hover:border-sky-300 transition-all flex flex-col justify-between';
+
+                // Special sheen classes for Golden, Silver, Fluo Yellow
+                let solidSheenClass = '';
+                if (color.sheen === 'golden') solidSheenClass = 'sheen-golden sparkle-overlay';
+                if (color.sheen === 'silver') solidSheenClass = 'sheen-silver sparkle-overlay';
+                if (color.sheen === 'fluo') solidSheenClass = 'sheen-fluo';
+
+                // High-contrast visible border for White (#ffffff) so pre-readers can clearly see the solid white box
+                const solidBorderClass = color.isWhite
+                    ? 'border-[3px] border-slate-500 shadow-inner'
+                    : 'border-2 border-slate-800/15 shadow-inner';
+
+                card.innerHTML = `
+                    <!-- Card Header: Number + Color Name + Audio Speaker Button + Match Star -->
+                    <div class="color-card-header flex items-center justify-between gap-2 mb-3">
+                        <button type="button" onclick="speakColorById(${color.id})"
+                            class="group flex items-center gap-2.5 text-left focus:outline-none flex-1 min-w-0"
+                            title="Tap to hear ${color.name} spoken aloud!">
+                            <span class="no-print w-9 h-9 rounded-2xl bg-sky-100 group-hover:bg-sky-500 text-sky-700 group-hover:text-white flex items-center justify-center transition-colors shrink-0 shadow-sm">
+                                <i class="ph-fill ph-speaker-high text-xl"></i>
+                            </span>
+                            <div class="truncate">
+                                <span class="text-xs font-extrabold text-slate-400 mr-1">#${index + 1}</span>
+                                <span class="color-title-text kid-title text-xl sm:text-2xl font-bold text-slate-800 group-hover:text-sky-600 transition-colors">
+                                    ${color.name}
+                                </span>
+                            </div>
+                        </button>
+
+                        <!-- Star Reward & Single-Box Eraser (No Print) -->
+                        <div class="no-print flex items-center gap-1 shrink-0">
+                            <span id="star-badge-${color.id}" class="w-8 h-8 rounded-full bg-slate-100 text-slate-300 flex items-center justify-center transition-all" title="Color the empty box with ${color.name} to earn a star!">
+                                <i class="ph-fill ph-star text-xl"></i>
+                            </span>
+                            <button type="button" onclick="clearSingleBox(${color.id})"
+                                class="w-8 h-8 rounded-full hover:bg-rose-50 text-slate-400 hover:text-rose-600 flex items-center justify-center transition-colors"
+                                title="Erase this box">
+                                <i class="ph-bold ph-arrow-counter-clockwise text-base"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Side-by-Side Boxes: 1) Solid Color Box  2) Empty Box for Student Coloring -->
+                    <div class="boxes-row grid grid-cols-2 gap-3 items-stretch">
+                        <!-- Solid Reference Color Box -->
+                        <div class="flex flex-col">
+                            <div onclick="speakColorById(${color.id})"
+                                 class="solid-color-box h-24 sm:h-28 w-full rounded-2xl ${solidBorderClass} ${solidSheenClass} cursor-pointer relative flex items-end justify-end p-2 transition-transform active:scale-95"
+                                 style="background-color: ${color.hex};"
+                                 title="Solid ${color.name} (${color.hex}) - Tap to listen!">
+                                ${color.isWhite ? `<span class="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-300 no-print">White</span>` : ''}
+                                ${color.sheen === 'golden' ? `<span class="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-950/20 text-amber-950 no-print">Metallic</span>` : ''}
+                                ${color.sheen === 'silver' ? `<span class="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-900/15 text-slate-800 no-print">Metallic</span>` : ''}
+                                ${color.sheen === 'fluo' ? `<span class="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-lime-950/15 text-lime-950 no-print">Neon</span>` : ''}
+                            </div>
+                            <span class="box-caption text-[11px] font-extrabold text-slate-500 text-center mt-1.5">
+                                Solid Color
+                            </span>
+                        </div>
+
+                        <!-- Empty Coloring Box (For Digital Marker OR Physical Markers/Pencils when Printed) -->
+                        <div class="flex flex-col">
+                            <div id="empty-box-wrap-${color.id}"
+                                 class="empty-color-box relative h-24 sm:h-28 w-full rounded-2xl border-[3px] border-dashed border-slate-400 bg-slate-50/70 overflow-hidden flex items-center justify-center">
+                                <!-- Background Watermark Crayon Hint (Fades when colored, hidden in print) -->
+                                <div id="watermark-${color.id}" class="no-print pointer-events-none flex flex-col items-center justify-center text-slate-300 transition-opacity">
+                                    <i class="ph-duotone ph-pencil-line text-2xl"></i>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider">Color Here</span>
+                                </div>
+                                <!-- Interactive HTML5 Canvas for Digital Coloring -->
+                                <canvas id="canvas-${color.id}" class="color-canvas absolute inset-0 w-full h-full"></canvas>
+                            </div>
+                            <span class="box-caption text-[11px] font-extrabold text-slate-500 text-center mt-1.5">
+                                Color Match Box
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+                setupBoxCanvas(color);
+            });
+        }
+
+        /* ==========================================
+           INTERACTIVE CANVAS COLORING LOGIC (PER CARD)
+           ========================================== */
+        function setupBoxCanvas(targetColor) {
+            const canvas = document.getElementById(`canvas-${targetColor.id}`);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const state = {
+                canvas,
+                ctx,
+                targetColor,
+                isDrawing: false,
+                lastX: 0,
+                lastY: 0,
+                strokeDistance: 0
+            };
+            canvasMap.set(targetColor.id, state);
+
+            // Size canvas internal resolution to match element layout
+            requestAnimationFrame(() => resizeSingleCanvas(state));
+
+            const getCoords = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: clientX - rect.left,
+                    y: clientY - rect.top
+                };
+            };
+
+            const startDraw = (e) => {
+                e.preventDefault();
+                // Check if user selected matching color
+                const isCorrectColor = selectedMarker.id === targetColor.id;
+
+                if (!isCorrectColor) {
+                    // Gentle audio coaching for pre-readers
+                    playSoundEffect('oops');
+                    speakText(`Oops! That is ${selectedMarker.name}. Can you find ${targetColor.name}?`);
+                    const wrap = document.getElementById(`empty-box-wrap-${targetColor.id}`);
+                    if (wrap) {
+                        wrap.classList.add('ring-4', 'ring-rose-300');
+                        setTimeout(() => wrap.classList.remove('ring-4', 'ring-rose-300'), 700);
+                    }
+                    return;
+                }
+
+                // Hide watermark hint once kid starts coloring with the right marker
+                const watermark = document.getElementById(`watermark-${targetColor.id}`);
+                if (watermark) watermark.style.opacity = '0';
+
+                // If White (#ffffff) is being colored on the light-gray empty box, make container background slightly contrasted so white strokes pop
+                const wrap = document.getElementById(`empty-box-wrap-${targetColor.id}`);
+                if (targetColor.isWhite && wrap) {
+                    wrap.style.backgroundColor = '#cbd5e1';
+                }
+
+                if (drawTool === 'fill') {
+                    fillBoxCompletely(state);
+                    return;
+                }
+
+                state.isDrawing = true;
+                const pos = getCoords(e);
+                state.lastX = pos.x;
+                state.lastY = pos.y;
+
+                // Draw initial dot
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.strokeStyle = selectedMarker.hex;
+                ctx.lineWidth = 24;
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+                ctx.lineTo(pos.x + 0.1, pos.y + 0.1);
+                ctx.stroke();
+
+                state.strokeDistance += 15;
+                checkBoxCompletion(state);
+            };
+
+            const moveDraw = (e) => {
+                if (!state.isDrawing) return;
+                e.preventDefault();
+                const pos = getCoords(e);
+
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.strokeStyle = selectedMarker.hex;
+                ctx.lineWidth = 24;
+
+                ctx.beginPath();
+                ctx.moveTo(state.lastX, state.lastY);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+
+                const dx = pos.x - state.lastX;
+                const dy = pos.y - state.lastY;
+                state.strokeDistance += Math.hypot(dx, dy);
+
+                state.lastX = pos.x;
+                state.lastY = pos.y;
+
+                checkBoxCompletion(state);
+            };
+
+            const endDraw = () => {
+                state.isDrawing = false;
+            };
+
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', moveDraw);
+            window.addEventListener('mouseup', endDraw);
+
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', moveDraw, { passive: false });
+            window.addEventListener('touchend', endDraw);
+        }
+
+        function resizeSingleCanvas(state) {
+            const { canvas, ctx } = state;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+
+            // Preserve existing drawing if resizing
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = canvas.width;
+            tempCanvas.height = canvas.height;
+            if (canvas.width > 0 && canvas.height > 0) {
+                tempCanvas.getContext('2d').drawImage(canvas, 0, 0);
+            }
+
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            if (tempCanvas.width > 0 && tempCanvas.height > 0) {
+                ctx.drawImage(tempCanvas, 0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        function fillBoxCompletely(state) {
+            const { canvas, ctx, targetColor } = state;
+            ctx.fillStyle = targetColor.hex;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            state.strokeDistance = 999;
+            markCardMatched(targetColor);
+        }
+
+        function checkBoxCompletion(state) {
+            // Once the child has scribbled enough inside the box, award the star!
+            if (state.strokeDistance > 160 && !matchedCardIds.has(state.targetColor.id)) {
+                markCardMatched(state.targetColor);
+            }
+        }
+
+        function markCardMatched(targetColor) {
+            const alreadyMatched = matchedCardIds.has(targetColor.id);
+            matchedCardIds.add(targetColor.id);
+
+            // Update Star Icon on Card
+            const starBadge = document.getElementById(`star-badge-${targetColor.id}`);
+            if (starBadge) {
+                starBadge.className = 'w-8 h-8 rounded-full bg-amber-400 text-white flex items-center justify-center shadow-sm animate-pop';
+            }
+
+            // Highlight Empty Box Border
+            const wrap = document.getElementById(`empty-box-wrap-${targetColor.id}`);
+            if (wrap) {
+                wrap.classList.remove('border-dashed', 'border-slate-400');
+                wrap.classList.add('border-solid', 'border-emerald-500');
+            }
+
+            updateMatchedCounter();
+
+            if (!alreadyMatched) {
+                playSoundEffect('success');
+                speakText(`Great job! ${targetColor.name}!`);
+                burstMiniConfetti();
+
+                if (matchedCardIds.size === COLORS.length) {
+                    setTimeout(() => {
+                        const modal = document.getElementById('celebrationModal');
+                        if (modal) {
+                            modal.classList.remove('hidden');
+                            modal.classList.add('flex');
+                        }
+                        speakText('Amazing job! You matched all sixteen colors!');
+                    }, 900);
+                }
+            }
+        }
+
+        function clearSingleBox(colorId) {
+            const state = canvasMap.get(colorId);
+            if (!state) return;
+            state.ctx.clearRect(0, 0, state.canvas.width, state.canvas.height);
+            state.strokeDistance = 0;
+            matchedCardIds.delete(colorId);
+
+            const watermark = document.getElementById(`watermark-${colorId}`);
+            if (watermark) watermark.style.opacity = '1';
+
+            const starBadge = document.getElementById(`star-badge-${colorId}`);
+            if (starBadge) {
+                starBadge.className = 'w-8 h-8 rounded-full bg-slate-100 text-slate-300 flex items-center justify-center transition-all';
+            }
+
+            const wrap = document.getElementById(`empty-box-wrap-${colorId}`);
+            if (wrap) {
+                wrap.style.backgroundColor = '';
+                wrap.classList.add('border-dashed', 'border-slate-400');
+                wrap.classList.remove('border-solid', 'border-emerald-500');
+            }
+
+            updateMatchedCounter();
+            playSoundEffect('pop');
+        }
+
+        function clearAllBoxes() {
+            COLORS.forEach(c => clearSingleBox(c.id));
+        }
+
+        function updateMatchedCounter() {
+            const counterEl = document.getElementById('matchedCounter');
+            if (counterEl) {
+                counterEl.textContent = `${matchedCardIds.size} / ${COLORS.length}`;
+            }
+        }
+
+        function closeCelebrationModal() {
+            const modal = document.getElementById('celebrationModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        /* ==========================================
+           PRINT WORKSHEET HANDLER (FOR PHYSICAL MARKERS/PENCILS)
+           ========================================== */
+        function printBlankWorksheet() {
+            // Temporarily hide digital canvas strokes during print so the empty boxes are 100% clean for physical markers/pencils
+            document.body.classList.add('print-hide-canvas');
+            window.print();
+            setTimeout(() => {
+                document.body.classList.remove('print-hide-canvas');
+            }, 500);
+        }
+
+        /* ==========================================
+           MODE SWITCHING (WORKSHEET <-> AUDIO MINI-GAME)
+           ========================================== */
+        function switchMode(mode) {
+            currentMode = mode;
+            const worksheetView = document.getElementById('worksheetView');
+            const quizView = document.getElementById('quizView');
+            const tabWorksheetBtn = document.getElementById('tabWorksheetBtn');
+            const tabQuizBtn = document.getElementById('tabQuizBtn');
+
+            if (mode === 'worksheet') {
+                worksheetView.classList.remove('hidden');
+                quizView.classList.add('hidden');
+
+                tabWorksheetBtn.className = 'kid-title flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-base sm:text-lg transition-all shadow-sm bg-sky-500 text-white ring-4 ring-sky-200';
+                tabQuizBtn.className = 'kid-title flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-base sm:text-lg transition-all shadow-sm bg-amber-100 hover:bg-amber-200 text-amber-900';
+
+                // Ensure canvases are properly sized when returning to worksheet view
+                requestAnimationFrame(() => {
+                    canvasMap.forEach(state => resizeSingleCanvas(state));
+                });
+            } else {
+                worksheetView.classList.add('hidden');
+                quizView.classList.remove('hidden');
+
+                tabQuizBtn.className = 'kid-title flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-base sm:text-lg transition-all shadow-sm bg-amber-400 text-amber-950 ring-4 ring-amber-200';
+                tabWorksheetBtn.className = 'kid-title flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-base sm:text-lg transition-all shadow-sm bg-sky-100 hover:bg-sky-200 text-sky-900';
+
+                nextQuizRound();
+            }
+        }
+
+        /* ==========================================
+           VIEW 2: "LISTEN & FIND THE COLOR!" AUDIO GAME
+           ========================================== */
+        function setQuizDifficulty(num) {
+            quizDifficulty = num;
+            ['diff4Btn', 'diff8Btn', 'diff16Btn'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) {
+                    btn.className = (id === `diff${num}Btn`)
+                        ? 'px-3 py-1.5 rounded-xl bg-white text-slate-800 shadow-sm'
+                        : 'px-3 py-1.5 rounded-xl text-slate-600';
+                }
+            });
+            nextQuizRound();
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function nextQuizRound() {
+            quizRoundSerial++;
+            quizLocked = false;
+            const pool = shuffleArray(COLORS).slice(0, quizDifficulty);
+            currentQuizTarget = pool[Math.floor(Math.random() * pool.length)];
+
+            updateQuizPromptDisplay();
+
+            const feedback = document.getElementById('quizFeedback');
+            if (feedback) {
+                feedback.innerHTML = `<span class="kid-title text-lg sm:text-xl font-bold text-slate-600">👆 Listen & tap the matching color!</span>`;
+            }
+
+            const grid = document.getElementById('quizChoicesGrid');
+            grid.innerHTML = '';
+
+            pool.forEach(color => {
+                let sheenClass = '';
+                if (color.sheen === 'golden') sheenClass = 'sheen-golden sparkle-overlay';
+                if (color.sheen === 'silver') sheenClass = 'sheen-silver sparkle-overlay';
+                if (color.sheen === 'fluo') sheenClass = 'sheen-fluo';
+
+                const borderClass = color.isWhite
+                    ? 'border-4 border-slate-400'
+                    : 'border-4 border-black/15';
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `group relative h-28 sm:h-36 rounded-3xl shadow-lg hover:scale-105 active:scale-95 transition-all flex flex-col items-center justify-center p-3 cursor-pointer ${borderClass} ${sheenClass}`;
+                btn.style.backgroundColor = color.hex;
+                btn.onclick = () => handleQuizChoice(color, btn);
+
+                // Cute monster eyes on each color block so pre-readers love tapping them
+                btn.innerHTML = `
+                    <div class="flex items-center gap-2 bg-white/85 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm border border-black/10 pointer-events-none">
+                        <span class="w-3 h-3 rounded-full bg-slate-900 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-slate-900 inline-block"></span>
+                    </div>
+                    ${color.isWhite ? `<span class="mt-2 text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-300">White</span>` : ''}
+                `;
+
+                grid.appendChild(btn);
+            });
+
+            speakQuizPrompt();
+        }
+
+        function updateQuizPromptDisplay() {
+            const label = document.getElementById('quizPromptLabel');
+            const showWord = document.getElementById('showWordHintToggle')?.checked;
+            if (!label || !currentQuizTarget) return;
+            label.textContent = showWord ? `Find: ${currentQuizTarget.name}!` : `Listen & Find!`;
+        }
+
+        function speakQuizPrompt() {
+            if (!currentQuizTarget) return;
+            speakText(`Find... ${currentQuizTarget.name}!`);
+        }
+
+        function handleQuizChoice(chosenColor, btnEl) {
+            if (quizLocked) return;
+            const feedback = document.getElementById('quizFeedback');
+
+            if (chosenColor.id === currentQuizTarget.id) {
+                quizLocked = true;
+                quizScore += 1;
+                document.getElementById('quizScoreText').textContent = quizScore;
+
+                playSoundEffect('success');
+                const responseRound=quizRoundSerial;
+                const responseSpeech=speakText(`Yes! That is ${chosenColor.name}!`);
+                burstMiniConfetti();
+
+                btnEl.classList.add('ring-8', 'ring-emerald-400', 'animate-pop');
+                if (feedback) {
+                    feedback.innerHTML = `<span class="kid-title text-xl sm:text-2xl font-bold text-emerald-600 animate-pop">🌟 Super! That is ${chosenColor.name}!</span>`;
+                }
+
+                Promise.race([Promise.resolve(responseSpeech),new Promise(r=>setTimeout(r,12000))]).finally(()=>{
+                    setTimeout(()=>{if(currentMode==='quiz'&&responseRound===quizRoundSerial)nextQuizRound();},400);
+                });
+            } else {
+                playSoundEffect('oops');
+                speakText(`That is ${chosenColor.name}. Try again! Find ${currentQuizTarget.name}.`);
+                btnEl.classList.add('opacity-40', 'scale-95');
+                if (feedback) {
+                    feedback.innerHTML = `<span class="kid-title text-lg sm:text-xl font-bold text-rose-600">That's ${chosenColor.name}! Let's find ${currentQuizTarget.name}!</span>`;
+                }
+            }
+        }
+
+        /* ==========================================
+           LIGHTWEIGHT CONFETTI BURST
+           ========================================== */
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function resizeConfettiCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+
+        function burstMiniConfetti() {
+            resizeConfettiCanvas();
+            for (let i = 0; i < 45; i++) {
+                const randColor = COLORS[Math.floor(Math.random() * COLORS.length)].hex;
+                confettiParticles.push({
+                    x: window.innerWidth / 2 + (Math.random() - 0.5) * 200,
+                    y: window.innerHeight / 2,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: -Math.random() * 14 - 4,
+                    size: Math.random() * 8 + 6,
+                    color: randColor === '#ffffff' ? '#03A9F4' : randColor,
+                    rot: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.2,
+                    life: 70
+                });
+            }
+            if (!confettiAnimId) animateConfetti();
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.42; // gravity
+                p.rot += p.vRot;
+                p.life -= 1;
+
+                confettiCtx.save();
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate(p.rot);
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                confettiCtx.restore();
+            });
+
+            confettiParticles = confettiParticles.filter(p => p.life > 0);
+            if (confettiParticles.length > 0) {
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                confettiAnimId = null;
+            }
+        }
+
+        /* ==========================================
+           INITIALIZATION ON WINDOW LOAD
+           ========================================== */
+        window.onload = function () {
+            renderMarkerPalette();
+            renderWorksheetCards();
+
+            // Pre-load voices for Web Speech API & update status badge
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+                window.speechSynthesis.onvoiceschanged = () => {
+                    window.speechSynthesis.getVoices();
+                    updateVoiceCacheStatusUI();
+                };
+            }
+
+            updateVoiceCacheStatusUI();
+
+            // Automatically start pre-caching the 16 color names in the warm British female AI studio voice
+            setTimeout(() => {
+                preloadAllColorVoices(true);
+            }, 600);
+
+            window.addEventListener('resize', () => {
+                canvasMap.forEach(state => resizeSingleCanvas(state));
+                resizeConfettiCanvas();
+            });
+        };
+    </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(()=>{});</script></body>
+</html>

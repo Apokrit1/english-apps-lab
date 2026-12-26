@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trivia Quiz</title>
+<style>
+  /* Scoped CSS to prevent conflicts with Blogger themes */
+  .quiz-widget-container {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 600px;
+    margin: 20px auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    color: #334155;
+    line-height: 1.5;
+  }
+  
+  .quiz-widget-container * {
+    box-sizing: border-box;
+  }
+
+  .quiz-header {
+    padding: 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+  }
+
+  .quiz-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  .quiz-progress-text {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-top: 4px;
+  }
+
+  .quiz-score-badge {
+    background: #e0f2fe;
+    color: #0284c7;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .quiz-progress-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+  }
+
+  .quiz-progress-bar-fill {
+    height: 100%;
+    background: #0ea5e9;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .quiz-body {
+    padding: 24px 20px;
+  }
+
+  .quiz-question-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 20px 0;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .quiz-btn-option {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #475569;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+
+  .quiz-btn-option:hover:not(:disabled) {
+    border-color: #0ea5e9;
+    background: #f0f9ff;
+    color: #0284c7;
+  }
+
+  .quiz-btn-option:disabled {
+    cursor: default;
+  }
+
+  .quiz-letter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    margin-right: 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #64748b;
+  }
+
+  /* Status Classes */
+  .quiz-option-correct {
+    border-color: #22c55e !important;
+    background: #f0fdf4 !important;
+    color: #166534 !important;
+  }
+  .quiz-option-correct .quiz-letter {
+    background: #22c55e;
+    border-color: #22c55e;
+    color: white;
+  }
+  
+  .quiz-option-wrong {
+    border-color: #ef4444 !important;
+    background: #fef2f2 !important;
+    color: #991b1b !important;
+  }
+  .quiz-option-wrong .quiz-letter {
+    background: #ef4444;
+    border-color: #ef4444;
+    color: white;
+  }
+
+  .quiz-option-faded {
+    opacity: 0.6;
+  }
+
+  .quiz-footer {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .quiz-btn-next {
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: none;
+    font-family: inherit;
+  }
+
+  .quiz-btn-next:hover {
+    background: #0284c7;
+  }
+
+  /* Results Screen */
+  .quiz-results {
+    text-align: center;
+    padding: 40px 20px;
+    display: none;
+  }
+
+  .quiz-icon-trophy {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+
+  .quiz-results-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 8px 0;
+  }
+
+  .quiz-results-score {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #0ea5e9;
+    margin: 16px 0;
+  }
+
+  .quiz-results-score span {
+    font-size: 1.5rem;
+    color: #94a3b8;
+  }
+
+  .quiz-btn-restart {
+    background: #0f172a;
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: background 0.2s;
+    font-family: inherit;
+  }
+
+  .quiz-btn-restart:hover {
+    background: #334155;
+  }
+</style>
+</head>
+<body>
+
+<div class="quiz-widget-container" id="quizApp">
+  <!-- Main Quiz Area -->
+  <div id="quizMain">
+    <div class="quiz-header">
+      <div>
+        <h2 class="quiz-title">Knowledge Quiz</h2>
+        <div class="quiz-progress-text" id="quizProgressText">Question 1 of 10</div>
+      </div>
+      <div class="quiz-score-badge" id="quizScoreBadge">Score: 0</div>
+    </div>
+    
+    <div class="quiz-progress-bar-bg">
+      <div class="quiz-progress-bar-fill" id="quizProgressBar"></div>
+    </div>
+
+    <div class="quiz-body">
+      <h3 class="quiz-question-text" id="quizQuestionText">Loading question...</h3>
+      <div class="quiz-options" id="quizOptionsContainer">
+        <!-- Options injected via JS -->
+      </div>
+      <div class="quiz-footer">
+        <button class="quiz-btn-next" id="quizBtnNext" onclick="handleNext()">Next Question &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Area -->
+  <div class="quiz-results" id="quizResults">
+    <div class="quiz-icon-trophy">🏆</div>
+    <h2 class="quiz-results-title">Quiz Completed!</h2>
+    <p style="color: #64748b; margin:0;">Here is how you did:</p>
+    
+    <div class="quiz-results-score" id="quizFinalScore">
+      0 <span>/ 10</span>
+    </div>
+    <p id="quizResultMessage" style="font-weight: 500; color: #334155;"></p>
+    
+    <button class="quiz-btn-restart" onclick="initQuiz()">Play Again ↻</button>
+  </div>
+</div>
+
+<script>
+  const quizData = [
+    {
+      question: "Which is the highest mountain in the world?",
+      options: ["Mont Blanc - the Alps", "Mt. Aconcagua - the Andes", "Mt. Everest in the Himalayas"],
+      correct: 2
+    },
+    {
+      question: "Which of these is the smallest country in the world?",
+      options: ["Andorra", "The Vatican", "Malta"],
+      correct: 1
+    },
+    {
+      question: "Which of these planets is hotter?",
+      options: ["Venus", "Earth", "Mercury"],
+      correct: 0
+    },
+    {
+      question: "Of the three planets which is the biggest?",
+      options: ["Uranus", "Jupiter", "Pluto"],
+      correct: 1
+    },
+    {
+      question: "Which is the deepest ocean in the world?",
+      options: ["The Pacific", "The Atlantic", "The Indian"],
+      correct: 0
+    },
+    {
+      question: "Which is the fastest animal in the world?",
+      options: ["The puma", "The gazelle", "The cheetah"],
+      correct: 2
+    },
+    {
+      question: "Which of the following is the fastest?",
+      options: ["Ferrari", "Toyota", "Fiat"],
+      correct: 0
+    },
+    {
+      question: "Which of these three rivers is longer?",
+      options: ["The Acheloos", "The Pinios", "The Aliakmonas"],
+      correct: 2
+    },
+    {
+      question: "Which is the nearest planet to Earth?",
+      options: ["Mars", "Saturn", "Neptune"],
+      correct: 0
+    },
+    {
+      question: "Which is the longest lake in Greece?",
+      options: ["Iliki", "Prespa", "Trihonida"],
+      correct: 2
+    }
+  ];
+
+  let currentQuestion = 0;
+  let score = 0;
+  let isAnswered = false;
+
+  // DOM Elements
+  const quizMain = document.getElementById('quizMain');
+  const quizResults = document.getElementById('quizResults');
+  const questionText = document.getElementById('quizQuestionText');
+  const optionsContainer = document.getElementById('quizOptionsContainer');
+  const progressText = document.getElementById('quizProgressText');
+  const progressBar = document.getElementById('quizProgressBar');
+  const scoreBadge = document.getElementById('quizScoreBadge');
+  const btnNext = document.getElementById('quizBtnNext');
+  const finalScoreText = document.getElementById('quizFinalScore');
+  const resultMessage = document.getElementById('quizResultMessage');
+
+  function initQuiz() {
+    currentQuestion = 0;
+    score = 0;
+    quizMain.style.display = 'block';
+    quizResults.style.display = 'none';
+    updateScoreBadge();
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    isAnswered = false;
+    btnNext.style.display = 'none';
+    
+    const q = quizData[currentQuestion];
+    questionText.innerText = `${currentQuestion + 1}. ${q.question}`;
+    progressText.innerText = `Question ${currentQuestion + 1} of ${quizData.length}`;
+    
+    // Update progress bar
+    const progressPercent = ((currentQuestion) / quizData.length) * 100;
+    progressBar.style.width = `${progressPercent}%`;
+
+    // Render options
+    optionsContainer.innerHTML = '';
+    const labels = ['A', 'B', 'C'];
+    
+    q.options.forEach((opt, index) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-btn-option';
+      btn.innerHTML = `<span class="quiz-letter">${labels[index]}</span> <span>${opt}</span>`;
+      btn.onclick = () => selectOption(index, btn);
+      optionsContainer.appendChild(btn);
+    });
+  }
+
+  function selectOption(selectedIndex, btnElement) {
+    if (isAnswered) return;
+    isAnswered = true;
+
+    const q = quizData[currentQuestion];
+    const isCorrect = selectedIndex === q.correct;
+    const allButtons = optionsContainer.querySelectorAll('.quiz-btn-option');
+
+    if (isCorrect) {
+      score++;
+      updateScoreBadge();
+    }
+
+    // Styling all buttons based on result
+    allButtons.forEach((btn, idx) => {
+      btn.disabled = true; // prevent multiple clicks
+      
+      if (idx === q.correct) {
+        btn.classList.add('quiz-option-correct');
+      } else if (idx === selectedIndex && !isCorrect) {
+        btn.classList.add('quiz-option-wrong');
+      } else {
+        btn.classList.add('quiz-option-faded');
+      }
+    });
+
+    // Show Next Button
+    btnNext.style.display = 'block';
+    if (currentQuestion === quizData.length - 1) {
+      btnNext.innerText = 'See Results';
+    } else {
+      btnNext.innerText = 'Next Question →';
+    }
+  }
+
+  function handleNext() {
+    if (currentQuestion < quizData.length - 1) {
+      currentQuestion++;
+      loadQuestion();
+    } else {
+      showResults();
+    }
+  }
+
+  function showResults() {
+    quizMain.style.display = 'none';
+    quizResults.style.display = 'block';
+    
+    finalScoreText.innerHTML = `${score} <span>/ ${quizData.length}</span>`;
+    
+    if (score === quizData.length) {
+      resultMessage.innerText = "Perfect score! Outstanding job!";
+    } else if (score >= 7) {
+      resultMessage.innerText = "Great job! You know your trivia well.";
+    } else if (score >= 5) {
+      resultMessage.innerText = "Good effort! You got more than half right.";
+    } else {
+      resultMessage.innerText = "Keep practicing! You'll get better next time.";
+    }
+  }
+
+  function updateScoreBadge() {
+    scoreBadge.innerText = `Score: ${score}`;
+  }
+
+  // Start the quiz on page load
+  window.onload = initQuiz;
+
+</script>
+</body>
+</html>

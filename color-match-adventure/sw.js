@@ -1,0 +1,5 @@
+const CACHE='english-apps-lab-color-match-v1';
+const assets=['./','./index.html','./tailwind.css','./local-fonts.css','./Phosphor-Bold.woff','./Phosphor-Duotone.woff','./Phosphor-Fill.woff','./fredoka-latin-wght-normal.woff2','./nunito-latin-wght-normal.woff2','./voice-aoede.mp3','./voice-leda.mp3','./voice-kore.mp3','./voice-sulafat.mp3'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('english-apps-lab-color-match-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{const r=event.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;if(r.mode==='navigate'){event.respondWith(fetch(r).catch(()=>caches.match('./index.html')));return;}if(assets.some(p=>new URL(p,self.registration.scope).href===r.url))event.respondWith(caches.open(CACHE).then(c=>c.match(r)).then(x=>x||fetch(r)));});

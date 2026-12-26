@@ -1,0 +1,123 @@
+@font-face{font-family:"Phosphor-Bold";src:url("./Phosphor-Bold.woff") format("woff");font-style:normal;font-weight:normal;font-display:block}
+.ph-bold {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor-Bold" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.ph-bold.ph-arrow-counter-clockwise:before {
+  content: "\e038";
+}
+.ph-bold.ph-arrows-clockwise:before {
+  content: "\e094";
+}
+.ph-bold.ph-check:before {
+  content: "\e182";
+}
+.ph-bold.ph-cloud-arrow-down:before {
+  content: "\e1ac";
+}
+.ph-bold.ph-eraser:before {
+  content: "\e21e";
+}
+.ph-bold.ph-printer:before {
+  content: "\e3dc";
+}
+@font-face{font-family:"Phosphor-Fill";src:url("./Phosphor-Fill.woff") format("woff");font-style:normal;font-weight:normal;font-display:block}
+.ph-fill {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor-Fill" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.ph-fill.ph-ear:before {
+  content: "\e70c";
+}
+.ph-fill.ph-info:before {
+  content: "\e2ce";
+}
+.ph-fill.ph-microphone-stage:before {
+  content: "\e75c";
+}
+.ph-fill.ph-paint-brush-broad:before {
+  content: "\e590";
+}
+.ph-fill.ph-paint-bucket:before {
+  content: "\e392";
+}
+.ph-fill.ph-palette:before {
+  content: "\e6c8";
+}
+.ph-fill.ph-pencil-circle:before {
+  content: "\e3b0";
+}
+.ph-fill.ph-speaker-high:before {
+  content: "\e44a";
+}
+.ph-fill.ph-star:before {
+  content: "\e46a";
+}
+.ph-fill.ph-trophy:before {
+  content: "\e67e";
+}
+@font-face{font-family:"Phosphor-Duotone";src:url("./Phosphor-Duotone.woff") format("woff");font-style:normal;font-weight:normal;font-display:block}
+.ph-duotone {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor-Duotone" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.ph-duotone.ph-pencil-line:before {
+  content: "\e3b2";
+  opacity: 0.2;
+}
+.ph-duotone.ph-pencil-line:after {
+  content: "\e3b3";
+  margin-left: -1em;
+}
+@font-face{font-family:"Fredoka";src:url("./fredoka-latin-wght-normal.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"Nunito";src:url("./nunito-latin-wght-normal.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}

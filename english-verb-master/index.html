@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Verb Master - Learn Irregular Verbs</title>
+</head>
+<body>
+    <!-- 
+        BLOGGER INSTRUCTIONS:
+        Copy everything below this line and paste it into the "HTML View" of your Blogger post or page.
+        Do NOT paste it into the "Compose View".
+    -->
+    <style>
+        /* Scoped CSS for Blogger compatibility - all selectors prefixed with .evm- */
+        .evm-reset { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* Changed from body to a wrapper div so it doesn't break your Blogger theme */
+        .evm-wrapper {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 400px;
+            padding: 15px;
+            border-radius: 20px;
+            margin: 20px 0;
+            box-sizing: border-box;
+            line-height: 1.5;
+        }
+
+        .evm-game-container {
+            max-width: 100%; /* Adapts better to Blogger columns */
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .evm-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 15px 25px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .evm-header h1 { font-size: 1.5em; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); margin: 0; color: white; line-height: 1.2; }
+
+        .evm-stats-bar { display: flex; gap: 15px; flex-wrap: wrap; }
+
+        .evm-stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.9em;
+            color: white;
+        }
+
+        .evm-stat-icon { font-size: 1.1em; }
+
+        .evm-nav-tabs {
+            display: flex;
+            background: #f0f0f0;
+            border-bottom: 3px solid #e0e0e0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .evm-nav-tab {
+            flex: 1;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+            font-size: 1em;
+        }
+
+        .evm-nav-tab:hover { background: #e8e8e8; color: #333; }
+
+        .evm-nav-tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 4px solid #667eea;
+        }
+
+        .evm-nav-tab .evm-tab-icon { font-size: 1.3em; display: block; margin-bottom: 3px; }
+
+        .evm-game-area { padding: 25px; min-height: 400px; }
+
+        .evm-game-section { display: none; }
+        .evm-game-section.active { display: block; animation: evmFadeIn 0.5s ease; }
+
+        @keyframes evmFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .evm-progress-container { margin-bottom: 20px; }
+
+        .evm-progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .evm-progress-bar {
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .evm-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .evm-flashcard-container { perspective: 1000px; margin: 25px auto; }
+
+        .evm-flashcard {
+            width: 300px;
+            height: 200px;
+            margin: 0 auto;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+        }
+
+        .evm-flashcard.flipped { transform: rotateY(180deg); }
+
+        .evm-flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-sizing: border-box;
+        }
+
+        .evm-flashcard-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .evm-flashcard-back {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .evm-verb-type { font-size: 0.85em; opacity: 0.8; margin-bottom: 8px; letter-spacing: 1px; }
+        .evm-verb-main { font-size: 2.2em; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); margin: 0; }
+        .evm-verb-forms { margin-top: 12px; text-align: center; }
+        .evm-verb-form { font-size: 1.1em; margin: 6px 0; }
+
+        .evm-verb-form span {
+            font-weight: bold;
+            color: #fff;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 15px;
+            margin-left: 6px;
+            display: inline-block;
+        }
+
+        .evm-flashcard-hint { text-align: center; color: #888; margin-top: 15px; font-style: italic; }
+
+        .evm-flashcard-controls { display: flex; justify-content: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+
+        .evm-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .evm-btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .evm-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4); color: white;}
+
+        .evm-btn-success { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; }
+        .evm-btn-success:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(56, 239, 125, 0.4); color: white;}
+
+        .evm-btn-danger { background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); color: white; }
+        .evm-btn-danger:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(235, 51, 73, 0.4); color: white;}
+
+        .evm-quiz-question {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px;
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .evm-quiz-sentence { font-size: 1.3em; line-height: 1.8; margin-bottom: 12px; }
+
+        .evm-quiz-sentence .evm-blank {
+            background: rgba(255,255,255,0.3);
+            padding: 5px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            border-bottom: 3px dashed white;
+            min-width: 90px;
+            display: inline-block;
+        }
+
+        .evm-quiz-verb-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 18px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .evm-quiz-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .evm-quiz-option {
+            padding: 18px 15px;
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            color: #333;
+        }
+
+        .evm-quiz-option:hover {
+            border-color: #667eea;
+            background: #f8f8ff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .evm-quiz-option.correct {
+            border-color: #38ef7d;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            animation: evmPulse 0.5s ease;
+        }
+
+        .evm-quiz-option.incorrect {
+            border-color: #f45c43;
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+            animation: evmShake 0.5s ease;
+        }
+
+        @keyframes evmPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes evmShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+
+        .evm-quiz-feedback {
+            text-align: center;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 15px;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        .evm-quiz-feedback.correct { background: #d4edda; color: #155724; border: 2px solid #c3e6cb; }
+        .evm-quiz-feedback.incorrect { background: #f8d7da; color: #721c24; border: 2px solid #f5c6cb; }
+
+        .evm-level-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f5af19 0%, #f12711 100%);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .evm-streak-flame { display: inline-flex; align-items: center; gap: 5px; color: #ff6b35; font-weight: bold; }
+        .evm-streak-flame.evm-big { font-size: 1.3em; justify-content: center; margin: 15px 0; }
+
+        .evm-achievements-section { margin-top: 15px; padding: 15px; background: #f8f9fa; border-radius: 15px; }
+        .evm-achievements-title { font-size: 1em; color: #555; margin-bottom: 12px; font-weight: bold; }
+        .evm-achievements-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .evm-achievement {
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.85em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .evm-achievement.unlocked {
+            background: linear-gradient(135deg, #f5af19 0%, #f12711 100%);
+            color: white;
+            box-shadow: 0 3px 15px rgba(245, 175, 25, 0.3);
+        }
+
+        .evm-achievement.locked { background: #e0e0e0; color: #999; }
+
+        .evm-game-summary { text-align: center; padding: 30px 15px; }
+        .evm-summary-title { font-size: 1.8em; color: #333; margin-bottom: 15px; }
+
+        .evm-summary-stats { display: flex; justify-content: center; gap: 20px; margin: 20px 0; flex-wrap: wrap; }
+        .evm-summary-stat { text-align: center; padding: 15px 25px; background: #f8f9fa; border-radius: 15px; }
+        .evm-summary-stat .evm-value { font-size: 2em; font-weight: bold; color: #667eea; }
+        .evm-summary-stat .evm-label { color: #666; margin-top: 3px; font-size: 0.9em; }
+
+        .evm-particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2em;
+            z-index: 10000;
+            animation: evmFloatUp 2s ease-out forwards;
+        }
+
+        @keyframes evmFloatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-200px) scale(1.5); }
+        }
+
+        .evm-start-screen { text-align: center; padding: 30px 15px; }
+        .evm-start-screen h2 { font-size: 1.5em; color: #333; margin-bottom: 15px; }
+        .evm-start-screen p { color: #666; margin-bottom: 10px; font-size: 1em; }
+        .evm-verb-count { display: inline-block; background: #667eea; color: white; padding: 4px 12px; border-radius: 20px; margin: 4px; font-size: 0.9em; }
+
+        @media (max-width: 600px) {
+            .evm-header { flex-direction: column; text-align: center; }
+            .evm-nav-tab { padding: 10px 4px; font-size: 0.85em; }
+            .evm-quiz-options { grid-template-columns: 1fr; }
+            .evm-flashcard { width: 100%; max-width: 280px; height: 180px; }
+            .evm-verb-main { font-size: 1.8em; }
+            .evm-stats-bar { justify-content: center; }
+            .evm-flashcard-controls { flex-direction: column; align-items: stretch; }
+            .evm-btn { justify-content: center; }
+        }
+    </style>
+
+    <div class="evm-wrapper">
+        <div class="evm-game-container">
+            <div class="evm-header">
+                <h1>English Verb Master</h1>
+                <div class="evm-stats-bar">
+                    <div class="evm-stat-item"><span class="evm-stat-icon">⭐</span><span id="evm-total-points">0</span> pts</div>
+                    <div class="evm-stat-item"><span class="evm-stat-icon">🔥</span><span id="evm-current-streak">0</span> streak</div>
+                    <div class="evm-stat-item evm-level-badge">Level <span id="evm-current-level">1</span></div>
+                </div>
+            </div>
+
+            <div class="evm-nav-tabs">
+                <div class="evm-nav-tab active" data-tab="flashcards"><span class="evm-tab-icon">🎴</span>Flashcards</div>
+                <div class="evm-nav-tab" data-tab="simple-past"><span class="evm-tab-icon">📝</span>Simple Past</div>
+                <div class="evm-nav-tab" data-tab="present-perfect"><span class="evm-tab-icon">✨</span>Present Perfect</div>
+            </div>
+
+            <div class="evm-game-area">
+                <!-- Flashcards -->
+                <div class="evm-game-section active" id="evm-flashcards-section">
+                    <div class="evm-start-screen" id="evm-flashcards-start">
+                        <h2>🎴 Flashcard Mode</h2>
+                        <p>Click the card to flip and see the verb forms!</p>
+                        <p>Front: bare infinitive | Back: simple past & past participle</p>
+                        <p><span class="evm-verb-count" id="evm-irregular-count">0</span> Irregular Verbs <span class="evm-verb-count" id="evm-regular-count">0</span> Regular Verbs</p>
+                        <button class="evm-btn evm-btn-primary" onclick="startFlashcards()">▶️ Start Learning</button>
+                    </div>
+                    <div id="evm-flashcards-game" style="display:none;">
+                        <div class="evm-progress-container">
+                            <div class="evm-progress-label"><span>Progress</span><span id="evm-flashcard-progress-text">1 / 10</span></div>
+                            <div class="evm-progress-bar"><div class="evm-progress-fill" id="evm-flashcard-progress-bar" style="width:1%"></div></div>
+                        </div>
+                        <div class="evm-flashcard-container">
+                            <div class="evm-flashcard" id="evm-flashcard" onclick="flipCard()">
+                                <div class="evm-flashcard-face evm-flashcard-front">
+                                    <div class="evm-verb-type" id="evm-card-verb-type">IRREGULAR VERB</div>
+                                    <div class="evm-verb-main" id="evm-card-front-verb">go</div>
+                                </div>
+                                <div class="evm-flashcard-face evm-flashcard-back">
+                                    <div class="evm-verb-forms">
+                                        <div class="evm-verb-form">Simple Past: <span id="evm-card-simple-past">went</span></div>
+                                        <div class="evm-verb-form">Past Participle: <span id="evm-card-past-participle">gone</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="evm-flashcard-hint">👆 Click the card to flip!</p>
+                        <div class="evm-flashcard-controls">
+                            <button class="evm-btn evm-btn-danger" onclick="flashcardResponse(false)">❌ Still Learning</button>
+                            <button class="evm-btn evm-btn-success" onclick="flashcardResponse(true)">✅ Got It!</button>
+                            <button class="evm-btn evm-btn-primary" onclick="nextFlashcard()">➡️ Next Verb</button>
+                        </div>
+                    </div>
+                    <div id="evm-flashcards-summary" style="display:none;" class="evm-game-summary">
+                        <h2 class="evm-summary-title">🎉 Great Session!</h2>
+                        <div class="evm-streak-flame evm-big">🔥 Best Streak: <span id="evm-flashcard-best-streak">0</span></div>
+                        <div class="evm-summary-stats">
+                            <div class="evm-summary-stat"><div class="evm-value" id="evm-flashcard-correct">0</div><div class="evm-label">Correct</div></div>
+                            <div class="evm-summary-stat"><div class="evm-value" id="evm-flashcard-accuracy">0%</div><div class="evm-label">Accuracy</div></div>
+                        </div>
+                        <button class="evm-btn evm-btn-primary" onclick="startFlashcards()">🔄 Practice Again</button>
+                    </div>
+                </div>
+
+                <!-- Simple Past -->
+                <div class="evm-game-section" id="evm-simple-past-section">
+                    <div class="evm-start-screen" id="evm-simple-past-start">
+                        <h2>📝 Simple Past Quiz</h2>
+                        <p>Fill in the blank with the correct simple past form!</p>
+                        <p>Choose from 3 options for each question.</p>
+                        <button class="evm-btn evm-btn-primary" onclick="startSimplePast()">▶️ Start Quiz</button>
+                    </div>
+                    <div id="evm-simple-past-game" style="display:none;">
+                        <div class="evm-progress-container">
+                            <div class="evm-progress-label"><span>Question</span><span id="evm-simple-past-progress-text">1 / 10</span></div>
+                            <div class="evm-progress-bar"><div class="evm-progress-fill" id="evm-simple-past-progress-bar" style="width:10%"></div></div>
+                        </div>
+                        <div class="evm-quiz-question">
+                            <div class="evm-quiz-sentence" id="evm-simple-past-sentence">Loading...</div>
+                            <div class="evm-quiz-verb-info" id="evm-simple-past-verb-info">Verb: go (irregular)</div>
+                        </div>
+                        <div class="evm-quiz-options" id="evm-simple-past-options"></div>
+                        <div id="evm-simple-past-feedback" style="display:none;" class="evm-quiz-feedback"></div>
+                    </div>
+                    <div id="evm-simple-past-summary" style="display:none;" class="evm-game-summary">
+                        <h2 class="evm-summary-title">🏆 Quiz Complete!</h2>
+                        <div class="evm-summary-stats">
+                            <div class="evm-summary-stat"><div class="evm-value" id="evm-simple-past-score">0</div><div class="evm-label">Score</div></div>
+                            <div class="evm-summary-stat"><div class="evm-value" id="evm-simple-past-accuracy-final">0%</div><div class="evm-label">Accuracy</div></div>
+                            <div class="evm-summary-stat"><div class="evm-value" id="evm-simple-past-best-streak">0</div><div class="evm-label">Best Streak</div></div>
+                        </div>
+                        <button class="evm-btn evm-btn-primary" onclick="startSimplePast()">🔄 Play Again</button>
+                    </div>
+                </div>
+
+                <!-- Present Perfect -->
+                <div class="evm-game-section" id="evm-present-perfect-section">
+                    <div class="evm-start-screen" id="evm-present-perfect-start">
+                        <h2>✨ Present Perfect Quiz</h2>
+                        <p>Fill in the blank with the correct past participle!</p>
+                        <p>Choose from 3 options for each question.</p>
+                        <button class="evm-btn evm-btn-primary" onclick="startPresentPerfect()">▶️ Start Quiz</button>
+                    </div>
+                    <div id="evm-present-perfect-game" style="display:none;">
+                        <div class="evm-progress-container">
+                            <div class="evm-progress-label"><span>Question</span><span id="evm-present-perfect-progress-text">1 / 10</span></div>
+                            <div class="evm-progress-bar"><div class="evm-progress-fill" id="evm-present-perfect-progress-bar" style="width:10%"></div></div>
+                        </div>
+                        <div class="evm-quiz-question">
+                            <div class="evm-quiz-sentence" id="evm-present-perfect-sentence">Loading...</div>
+                            <div class="evm-quiz-verb-info" id="evm-present-perfect-verb-info">Verb: do (irregular)</div>
+                        </div>
+                        <div class="evm-quiz-options" id="evm-present-perfect-options"></div>
+                        <div id="evm-present-perfect-feedback" style="display:none;" class="evm-quiz-feedback"></div>
+                    </div>
+                    <div id="evm-present-perfect-summary" style="display:none;" class="evm-game-summary">
+                        <h2 class="evm-summary-title">🏆 Quiz Complete!</h2>
+                        <div class="evm-summary-stats">
+                            <div class="evm-summary-stat"><div class="evm-value" id="evm-present-perfect-score">0</div><div class="evm-label">Score</div></div>
+                            <div class="evm-summary-stat"><div class="evm-value" id="evm-present-perfect-accuracy-final">0%</div><div class="evm-label">Accuracy</div></div>
+                            <div class="evm-summary-stat"><div class="evm-value" id="evm-present-perfect-best-streak">0</div><div class="evm-label">Best Streak</div></div>
+                        </div>
+                        <button class="evm-btn evm-btn-primary" onclick="startPresentPerfect()">🔄 Play Again</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="evm-achievements-section">
+                <div class="evm-achievements-title">🏅 Achievements</div>
+                <div class="evm-achievements-grid">
+                    <div class="evm-achievement locked" id="evm-ach-first-steps">🌱 First Steps - 10 correct</div>
+                    <div class="evm-achievement locked" id="evm-ach-streak-5">🔥 On Fire - 5 streak</div>
+                    <div class="evm-achievement locked" id="evm-ach-streak-10">💪 Unstoppable - 10 streak</div>
+                    <div class="evm-achievement locked" id="evm-ach-100-points">⭐ Century - 100 points</div>
+                    <div class="evm-achievement locked" id="evm-ach-500-points">🌟 Super Star - 500 points</div>
+                    <div class="evm-achievement locked" id="evm-ach-perfect-quiz">💎 Perfect Score - 10/10</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // VERB DATA
+        const verbData = [
+            { base: 'go', simplePast: 'went', pastParticiple: 'gone', type: 'irregular',
+              simplePastSentences: ["Yesterday, I _____ to school.", "She _____ to the store last night.", "They _____ to Paris last summer."],
+              presentPerfectSentences: ["I have _____ to London twice.", "She has _____ home already.", "They have _____ to the movies."] },
+            { base: 'come', simplePast: 'came', pastParticiple: 'come', type: 'irregular',
+              simplePastSentences: ["He _____ to my house yesterday.", "She _____ home late last night.", "They _____ to the party together."],
+              presentPerfectSentences: ["She has _____ back from vacation.", "They have _____ to visit us.", "He has _____ home early today."] },
+            { base: 'do', simplePast: 'did', pastParticiple: 'done', type: 'irregular',
+              simplePastSentences: ["I _____ my homework yesterday.", "She _____ a great job last week.", "They _____ their best in the competition."],
+              presentPerfectSentences: ["I have _____ my homework.", "She has _____ the dishes.", "We have _____ everything we could."] },
+            { base: 'make', simplePast: 'made', pastParticiple: 'made', type: 'irregular',
+              simplePastSentences: ["She _____ a delicious cake yesterday.", "He _____ a mistake on the test.", "They _____ a decision last night."],
+              presentPerfectSentences: ["I have _____ a new friend.", "She has _____ great progress.", "They have _____ an agreement."] },
+            { base: 'take', simplePast: 'took', pastParticiple: 'taken', type: 'irregular',
+              simplePastSentences: ["He _____ the bus to work yesterday.", "She _____ a picture of the sunset.", "They _____ a vacation last month."],
+              presentPerfectSentences: ["I have _____ the test already.", "She has _____ my advice.", "They have _____ a new approach."] },
+            { base: 'give', simplePast: 'gave', pastParticiple: 'given', type: 'irregular',
+              simplePastSentences: ["She _____ me a gift for my birthday.", "He _____ a speech at the conference.", "They _____ us directions to the hotel."],
+              presentPerfectSentences: ["I have _____ him my phone number.", "She has _____ her best effort.", "They have _____ us permission."] },
+            { base: 'have', simplePast: 'had', pastParticiple: 'had', type: 'irregular',
+              simplePastSentences: ["We _____ a great time at the party.", "She _____ breakfast at 8 AM.", "They _____ a meeting yesterday."],
+              presentPerfectSentences: ["I have _____ this car for five years.", "She has _____ a lot of experience.", "They have _____ many opportunities."] },
+            { base: 'see', simplePast: 'saw', pastParticiple: 'seen', type: 'irregular',
+              simplePastSentences: ["I _____ a movie last night.", "She _____ her friend at the mall.", "They _____ the Eiffel Tower on their trip."],
+              presentPerfectSentences: ["I have _____ that movie three times.", "She has never _____ snow before.", "They have _____ amazing things."] },
+            { base: 'say', simplePast: 'said', pastParticiple: 'said', type: 'irregular',
+              simplePastSentences: ["He _____ hello to everyone.", "She _____ that she was tired.", "They _____ yes to the invitation."],
+              presentPerfectSentences: ["He has _____ it many times before.", "She has never _____ anything bad about him.", "They have _____ enough."] },
+            { base: 'get', simplePast: 'got', pastParticiple: 'got', type: 'irregular',
+              simplePastSentences: ["I _____ a new phone yesterday.", "She _____ lost in the city.", "They _____ married last year."],
+              presentPerfectSentences: ["I have _____ better at tennis.", "She has _____ a promotion.", "They have _____ used to the new house."] },
+            { base: 'know', simplePast: 'knew', pastParticiple: 'known', type: 'irregular',
+              simplePastSentences: ["I _____ the answer to the question.", "She _____ about the surprise party.", "They _____ each other since childhood."],
+              presentPerfectSentences: ["I have _____ him for ten years.", "She has always _____ the truth.", "They have never _____ failure."] },
+            { base: 'think', simplePast: 'thought', pastParticiple: 'thought', type: 'irregular',
+              simplePastSentences: ["I _____ about you all day.", "She _____ it was a good idea.", "They _____ carefully before deciding."],
+              presentPerfectSentences: ["I have _____ about it a lot.", "She has never _____ of that before.", "They have _____ it through."] },
+            { base: 'find', simplePast: 'found', pastParticiple: 'found', type: 'irregular',
+              simplePastSentences: ["I _____ my lost keys yesterday.", "She _____ a great restaurant downtown.", "They _____ the solution to the problem."],
+              presentPerfectSentences: ["I have _____ what I was looking for.", "She has _____ a new hobby.", "They have never _____ anything like it."] },
+            { base: 'tell', simplePast: 'told', pastParticiple: 'told', type: 'irregular',
+              simplePastSentences: ["He _____ me a funny story.", "She _____ the truth about what happened.", "They _____ us to wait here."],
+              presentPerfectSentences: ["I have already _____ him the news.", "She has never _____ a lie.", "They have _____ everyone about it."] },
+            { base: 'feel', simplePast: 'felt', pastParticiple: 'felt', type: 'irregular',
+              simplePastSentences: ["I _____ tired after the long walk.", "She _____ happy about the results.", "They _____ cold in the winter."],
+              presentPerfectSentences: ["I have never _____ better.", "She has _____ unwell lately.", "They have _____ welcomed here."] },
+            { base: 'write', simplePast: 'wrote', pastParticiple: 'written', type: 'irregular',
+              simplePastSentences: ["I _____ a letter to my friend.", "She _____ an essay for homework.", "They _____ their names on the paper."],
+              presentPerfectSentences: ["I have _____ three books.", "She has _____ many poems.", "They have _____ a report."] },
+            { base: 'run', simplePast: 'ran', pastParticiple: 'run', type: 'irregular',
+              simplePastSentences: ["He _____ to catch the bus.", "She _____ in the marathon.", "They _____ away from the dog."],
+              presentPerfectSentences: ["I have _____ five miles today.", "She has never _____ a marathon.", "They have _____ into some problems."] },
+            { base: 'speak', simplePast: 'spoke', pastParticiple: 'spoken', type: 'irregular',
+              simplePastSentences: ["He _____ to the manager.", "She _____ softly on the phone.", "They _____ about their plans."],
+              presentPerfectSentences: ["I have _____ to him about it.", "She has _____ at many conferences.", "They have never _____ English before."] },
+            { base: 'read', simplePast: 'read', pastParticiple: 'read', type: 'irregular',
+              simplePastSentences: ["I _____ an interesting book last week.", "She _____ the newspaper every morning.", "They _____ the instructions carefully."],
+              presentPerfectSentences: ["I have _____ all the Harry Potter books.", "She has already _____ that article.", "They have never _____ anything like it."] },
+            { base: 'eat', simplePast: 'ate', pastParticiple: 'eaten', type: 'irregular',
+              simplePastSentences: ["I _____ pizza for dinner.", "She _____ breakfast at 7 AM.", "They _____ all the cookies."],
+              presentPerfectSentences: ["I have never _____ sushi.", "She has already _____.", "They have _____ at that restaurant before."] },
+            { base: 'drink', simplePast: 'drank', pastParticiple: 'drunk', type: 'irregular',
+              simplePastSentences: ["He _____ three cups of coffee.", "She _____ water after the run.", "They _____ juice with breakfast."],
+              presentPerfectSentences: ["I have never _____ tea.", "She has _____ all the milk.", "They have _____ too much soda."] },
+            { base: 'sing', simplePast: 'sang', pastParticiple: 'sung', type: 'irregular',
+              simplePastSentences: ["She _____ a beautiful song.", "They _____ at the concert.", "He _____ in the shower."],
+              presentPerfectSentences: ["I have never _____ in public.", "She has _____ with famous artists.", "They have _____ together for years."] },
+            { base: 'fly', simplePast: 'flew', pastParticiple: 'flown', type: 'irregular',
+              simplePastSentences: ["The bird _____ away.", "We _____ to New York.", "She _____ to Paris yesterday."],
+              presentPerfectSentences: ["I have never _____ first class.", "She has _____ many times.", "They have _____ around the world."] },
+            { base: 'buy', simplePast: 'bought', pastParticiple: 'bought', type: 'irregular',
+              simplePastSentences: ["I _____ a new car.", "She _____ groceries at the market.", "They _____ a house last year."],
+              presentPerfectSentences: ["I have never _____ anything online.", "She has _____ a new dress.", "They have _____ tickets for the show."] },
+            { base: 'sell', simplePast: 'sold', pastParticiple: 'sold', type: 'irregular',
+              simplePastSentences: ["He _____ his old car.", "She _____ her paintings at the gallery.", "They _____ their house quickly."],
+              presentPerfectSentences: ["I have never _____ anything.", "She has _____ millions of records.", "They have _____ out all tickets."] },
+            { base: 'teach', simplePast: 'taught', pastParticiple: 'taught', type: 'irregular',
+              simplePastSentences: ["She _____ English for 10 years.", "He _____ me how to swim.", "They _____ at the university."],
+              presentPerfectSentences: ["I have _____ many students.", "She has never _____ children before.", "They have _____ us a lot."] },
+            { base: 'win', simplePast: 'won', pastParticiple: 'won', type: 'irregular',
+              simplePastSentences: ["Our team _____ the game.", "She _____ first prize.", "They _____ the championship."],
+              presentPerfectSentences: ["I have never _____ anything.", "She has _____ many awards.", "They have _____ three games in a row."] },
+            { base: 'lose', simplePast: 'lost', pastParticiple: 'lost', type: 'irregular',
+              simplePastSentences: ["I _____ my keys yesterday.", "She _____ her job last month.", "They _____ the match."],
+              presentPerfectSentences: ["I have _____ my wallet.", "She has never _____ a game.", "They have _____ their way."] },
+            { base: 'pay', simplePast: 'paid', pastParticiple: 'paid', type: 'irregular',
+              simplePastSentences: ["I _____ for dinner last night.", "She _____ the bills yesterday.", "They _____ in cash."],
+              presentPerfectSentences: ["I have already _____ the bill.", "She has never _____ late.", "They have _____ a high price."] },
+            { base: 'meet', simplePast: 'met', pastParticiple: 'met', type: 'irregular',
+              simplePastSentences: ["I _____ my friend for coffee.", "She _____ him at a party.", "They _____ at the conference."],
+              presentPerfectSentences: ["I have never _____ him before.", "She has _____ many famous people.", "They have just _____."] },
+            { base: 'sleep', simplePast: 'slept', pastParticiple: 'slept', type: 'irregular',
+              simplePastSentences: ["I _____ for 10 hours last night.", "She _____ on the couch.", "They _____ in a tent."],
+              presentPerfectSentences: ["I haven't _____ well lately.", "She has never _____ in a hotel.", "They have _____ for only two hours."] },
+            { base: 'understand', simplePast: 'understood', pastParticiple: 'understood', type: 'irregular',
+              simplePastSentences: ["I _____ the lesson.", "She _____ what he meant.", "They _____ the instructions."],
+              presentPerfectSentences: ["I have always _____ you.", "She has never _____ chemistry.", "They have finally _____."] },
+            { base: 'break', simplePast: 'broke', pastParticiple: 'broken', type: 'irregular',
+              simplePastSentences: ["He _____ the window.", "She _____ her leg skiing.", "They _____ the rules."],
+              presentPerfectSentences: ["I have never _____ a bone.", "She has _____ her promise.", "They have _____ the record."] },
+            { base: 'spend', simplePast: 'spent', pastParticiple: 'spent', type: 'irregular',
+              simplePastSentences: ["I _____ all my money.", "She _____ the day at the beach.", "They _____ a week in Paris."],
+              presentPerfectSentences: ["I have _____ too much money.", "She has never _____ time there.", "They have _____ all their savings."] },
+            { base: 'drive', simplePast: 'drove', pastParticiple: 'driven', type: 'irregular',
+              simplePastSentences: ["I _____ to work yesterday.", "She _____ across the country.", "They _____ for hours."],
+              presentPerfectSentences: ["I have never _____ a truck.", "She has _____ that route before.", "They have _____ 500 miles today."] },
+            { base: 'choose', simplePast: 'chose', pastParticiple: 'chosen', type: 'irregular',
+              simplePastSentences: ["She _____ the red dress.", "They _____ a new house.", "He _____ to stay home."],
+              presentPerfectSentences: ["I have _____ the best option.", "She has never _____ wisely.", "They have already _____."] },
+            { base: 'forget', simplePast: 'forgot', pastParticiple: 'forgotten', type: 'irregular',
+              simplePastSentences: ["I _____ my keys at home.", "She _____ to call me.", "They _____ the meeting."],
+              presentPerfectSentences: ["I have never _____ your birthday.", "She has _____ his name.", "They have almost _____."] },
+            { base: 'begin', simplePast: 'began', pastParticiple: 'begun', type: 'irregular',
+              simplePastSentences: ["The movie _____ at 8 PM.", "She _____ to cry.", "They _____ working yesterday."],
+              presentPerfectSentences: ["The meeting has already _____.", "She has just _____.", "They have _____ a new project."] },
+            { base: 'fall', simplePast: 'fell', pastParticiple: 'fallen', type: 'irregular',
+              simplePastSentences: ["He _____ off his bike.", "She _____ in love.", "Leaves _____ from the trees."],
+              presentPerfectSentences: ["I have never _____ off a ladder.", "She has _____ asleep.", "Prices have _____."] },
+            { base: 'swim', simplePast: 'swam', pastParticiple: 'swum', type: 'irregular',
+              simplePastSentences: ["I _____ in the ocean.", "She _____ every day last summer.", "They _____ across the lake."],
+              presentPerfectSentences: ["I have never _____ with dolphins.", "She has _____ in competitions.", "They have _____ for hours."] },
+            // REGULAR VERBS
+            { base: 'walk', simplePast: 'walked', pastParticiple: 'walked', type: 'regular',
+              simplePastSentences: ["I _____ to school yesterday.", "She _____ the dog in the park.", "They _____ along the beach."],
+              presentPerfectSentences: ["I have _____ five miles today.", "She has never _____ there.", "They have _____ every day this week."] },
+            { base: 'talk', simplePast: 'talked', pastParticiple: 'talked', type: 'regular',
+              simplePastSentences: ["We _____ for hours on the phone.", "She _____ to her teacher.", "They _____ about the movie."],
+              presentPerfectSentences: ["I have already _____ to him.", "She has never _____ about it.", "They have _____ it over."] },
+            { base: 'play', simplePast: 'played', pastParticiple: 'played', type: 'regular',
+              simplePastSentences: ["I _____ soccer yesterday.", "She _____ the piano at the concert.", "They _____ video games all night."],
+              presentPerfectSentences: ["I have never _____ golf.", "She has _____ in many bands.", "They have _____ together for years."] },
+            { base: 'watch', simplePast: 'watched', pastParticiple: 'watched', type: 'regular',
+              simplePastSentences: ["I _____ a movie last night.", "She _____ the children play.", "They _____ the sunset together."],
+              presentPerfectSentences: ["I have _____ that show three times.", "She has never _____ horror movies.", "They have already _____."] },
+            { base: 'listen', simplePast: 'listened', pastParticiple: 'listened', type: 'regular',
+              simplePastSentences: ["I _____ to music all day.", "She _____ carefully to the instructions.", "They _____ to the radio."],
+              presentPerfectSentences: ["I have never _____ to jazz.", "She has _____ to the podcast.", "They have always _____."] },
+            { base: 'clean', simplePast: 'cleaned', pastParticiple: 'cleaned', type: 'regular',
+              simplePastSentences: ["I _____ my room yesterday.", "She _____ the kitchen.", "They _____ the entire house."],
+              presentPerfectSentences: ["I have already _____ the car.", "She has never _____ that room.", "They have _____ everything."] },
+            { base: 'cook', simplePast: 'cooked', pastParticiple: 'cooked', type: 'regular',
+              simplePastSentences: ["I _____ dinner last night.", "She _____ a delicious meal.", "They _____ on the camping trip."],
+              presentPerfectSentences: ["I have never _____ Indian food.", "She has _____ for many people.", "They have just _____."] },
+            { base: 'study', simplePast: 'studied', pastParticiple: 'studied', type: 'regular',
+              simplePastSentences: ["I _____ for the test all week.", "She _____ medicine at university.", "They _____ together in the library."],
+              presentPerfectSentences: ["I have _____ English for years.", "She has never _____ art.", "They have _____ hard."] },
+            { base: 'live', simplePast: 'lived', pastParticiple: 'lived', type: 'regular',
+              simplePastSentences: ["I _____ in London for five years.", "She _____ in a small apartment.", "They _____ happily ever after."],
+              presentPerfectSentences: ["I have _____ here since 2010.", "She has never _____ abroad.", "They have _____ a good life."] },
+            { base: 'start', simplePast: 'started', pastParticiple: 'started', type: 'regular',
+              simplePastSentences: ["The movie _____ at 7 PM.", "She _____ a new job last week.", "They _____ their journey early."],
+              presentPerfectSentences: ["I have already _____.", "She has _____ working on it.", "They have just _____."] },
+            { base: 'finish', simplePast: 'finished', pastParticiple: 'finished', type: 'regular',
+              simplePastSentences: ["I _____ my homework.", "She _____ the race first.", "They _____ the project on time."],
+              presentPerfectSentences: ["I have just _____.", "She has never _____ a marathon.", "They have already _____."] },
+            { base: 'help', simplePast: 'helped', pastParticiple: 'helped', type: 'regular',
+              simplePastSentences: ["I _____ my mom with dinner.", "She _____ the old man.", "They _____ us move."],
+              presentPerfectSentences: ["I have _____ many people.", "She has never _____ anyone.", "They have _____ everyone."] },
+            { base: 'work', simplePast: 'worked', pastParticiple: 'worked', type: 'regular',
+              simplePastSentences: ["I _____ all day yesterday.", "She _____ on the project.", "They _____ together."],
+              presentPerfectSentences: ["I have _____ here for years.", "She has never _____ abroad.", "They have _____ hard."] },
+            { base: 'call', simplePast: 'called', pastParticiple: 'called', type: 'regular',
+              simplePastSentences: ["I _____ my friend last night.", "She _____ the doctor.", "They _____ for help."],
+              presentPerfectSentences: ["I have already _____.", "She has never _____ him.", "They have _____ twice."] },
+            { base: 'look', simplePast: 'looked', pastParticiple: 'looked', type: 'regular',
+              simplePastSentences: ["I _____ for my keys.", "She _____ at the stars.", "They _____ everywhere."],
+              presentPerfectSentences: ["I have _____ everywhere.", "She has never _____ better.", "They have _____ into it."] }
+        ];
+
+        // Global State
+        let gameState = {
+            points: 0,
+            streak: 0,
+            level: 1,
+            totalCorrect: 0,
+            achievements: { firstSteps: false, streak5: false, streak10: false, points100: false, points500: false, perfectQuiz: false }
+        };
+
+        let flashcardState = { index: 0, correct: 0, total: 0, bestStreak: 0, streak: 0, verbs: [], flipped: false };
+        let simplePastState = { currentIndex: 0, questions: [], correct: 0, score: 0, streak: 0, bestStreak: 0, answered: false };
+        let presentPerfectState = { currentIndex: 0, questions: [], correct: 0, score: 0, streak: 0, bestStreak: 0, answered: false };
+
+        // Generate misspelling distractors for the correct answer
+        function generateWrongOptions(correctAnswer, baseVerb, verbType, formType) {
+            const wrongOptions = [];
+            const patterns = [
+                (word) => word + 'e',
+                (word) => word.length > 2 ? word.slice(0, 2) + word[1] + word.slice(2) : word,
+                (word) => word.length > 3 ? word.slice(0, -1) : word,
+                (word) => {
+                    const vowelMap = { 'a': 'e', 'e': 'i', 'i': 'o', 'o': 'u', 'u': 'a', 'A': 'E', 'E': 'I', 'I': 'O', 'O': 'U', 'U': 'A' };
+                    for (let i = 0; i < word.length; i++) {
+                        if (vowelMap[word[i]]) return word.slice(0, i) + vowelMap[word[i]] + word.slice(i + 1);
+                    }
+                    return word;
+                },
+                (word) => word.length > 3 ? word.slice(0, 2) + word[3] + word[2] + word.slice(4) : word,
+                (word) => word + 'ed',
+                (word, base) => base + 'ed',
+                (word) => word.endsWith('en') ? word.slice(0, -2) : word + 'en',
+                (word, base) => base + base.slice(-1) + 'ed',
+            ];
+
+            const generated = new Set();
+            for (let i = 0; i < patterns.length && generated.size < 5; i++) {
+                const misspelling = patterns[i](correctAnswer, baseVerb);
+                if (misspelling !== correctAnswer && misspelling.length > 1 && misspelling.length < correctAnswer.length + 5) {
+                    generated.add(misspelling);
+                }
+            }
+
+            const options = Array.from(generated);
+            while (wrongOptions.length < 2 && options.length > 0) {
+                const idx = Math.floor(Math.random() * options.length);
+                wrongOptions.push(options.splice(idx, 1)[0]);
+            }
+
+            if (wrongOptions.length < 2) {
+                if (verbType === 'irregular') {
+                    if (formType === 'simplePast') wrongOptions.push(baseVerb + 'ed');
+                    else wrongOptions.push(correctAnswer + 'ed');
+                } else {
+                    wrongOptions.push(baseVerb);
+                    wrongOptions.push(baseVerb + 'ing');
+                }
+            }
+
+            return wrongOptions.slice(0, 2);
+        }
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Tab Navigation
+        document.querySelectorAll('.evm-nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.evm-nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.evm-game-section').forEach(s => s.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById('evm-' + tab.dataset.tab + '-section').classList.add('active');
+                resetSectionToStart(tab.dataset.tab);
+            });
+        });
+
+        function resetSectionToStart(section) {
+            document.getElementById('evm-' + section + '-start').style.display = 'block';
+            document.getElementById('evm-' + section + '-game').style.display = 'none';
+            document.getElementById('evm-' + section + '-summary').style.display = 'none';
+            
+            if (section === 'simple-past') simplePastState = { currentIndex: 0, questions: [], correct: 0, score: 0, streak: 0, bestStreak: 0, answered: false };
+            else if (section === 'present-perfect') presentPerfectState = { currentIndex: 0, questions: [], correct: 0, score: 0, streak: 0, bestStreak: 0, answered: false };
+            else if (section === 'flashcards') flashcardState = { index: 0, correct: 0, total: 0, bestStreak: 0, streak: 0, verbs: [], flipped: false };
+        }
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('verbMasterState');
+                if (saved) {
+                    gameState = JSON.parse(saved);
+                    updateUI();
+                }
+            } catch(e) { console.warn("Could not load save state", e); }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('verbMasterState', JSON.stringify(gameState));
+            } catch(e) { console.warn("Could not save state", e); }
+        }
+
+        function updateUI() {
+            document.getElementById('evm-total-points').textContent = gameState.points;
+            document.getElementById('evm-current-streak').textContent = gameState.streak;
+            document.getElementById('evm-current-level').textContent = gameState.level;
+            
+            if (gameState.achievements.firstSteps) document.getElementById('evm-ach-first-steps').classList.replace('locked', 'unlocked');
+            if (gameState.achievements.streak5) document.getElementById('evm-ach-streak-5').classList.replace('locked', 'unlocked');
+            if (gameState.achievements.streak10) document.getElementById('evm-ach-streak-10').classList.replace('locked', 'unlocked');
+            if (gameState.achievements.points100) document.getElementById('evm-ach-100-points').classList.replace('locked', 'unlocked');
+            if (gameState.achievements.points500) document.getElementById('evm-ach-500-points').classList.replace('locked', 'unlocked');
+            if (gameState.achievements.perfectQuiz) document.getElementById('evm-ach-perfect-quiz').classList.replace('locked', 'unlocked');
+        }
+
+        function addPoints(pts) {
+            gameState.points += pts;
+            gameState.totalCorrect++;
+            checkAchievements();
+            updateUI();
+            saveState();
+        }
+
+        function incrementStreak() {
+            gameState.streak++;
+            checkAchievements();
+            updateUI();
+            saveState();
+        }
+
+        function resetStreak() {
+            gameState.streak = 0;
+            updateUI();
+            saveState();
+        }
+
+        function checkAchievements() {
+            if (gameState.totalCorrect >= 10 && !gameState.achievements.firstSteps) {
+                gameState.achievements.firstSteps = true; showAchievement('First Steps');
+            }
+            if (gameState.streak >= 5 && !gameState.achievements.streak5) {
+                gameState.achievements.streak5 = true; showAchievement('On Fire');
+            }
+            if (gameState.streak >= 10 && !gameState.achievements.streak10) {
+                gameState.achievements.streak10 = true; showAchievement('Unstoppable');
+            }
+            if (gameState.points >= 100 && !gameState.achievements.points100) {
+                gameState.achievements.points100 = true; showAchievement('Century');
+            }
+            if (gameState.points >= 500 && !gameState.achievements.points500) {
+                gameState.achievements.points500 = true; showAchievement('Super Star');
+            }
+        }
+
+        function showAchievement(name) {
+            createParticle('🏆');
+            setTimeout(() => alert('🏅 Achievement Unlocked: ' + name + '!'), 500);
+        }
+
+        function createParticle(emoji) {
+            const particle = document.createElement('div');
+            particle.className = 'evm-particle';
+            particle.textContent = emoji;
+            particle.style.left = Math.random() * 80 + 10 + '%';
+            particle.style.top = '50%';
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), 2000);
+        }
+
+        // FLASHCARD FUNCTIONS
+        function startFlashcards() {
+            flashcardState = { index: 0, correct: 0, total: 0, bestStreak: 0, streak: 0, verbs: shuffleArray([...verbData]), flipped: false };
+            document.getElementById('evm-flashcards-start').style.display = 'none';
+            document.getElementById('evm-flashcards-game').style.display = 'block';
+            document.getElementById('evm-flashcards-summary').style.display = 'none';
+            showFlashcard();
+        }
+
+        function showFlashcard() {
+            if (flashcardState.index >= flashcardState.verbs.length) { endFlashcards(); return; }
+            const verb = flashcardState.verbs[flashcardState.index];
+            document.getElementById('evm-card-verb-type').textContent = verb.type.toUpperCase() + ' VERB';
+            document.getElementById('evm-card-front-verb').textContent = verb.base;
+            document.getElementById('evm-card-simple-past').textContent = verb.simplePast;
+            document.getElementById('evm-card-past-participle').textContent = verb.pastParticiple;
+            document.getElementById('evm-flashcard').classList.remove('flipped');
+            flashcardState.flipped = false;
+            
+            const progress = ((flashcardState.index + 1) / flashcardState.verbs.length) * 100;
+            document.getElementById('evm-flashcard-progress-bar').style.width = progress + '%';
+            document.getElementById('evm-flashcard-progress-text').textContent = (flashcardState.index + 1) + ' / ' + flashcardState.verbs.length;
+        }
+
+        function flipCard() {
+            document.getElementById('evm-flashcard').classList.toggle('flipped');
+            flashcardState.flipped = !flashcardState.flipped;
+        }
+
+        function flashcardResponse(correct) {
+            flashcardState.total++;
+            if (correct) {
+                flashcardState.correct++;
+                flashcardState.streak++;
+                if (flashcardState.streak > flashcardState.bestStreak) flashcardState.bestStreak = flashcardState.streak;
+                addPoints(5); incrementStreak(); createParticle('⭐');
+            } else {
+                flashcardState.streak = 0; resetStreak();
+            }
+            nextFlashcard();
+        }
+
+        function nextFlashcard() { flashcardState.index++; showFlashcard(); }
+
+        function endFlashcards() {
+            document.getElementById('evm-flashcards-game').style.display = 'none';
+            document.getElementById('evm-flashcards-summary').style.display = 'block';
+            document.getElementById('evm-flashcard-correct').textContent = flashcardState.correct;
+            document.getElementById('evm-flashcard-accuracy').textContent = Math.round((flashcardState.correct / flashcardState.total) * 100) + '%';
+            document.getElementById('evm-flashcard-best-streak').textContent = flashcardState.bestStreak;
+            
+            if (flashcardState.correct === flashcardState.total && flashcardState.total > 0 && !gameState.achievements.perfectQuiz) {
+                gameState.achievements.perfectQuiz = true; showAchievement('Perfect Score');
+            }
+        }
+
+        // SIMPLE PAST QUIZ
+        function startSimplePast() {
+            simplePastState = { currentIndex: 0, questions: [], correct: 0, score: 0, streak: 0, bestStreak: 0, answered: false };
+            const selectedVerbs = shuffleArray([...verbData]).slice(0, 10);
+            simplePastState.questions = selectedVerbs.map(verb => {
+                const sentences = verb.simplePastSentences;
+                const sentenceWithBlank = sentences[Math.floor(Math.random() * sentences.length)];
+                const wrongOptions = generateWrongOptions(verb.simplePast, verb.base, verb.type, 'simplePast');
+                return { verb, sentence: sentenceWithBlank, correctAnswer: verb.simplePast, options: shuffleArray([verb.simplePast, ...wrongOptions]) };
+            });
+            
+            document.getElementById('evm-simple-past-start').style.display = 'none';
+            document.getElementById('evm-simple-past-game').style.display = 'block';
+            document.getElementById('evm-simple-past-summary').style.display = 'none';
+            showCurrentSimplePastQuestion();
+        }
+
+        function showCurrentSimplePastQuestion() {
+            if (simplePastState.currentIndex >= simplePastState.questions.length) { endSimplePast(); return; }
+            simplePastState.answered = false;
+            const question = simplePastState.questions[simplePastState.currentIndex];
+            const progress = ((simplePastState.currentIndex + 1) / simplePastState.questions.length) * 100;
+            document.getElementById('evm-simple-past-progress-bar').style.width = progress + '%';
+            document.getElementById('evm-simple-past-progress-text').textContent = (simplePastState.currentIndex + 1) + ' / ' + simplePastState.questions.length;
+            document.getElementById('evm-simple-past-sentence').innerHTML = question.sentence;
+            document.getElementById('evm-simple-past-verb-info').textContent = 'Verb: ' + question.verb.base + ' (' + question.verb.type + ')';
+            const optionsContainer = document.getElementById('evm-simple-past-options');
+            optionsContainer.innerHTML = '';
+            question.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'evm-quiz-option';
+                button.textContent = option;
+                button.onclick = () => selectSimplePastOption(option, button);
+                optionsContainer.appendChild(button);
+            });
+            document.getElementById('evm-simple-past-feedback').style.display = 'none';
+        }
+
+        function selectSimplePastOption(selected, button) {
+            if (simplePastState.answered) return;
+            simplePastState.answered = true;
+            const question = simplePastState.questions[simplePastState.currentIndex];
+            const isCorrect = selected === question.correctAnswer;
+            document.querySelectorAll('#evm-simple-past-options .evm-quiz-option').forEach(btn => {
+                if (btn.textContent === question.correctAnswer) btn.classList.add('correct');
+                else if (btn.textContent === selected && !isCorrect) btn.classList.add('incorrect');
+            });
+            const feedback = document.getElementById('evm-simple-past-feedback');
+            feedback.style.display = 'block';
+            if (isCorrect) {
+                simplePastState.correct++; simplePastState.score += 10; simplePastState.streak++;
+                if (simplePastState.streak > simplePastState.bestStreak) simplePastState.bestStreak = simplePastState.streak;
+                addPoints(10); incrementStreak(); createParticle('⭐');
+                feedback.className = 'evm-quiz-feedback correct';
+                feedback.textContent = '✅ Correct! ' + question.verb.base + ' → ' + question.correctAnswer;
+            } else {
+                simplePastState.streak = 0; resetStreak(); createParticle('❌');
+                feedback.className = 'evm-quiz-feedback incorrect';
+                feedback.textContent = '❌ Incorrect. The answer is: ' + question.correctAnswer;
+            }
+            setTimeout(() => { simplePastState.currentIndex++; showCurrentSimplePastQuestion(); }, 1500);
+        }
+
+        function endSimplePast() {
+            document.getElementById('evm-simple-past-game').style.display = 'none';
+            document.getElementById('evm-simple-past-summary').style.display = 'block';
+            document.getElementById('evm-simple-past-score').textContent = simplePastState.score;
+            document.getElementById('evm-simple-past-accuracy-final').textContent = Math.round((simplePastState.correct / simplePastState.questions.length) * 100) + '%';
+            document.getElementById('evm-simple-past-best-streak').textContent = simplePastState.bestStreak;
+            if (simplePastState.correct === simplePastState.questions.length && !gameState.achievements.perfectQuiz) {
+                gameState.achievements.perfectQuiz = true; showAchievement('Perfect Score');
+            }
+        }
+
+        // PRESENT PERFECT QUIZ
+        function startPresentPerfect() {
+            presentPerfectState = { currentIndex: 0, questions: [], correct: 0, score: 0, streak: 0, bestStreak: 0, answered: false };
+            const selectedVerbs = shuffleArray([...verbData]).slice(0, 10);
+            presentPerfectState.questions = selectedVerbs.map(verb => {
+                const sentences = verb.presentPerfectSentences;
+                const sentenceWithBlank = sentences[Math.floor(Math.random() * sentences.length)];
+                const wrongOptions = generateWrongOptions(verb.pastParticiple, verb.base, verb.type, 'pastParticiple');
+                return { verb, sentence: sentenceWithBlank, correctAnswer: verb.pastParticiple, options: shuffleArray([verb.pastParticiple, ...wrongOptions]) };
+            });
+            
+            document.getElementById('evm-present-perfect-start').style.display = 'none';
+            document.getElementById('evm-present-perfect-game').style.display = 'block';
+            document.getElementById('evm-present-perfect-summary').style.display = 'none';
+            showCurrentPresentPerfectQuestion();
+        }
+
+        function showCurrentPresentPerfectQuestion() {
+            if (presentPerfectState.currentIndex >= presentPerfectState.questions.length) { endPresentPerfect(); return; }
+            presentPerfectState.answered = false;
+            const question = presentPerfectState.questions[presentPerfectState.currentIndex];
+            const progress = ((presentPerfectState.currentIndex + 1) / presentPerfectState.questions.length) * 100;
+            document.getElementById('evm-present-perfect-progress-bar').style.width = progress + '%';
+            document.getElementById('evm-present-perfect-progress-text').textContent = (presentPerfectState.currentIndex + 1) + ' / ' + presentPerfectState.questions.length;
+            document.getElementById('evm-present-perfect-sentence').innerHTML = question.sentence;
+            document.getElementById('evm-present-perfect-verb-info').textContent = 'Verb: ' + question.verb.base + ' (' + question.verb.type + ')';
+            const optionsContainer = document.getElementById('evm-present-perfect-options');
+            optionsContainer.innerHTML = '';
+            question.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'evm-quiz-option';
+                button.textContent = option;
+                button.onclick = () => selectPresentPerfectOption(option, button);
+                optionsContainer.appendChild(button);
+            });
+            document.getElementById('evm-present-perfect-feedback').style.display = 'none';
+        }
+
+        function selectPresentPerfectOption(selected, button) {
+            if (presentPerfectState.answered) return;
+            presentPerfectState.answered = true;
+            const question = presentPerfectState.questions[presentPerfectState.currentIndex];
+            const isCorrect = selected === question.correctAnswer;
+            document.querySelectorAll('#evm-present-perfect-options .evm-quiz-option').forEach(btn => {
+                if (btn.textContent === question.correctAnswer) btn.classList.add('correct');
+                else if (btn.textContent === selected && !isCorrect) btn.classList.add('incorrect');
+            });
+            const feedback = document.getElementById('evm-present-perfect-feedback');
+            feedback.style.display = 'block';
+            if (isCorrect) {
+                presentPerfectState.correct++; presentPerfectState.score += 10; presentPerfectState.streak++;
+                if (presentPerfectState.streak > presentPerfectState.bestStreak) presentPerfectState.bestStreak = presentPerfectState.streak;
+                addPoints(10); incrementStreak(); createParticle('⭐');
+                feedback.className = 'evm-quiz-feedback correct';
+                feedback.textContent = '✅ Correct! ' + question.verb.base + ' → ' + question.correctAnswer;
+            } else {
+                presentPerfectState.streak = 0; resetStreak(); createParticle('❌');
+                feedback.className = 'evm-quiz-feedback incorrect';
+                feedback.textContent = '❌ Incorrect. The answer is: ' + question.correctAnswer;
+            }
+            setTimeout(() => { presentPerfectState.currentIndex++; showCurrentPresentPerfectQuestion(); }, 1500);
+        }
+
+        function endPresentPerfect() {
+            document.getElementById('evm-present-perfect-game').style.display = 'none';
+            document.getElementById('evm-present-perfect-summary').style.display = 'block';
+            document.getElementById('evm-present-perfect-score').textContent = presentPerfectState.score;
+            document.getElementById('evm-present-perfect-accuracy-final').textContent = Math.round((presentPerfectState.correct / presentPerfectState.questions.length) * 100) + '%';
+            document.getElementById('evm-present-perfect-best-streak').textContent = presentPerfectState.bestStreak;
+            if (presentPerfectState.correct === presentPerfectState.questions.length && !gameState.achievements.perfectQuiz) {
+                gameState.achievements.perfectQuiz = true; showAchievement('Perfect Score');
+            }
+        }
+
+        // Initialize
+        document.getElementById('evm-irregular-count').textContent = verbData.filter(v => v.type === 'irregular').length;
+        document.getElementById('evm-regular-count').textContent = verbData.filter(v => v.type === 'regular').length;
+        loadState();
+    </script>
+</body>
+</html>

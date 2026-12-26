@@ -1,0 +1,2122 @@
+{
+  "Aoede": {
+    "file": "voice-aoede.mp3",
+    "voice": "en-GB-SoniaNeural",
+    "clips": {
+      "Hello children! Let's learn our colours!": {
+        "start": 0.0,
+        "duration": 3.89
+      },
+      "Hello children! Let's colour and match all sixteen colours together!": {
+        "start": 4.03,
+        "duration": 5.54
+      },
+      "Amazing job! You matched all sixteen colors!": {
+        "start": 9.71,
+        "duration": 4.54
+      },
+      "Red": {
+        "start": 14.39,
+        "duration": 0.76
+      },
+      "Find... Red!": {
+        "start": 15.29,
+        "duration": 2.28
+      },
+      "Great job! Red!": {
+        "start": 17.71,
+        "duration": 2.5
+      },
+      "Yes! That is Red!": {
+        "start": 20.35,
+        "duration": 2.66
+      },
+      "Oops! That is Red.": {
+        "start": 23.15,
+        "duration": 2.55
+      },
+      "Can you find Red?": {
+        "start": 25.84,
+        "duration": 1.39
+      },
+      "That is Red.": {
+        "start": 27.37,
+        "duration": 1.1
+      },
+      "Try again! Find Red.": {
+        "start": 28.61,
+        "duration": 3.01
+      },
+      "Blue": {
+        "start": 31.76,
+        "duration": 0.77
+      },
+      "Find... Blue!": {
+        "start": 32.67,
+        "duration": 2.37
+      },
+      "Great job! Blue!": {
+        "start": 35.18,
+        "duration": 2.59
+      },
+      "Yes! That is Blue!": {
+        "start": 37.91,
+        "duration": 2.75
+      },
+      "Oops! That is Blue.": {
+        "start": 40.8,
+        "duration": 2.66
+      },
+      "Can you find Blue?": {
+        "start": 43.6,
+        "duration": 1.49
+      },
+      "That is Blue.": {
+        "start": 45.23,
+        "duration": 1.22
+      },
+      "Try again! Find Blue.": {
+        "start": 46.59,
+        "duration": 3.12
+      },
+      "Green": {
+        "start": 49.85,
+        "duration": 0.8
+      },
+      "Find... Green!": {
+        "start": 50.79,
+        "duration": 2.44
+      },
+      "Great job! Green!": {
+        "start": 53.37,
+        "duration": 2.66
+      },
+      "Yes! That is Green!": {
+        "start": 56.17,
+        "duration": 2.82
+      },
+      "Oops! That is Green.": {
+        "start": 59.13,
+        "duration": 2.69
+      },
+      "Can you find Green?": {
+        "start": 61.96,
+        "duration": 1.52
+      },
+      "That is Green.": {
+        "start": 63.62,
+        "duration": 1.23
+      },
+      "Try again! Find Green.": {
+        "start": 64.99,
+        "duration": 3.18
+      },
+      "Yellow": {
+        "start": 68.31,
+        "duration": 0.87
+      },
+      "Find... Yellow!": {
+        "start": 69.32,
+        "duration": 2.44
+      },
+      "Great job! Yellow!": {
+        "start": 71.9,
+        "duration": 2.66
+      },
+      "Yes! That is Yellow!": {
+        "start": 74.7,
+        "duration": 2.79
+      },
+      "Oops! That is Yellow.": {
+        "start": 77.63,
+        "duration": 2.67
+      },
+      "Can you find Yellow?": {
+        "start": 80.44,
+        "duration": 1.58
+      },
+      "That is Yellow.": {
+        "start": 82.16,
+        "duration": 1.22
+      },
+      "Try again! Find Yellow.": {
+        "start": 83.52,
+        "duration": 3.18
+      },
+      "Orange": {
+        "start": 86.84,
+        "duration": 0.8
+      },
+      "Find... Orange!": {
+        "start": 87.78,
+        "duration": 2.45
+      },
+      "Great job! Orange!": {
+        "start": 90.37,
+        "duration": 2.67
+      },
+      "Yes! That is Orange!": {
+        "start": 93.18,
+        "duration": 2.85
+      },
+      "Oops! That is Orange.": {
+        "start": 96.17,
+        "duration": 2.72
+      },
+      "Can you find Orange?": {
+        "start": 99.03,
+        "duration": 1.59
+      },
+      "That is Orange.": {
+        "start": 100.76,
+        "duration": 1.27
+      },
+      "Try again! Find Orange.": {
+        "start": 102.17,
+        "duration": 3.21
+      },
+      "Purple": {
+        "start": 105.52,
+        "duration": 0.87
+      },
+      "Find... Purple!": {
+        "start": 106.53,
+        "duration": 2.52
+      },
+      "Great job! Purple!": {
+        "start": 109.19,
+        "duration": 2.74
+      },
+      "Yes! That is Purple!": {
+        "start": 112.07,
+        "duration": 2.91
+      },
+      "Oops! That is Purple.": {
+        "start": 115.12,
+        "duration": 2.78
+      },
+      "Can you find Purple?": {
+        "start": 118.04,
+        "duration": 1.6
+      },
+      "That is Purple.": {
+        "start": 119.78,
+        "duration": 1.32
+      },
+      "Try again! Find Purple.": {
+        "start": 121.24,
+        "duration": 3.25
+      },
+      "Pink": {
+        "start": 124.63,
+        "duration": 0.74
+      },
+      "Find... Pink!": {
+        "start": 125.51,
+        "duration": 2.33
+      },
+      "Great job! Pink!": {
+        "start": 127.98,
+        "duration": 2.55
+      },
+      "Yes! That is Pink!": {
+        "start": 130.67,
+        "duration": 2.73
+      },
+      "Oops! That is Pink.": {
+        "start": 133.54,
+        "duration": 2.61
+      },
+      "Can you find Pink?": {
+        "start": 136.29,
+        "duration": 1.44
+      },
+      "That is Pink.": {
+        "start": 137.87,
+        "duration": 1.16
+      },
+      "Try again! Find Pink.": {
+        "start": 139.17,
+        "duration": 3.14
+      },
+      "Black": {
+        "start": 142.45,
+        "duration": 0.76
+      },
+      "Find... Black!": {
+        "start": 143.35,
+        "duration": 2.36
+      },
+      "Great job! Black!": {
+        "start": 145.85,
+        "duration": 2.58
+      },
+      "Yes! That is Black!": {
+        "start": 148.57,
+        "duration": 2.72
+      },
+      "Oops! That is Black.": {
+        "start": 151.43,
+        "duration": 2.62
+      },
+      "Can you find Black?": {
+        "start": 154.19,
+        "duration": 1.5
+      },
+      "That is Black.": {
+        "start": 155.83,
+        "duration": 1.17
+      },
+      "Try again! Find Black.": {
+        "start": 157.14,
+        "duration": 3.15
+      },
+      "White": {
+        "start": 160.43,
+        "duration": 0.86
+      },
+      "Find... White!": {
+        "start": 161.43,
+        "duration": 2.42
+      },
+      "Great job! White!": {
+        "start": 163.99,
+        "duration": 2.64
+      },
+      "Yes! That is White!": {
+        "start": 166.77,
+        "duration": 2.76
+      },
+      "Oops! That is White.": {
+        "start": 169.67,
+        "duration": 2.65
+      },
+      "Can you find White?": {
+        "start": 172.46,
+        "duration": 1.57
+      },
+      "That is White.": {
+        "start": 174.17,
+        "duration": 1.21
+      },
+      "Try again! Find White.": {
+        "start": 175.52,
+        "duration": 3.13
+      },
+      "Brown": {
+        "start": 178.79,
+        "duration": 0.81
+      },
+      "Find... Brown!": {
+        "start": 179.74,
+        "duration": 2.47
+      },
+      "Great job! Brown!": {
+        "start": 182.35,
+        "duration": 2.69
+      },
+      "Yes! That is Brown!": {
+        "start": 185.18,
+        "duration": 2.86
+      },
+      "Oops! That is Brown.": {
+        "start": 188.18,
+        "duration": 2.7
+      },
+      "Can you find Brown?": {
+        "start": 191.02,
+        "duration": 1.53
+      },
+      "That is Brown.": {
+        "start": 192.69,
+        "duration": 1.26
+      },
+      "Try again! Find Brown.": {
+        "start": 194.09,
+        "duration": 3.2
+      },
+      "Golden": {
+        "start": 197.43,
+        "duration": 0.91
+      },
+      "Find... Golden!": {
+        "start": 198.48,
+        "duration": 2.49
+      },
+      "Great job! Golden!": {
+        "start": 201.11,
+        "duration": 2.71
+      },
+      "Yes! That is Golden!": {
+        "start": 203.96,
+        "duration": 2.95
+      },
+      "Oops! That is Golden.": {
+        "start": 207.05,
+        "duration": 2.8
+      },
+      "Can you find Golden?": {
+        "start": 209.99,
+        "duration": 1.64
+      },
+      "That is Golden.": {
+        "start": 211.77,
+        "duration": 1.34
+      },
+      "Try again! Find Golden.": {
+        "start": 213.25,
+        "duration": 3.31
+      },
+      "Silver": {
+        "start": 216.7,
+        "duration": 0.96
+      },
+      "Find... Silver!": {
+        "start": 217.8,
+        "duration": 2.54
+      },
+      "Great job! Silver!": {
+        "start": 220.48,
+        "duration": 2.76
+      },
+      "Yes! That is Silver!": {
+        "start": 223.38,
+        "duration": 2.91
+      },
+      "Oops! That is Silver.": {
+        "start": 226.43,
+        "duration": 2.75
+      },
+      "Can you find Silver?": {
+        "start": 229.32,
+        "duration": 1.57
+      },
+      "That is Silver.": {
+        "start": 231.03,
+        "duration": 1.31
+      },
+      "Try again! Find Silver.": {
+        "start": 232.48,
+        "duration": 3.24
+      },
+      "Violet": {
+        "start": 235.86,
+        "duration": 0.94
+      },
+      "Find... Violet!": {
+        "start": 236.94,
+        "duration": 2.55
+      },
+      "Great job! Violet!": {
+        "start": 239.63,
+        "duration": 2.79
+      },
+      "Yes! That is Violet!": {
+        "start": 242.56,
+        "duration": 2.9
+      },
+      "Oops! That is Violet.": {
+        "start": 245.6,
+        "duration": 2.77
+      },
+      "Can you find Violet?": {
+        "start": 248.51,
+        "duration": 1.62
+      },
+      "That is Violet.": {
+        "start": 250.27,
+        "duration": 1.33
+      },
+      "Try again! Find Violet.": {
+        "start": 251.74,
+        "duration": 3.29
+      },
+      "Gray": {
+        "start": 255.17,
+        "duration": 0.73
+      },
+      "Find... Gray!": {
+        "start": 256.04,
+        "duration": 2.36
+      },
+      "Great job! Gray!": {
+        "start": 258.54,
+        "duration": 2.58
+      },
+      "Yes! That is Gray!": {
+        "start": 261.26,
+        "duration": 2.83
+      },
+      "Oops! That is Gray.": {
+        "start": 264.23,
+        "duration": 2.7
+      },
+      "Can you find Gray?": {
+        "start": 267.07,
+        "duration": 1.49
+      },
+      "That is Gray.": {
+        "start": 268.7,
+        "duration": 1.24
+      },
+      "Try again! Find Gray.": {
+        "start": 270.08,
+        "duration": 3.18
+      },
+      "Light Blue": {
+        "start": 273.4,
+        "duration": 1.14
+      },
+      "Find... Light Blue!": {
+        "start": 274.68,
+        "duration": 2.69
+      },
+      "Great job! Light Blue!": {
+        "start": 277.51,
+        "duration": 2.91
+      },
+      "Yes! That is Light Blue!": {
+        "start": 280.56,
+        "duration": 3.04
+      },
+      "Oops! That is Light Blue.": {
+        "start": 283.74,
+        "duration": 2.91
+      },
+      "Can you find Light Blue?": {
+        "start": 286.79,
+        "duration": 1.73
+      },
+      "That is Light Blue.": {
+        "start": 288.66,
+        "duration": 1.46
+      },
+      "Try again! Find Light Blue.": {
+        "start": 290.26,
+        "duration": 3.41
+      },
+      "Fluo Yellow": {
+        "start": 293.81,
+        "duration": 1.35
+      },
+      "Find... Fluo Yellow!": {
+        "start": 295.3,
+        "duration": 2.96
+      },
+      "Great job! Fluo Yellow!": {
+        "start": 298.4,
+        "duration": 3.18
+      },
+      "Yes! That is Fluo Yellow!": {
+        "start": 301.72,
+        "duration": 3.21
+      },
+      "Oops! That is Fluo Yellow.": {
+        "start": 305.07,
+        "duration": 3.11
+      },
+      "Can you find Fluo Yellow?": {
+        "start": 308.32,
+        "duration": 2.06
+      },
+      "That is Fluo Yellow.": {
+        "start": 310.52,
+        "duration": 1.67
+      },
+      "Try again! Find Fluo Yellow.": {
+        "start": 312.33,
+        "duration": 3.68
+      }
+    }
+  },
+  "Leda": {
+    "file": "voice-leda.mp3",
+    "voice": "en-GB-LibbyNeural",
+    "clips": {
+      "Hello children! Let's learn our colours!": {
+        "start": 0.0,
+        "duration": 3.89
+      },
+      "Hello children! Let's colour and match all sixteen colours together!": {
+        "start": 4.03,
+        "duration": 5.54
+      },
+      "Amazing job! You matched all sixteen colors!": {
+        "start": 9.71,
+        "duration": 4.54
+      },
+      "Red": {
+        "start": 14.39,
+        "duration": 0.76
+      },
+      "Find... Red!": {
+        "start": 15.29,
+        "duration": 2.28
+      },
+      "Great job! Red!": {
+        "start": 17.71,
+        "duration": 2.5
+      },
+      "Yes! That is Red!": {
+        "start": 20.35,
+        "duration": 2.66
+      },
+      "Oops! That is Red.": {
+        "start": 23.15,
+        "duration": 2.55
+      },
+      "Can you find Red?": {
+        "start": 25.84,
+        "duration": 1.38
+      },
+      "That is Red.": {
+        "start": 27.36,
+        "duration": 1.1
+      },
+      "Try again! Find Red.": {
+        "start": 28.6,
+        "duration": 3.01
+      },
+      "Blue": {
+        "start": 31.75,
+        "duration": 0.77
+      },
+      "Find... Blue!": {
+        "start": 32.66,
+        "duration": 2.37
+      },
+      "Great job! Blue!": {
+        "start": 35.17,
+        "duration": 2.59
+      },
+      "Yes! That is Blue!": {
+        "start": 37.9,
+        "duration": 2.75
+      },
+      "Oops! That is Blue.": {
+        "start": 40.79,
+        "duration": 2.66
+      },
+      "Can you find Blue?": {
+        "start": 43.59,
+        "duration": 1.49
+      },
+      "That is Blue.": {
+        "start": 45.22,
+        "duration": 1.22
+      },
+      "Try again! Find Blue.": {
+        "start": 46.58,
+        "duration": 3.12
+      },
+      "Green": {
+        "start": 49.84,
+        "duration": 0.8
+      },
+      "Find... Green!": {
+        "start": 50.78,
+        "duration": 2.44
+      },
+      "Great job! Green!": {
+        "start": 53.36,
+        "duration": 2.66
+      },
+      "Yes! That is Green!": {
+        "start": 56.16,
+        "duration": 2.82
+      },
+      "Oops! That is Green.": {
+        "start": 59.12,
+        "duration": 2.69
+      },
+      "Can you find Green?": {
+        "start": 61.95,
+        "duration": 1.52
+      },
+      "That is Green.": {
+        "start": 63.61,
+        "duration": 1.23
+      },
+      "Try again! Find Green.": {
+        "start": 64.98,
+        "duration": 3.18
+      },
+      "Yellow": {
+        "start": 68.3,
+        "duration": 0.87
+      },
+      "Find... Yellow!": {
+        "start": 69.31,
+        "duration": 2.44
+      },
+      "Great job! Yellow!": {
+        "start": 71.89,
+        "duration": 2.66
+      },
+      "Yes! That is Yellow!": {
+        "start": 74.69,
+        "duration": 2.79
+      },
+      "Oops! That is Yellow.": {
+        "start": 77.62,
+        "duration": 2.67
+      },
+      "Can you find Yellow?": {
+        "start": 80.43,
+        "duration": 1.58
+      },
+      "That is Yellow.": {
+        "start": 82.15,
+        "duration": 1.22
+      },
+      "Try again! Find Yellow.": {
+        "start": 83.51,
+        "duration": 3.18
+      },
+      "Orange": {
+        "start": 86.83,
+        "duration": 0.8
+      },
+      "Find... Orange!": {
+        "start": 87.77,
+        "duration": 2.45
+      },
+      "Great job! Orange!": {
+        "start": 90.36,
+        "duration": 2.67
+      },
+      "Yes! That is Orange!": {
+        "start": 93.17,
+        "duration": 2.85
+      },
+      "Oops! That is Orange.": {
+        "start": 96.16,
+        "duration": 2.72
+      },
+      "Can you find Orange?": {
+        "start": 99.02,
+        "duration": 1.58
+      },
+      "That is Orange.": {
+        "start": 100.74,
+        "duration": 1.27
+      },
+      "Try again! Find Orange.": {
+        "start": 102.15,
+        "duration": 3.21
+      },
+      "Purple": {
+        "start": 105.5,
+        "duration": 0.87
+      },
+      "Find... Purple!": {
+        "start": 106.51,
+        "duration": 2.52
+      },
+      "Great job! Purple!": {
+        "start": 109.17,
+        "duration": 2.74
+      },
+      "Yes! That is Purple!": {
+        "start": 112.05,
+        "duration": 2.91
+      },
+      "Oops! That is Purple.": {
+        "start": 115.1,
+        "duration": 2.78
+      },
+      "Can you find Purple?": {
+        "start": 118.02,
+        "duration": 1.6
+      },
+      "That is Purple.": {
+        "start": 119.76,
+        "duration": 1.32
+      },
+      "Try again! Find Purple.": {
+        "start": 121.22,
+        "duration": 3.25
+      },
+      "Pink": {
+        "start": 124.61,
+        "duration": 0.74
+      },
+      "Find... Pink!": {
+        "start": 125.49,
+        "duration": 2.33
+      },
+      "Great job! Pink!": {
+        "start": 127.96,
+        "duration": 2.55
+      },
+      "Yes! That is Pink!": {
+        "start": 130.65,
+        "duration": 2.73
+      },
+      "Oops! That is Pink.": {
+        "start": 133.52,
+        "duration": 2.61
+      },
+      "Can you find Pink?": {
+        "start": 136.27,
+        "duration": 1.44
+      },
+      "That is Pink.": {
+        "start": 137.85,
+        "duration": 1.16
+      },
+      "Try again! Find Pink.": {
+        "start": 139.15,
+        "duration": 3.14
+      },
+      "Black": {
+        "start": 142.43,
+        "duration": 0.76
+      },
+      "Find... Black!": {
+        "start": 143.33,
+        "duration": 2.36
+      },
+      "Great job! Black!": {
+        "start": 145.83,
+        "duration": 2.58
+      },
+      "Yes! That is Black!": {
+        "start": 148.55,
+        "duration": 2.72
+      },
+      "Oops! That is Black.": {
+        "start": 151.41,
+        "duration": 2.62
+      },
+      "Can you find Black?": {
+        "start": 154.17,
+        "duration": 1.5
+      },
+      "That is Black.": {
+        "start": 155.81,
+        "duration": 1.17
+      },
+      "Try again! Find Black.": {
+        "start": 157.12,
+        "duration": 3.15
+      },
+      "White": {
+        "start": 160.41,
+        "duration": 0.86
+      },
+      "Find... White!": {
+        "start": 161.41,
+        "duration": 2.42
+      },
+      "Great job! White!": {
+        "start": 163.97,
+        "duration": 2.64
+      },
+      "Yes! That is White!": {
+        "start": 166.75,
+        "duration": 2.76
+      },
+      "Oops! That is White.": {
+        "start": 169.65,
+        "duration": 2.65
+      },
+      "Can you find White?": {
+        "start": 172.44,
+        "duration": 1.57
+      },
+      "That is White.": {
+        "start": 174.15,
+        "duration": 1.21
+      },
+      "Try again! Find White.": {
+        "start": 175.5,
+        "duration": 3.13
+      },
+      "Brown": {
+        "start": 178.77,
+        "duration": 0.81
+      },
+      "Find... Brown!": {
+        "start": 179.72,
+        "duration": 2.47
+      },
+      "Great job! Brown!": {
+        "start": 182.33,
+        "duration": 2.69
+      },
+      "Yes! That is Brown!": {
+        "start": 185.16,
+        "duration": 2.86
+      },
+      "Oops! That is Brown.": {
+        "start": 188.16,
+        "duration": 2.7
+      },
+      "Can you find Brown?": {
+        "start": 191.0,
+        "duration": 1.53
+      },
+      "That is Brown.": {
+        "start": 192.67,
+        "duration": 1.26
+      },
+      "Try again! Find Brown.": {
+        "start": 194.07,
+        "duration": 3.2
+      },
+      "Golden": {
+        "start": 197.41,
+        "duration": 0.91
+      },
+      "Find... Golden!": {
+        "start": 198.46,
+        "duration": 2.49
+      },
+      "Great job! Golden!": {
+        "start": 201.09,
+        "duration": 2.71
+      },
+      "Yes! That is Golden!": {
+        "start": 203.94,
+        "duration": 2.95
+      },
+      "Oops! That is Golden.": {
+        "start": 207.03,
+        "duration": 2.8
+      },
+      "Can you find Golden?": {
+        "start": 209.97,
+        "duration": 1.64
+      },
+      "That is Golden.": {
+        "start": 211.75,
+        "duration": 1.34
+      },
+      "Try again! Find Golden.": {
+        "start": 213.23,
+        "duration": 3.31
+      },
+      "Silver": {
+        "start": 216.68,
+        "duration": 0.96
+      },
+      "Find... Silver!": {
+        "start": 217.78,
+        "duration": 2.54
+      },
+      "Great job! Silver!": {
+        "start": 220.46,
+        "duration": 2.76
+      },
+      "Yes! That is Silver!": {
+        "start": 223.36,
+        "duration": 2.91
+      },
+      "Oops! That is Silver.": {
+        "start": 226.41,
+        "duration": 2.75
+      },
+      "Can you find Silver?": {
+        "start": 229.3,
+        "duration": 1.57
+      },
+      "That is Silver.": {
+        "start": 231.01,
+        "duration": 1.31
+      },
+      "Try again! Find Silver.": {
+        "start": 232.46,
+        "duration": 3.24
+      },
+      "Violet": {
+        "start": 235.84,
+        "duration": 0.94
+      },
+      "Find... Violet!": {
+        "start": 236.92,
+        "duration": 2.55
+      },
+      "Great job! Violet!": {
+        "start": 239.61,
+        "duration": 2.79
+      },
+      "Yes! That is Violet!": {
+        "start": 242.54,
+        "duration": 2.9
+      },
+      "Oops! That is Violet.": {
+        "start": 245.58,
+        "duration": 2.77
+      },
+      "Can you find Violet?": {
+        "start": 248.49,
+        "duration": 1.62
+      },
+      "That is Violet.": {
+        "start": 250.25,
+        "duration": 1.33
+      },
+      "Try again! Find Violet.": {
+        "start": 251.72,
+        "duration": 3.29
+      },
+      "Gray": {
+        "start": 255.15,
+        "duration": 0.73
+      },
+      "Find... Gray!": {
+        "start": 256.02,
+        "duration": 2.36
+      },
+      "Great job! Gray!": {
+        "start": 258.52,
+        "duration": 2.58
+      },
+      "Yes! That is Gray!": {
+        "start": 261.24,
+        "duration": 2.83
+      },
+      "Oops! That is Gray.": {
+        "start": 264.21,
+        "duration": 2.7
+      },
+      "Can you find Gray?": {
+        "start": 267.05,
+        "duration": 1.49
+      },
+      "That is Gray.": {
+        "start": 268.68,
+        "duration": 1.24
+      },
+      "Try again! Find Gray.": {
+        "start": 270.06,
+        "duration": 3.18
+      },
+      "Light Blue": {
+        "start": 273.38,
+        "duration": 1.14
+      },
+      "Find... Light Blue!": {
+        "start": 274.66,
+        "duration": 2.69
+      },
+      "Great job! Light Blue!": {
+        "start": 277.49,
+        "duration": 2.91
+      },
+      "Yes! That is Light Blue!": {
+        "start": 280.54,
+        "duration": 3.04
+      },
+      "Oops! That is Light Blue.": {
+        "start": 283.72,
+        "duration": 2.91
+      },
+      "Can you find Light Blue?": {
+        "start": 286.77,
+        "duration": 1.73
+      },
+      "That is Light Blue.": {
+        "start": 288.64,
+        "duration": 1.46
+      },
+      "Try again! Find Light Blue.": {
+        "start": 290.24,
+        "duration": 3.41
+      },
+      "Fluo Yellow": {
+        "start": 293.79,
+        "duration": 1.35
+      },
+      "Find... Fluo Yellow!": {
+        "start": 295.28,
+        "duration": 2.96
+      },
+      "Great job! Fluo Yellow!": {
+        "start": 298.38,
+        "duration": 3.18
+      },
+      "Yes! That is Fluo Yellow!": {
+        "start": 301.7,
+        "duration": 3.21
+      },
+      "Oops! That is Fluo Yellow.": {
+        "start": 305.05,
+        "duration": 3.11
+      },
+      "Can you find Fluo Yellow?": {
+        "start": 308.3,
+        "duration": 2.06
+      },
+      "That is Fluo Yellow.": {
+        "start": 310.5,
+        "duration": 1.67
+      },
+      "Try again! Find Fluo Yellow.": {
+        "start": 312.31,
+        "duration": 3.68
+      }
+    }
+  },
+  "Kore": {
+    "file": "voice-kore.mp3",
+    "voice": "en-GB-MaisieNeural",
+    "clips": {
+      "Hello children! Let's learn our colours!": {
+        "start": 0.0,
+        "duration": 3.89
+      },
+      "Hello children! Let's colour and match all sixteen colours together!": {
+        "start": 4.03,
+        "duration": 5.54
+      },
+      "Amazing job! You matched all sixteen colors!": {
+        "start": 9.71,
+        "duration": 4.54
+      },
+      "Red": {
+        "start": 14.39,
+        "duration": 0.76
+      },
+      "Find... Red!": {
+        "start": 15.29,
+        "duration": 2.28
+      },
+      "Great job! Red!": {
+        "start": 17.71,
+        "duration": 2.5
+      },
+      "Yes! That is Red!": {
+        "start": 20.35,
+        "duration": 2.66
+      },
+      "Oops! That is Red.": {
+        "start": 23.15,
+        "duration": 2.55
+      },
+      "Can you find Red?": {
+        "start": 25.84,
+        "duration": 1.39
+      },
+      "That is Red.": {
+        "start": 27.37,
+        "duration": 1.1
+      },
+      "Try again! Find Red.": {
+        "start": 28.61,
+        "duration": 3.01
+      },
+      "Blue": {
+        "start": 31.76,
+        "duration": 0.77
+      },
+      "Find... Blue!": {
+        "start": 32.67,
+        "duration": 2.37
+      },
+      "Great job! Blue!": {
+        "start": 35.18,
+        "duration": 2.59
+      },
+      "Yes! That is Blue!": {
+        "start": 37.91,
+        "duration": 2.75
+      },
+      "Oops! That is Blue.": {
+        "start": 40.8,
+        "duration": 2.66
+      },
+      "Can you find Blue?": {
+        "start": 43.6,
+        "duration": 1.49
+      },
+      "That is Blue.": {
+        "start": 45.23,
+        "duration": 1.22
+      },
+      "Try again! Find Blue.": {
+        "start": 46.59,
+        "duration": 3.12
+      },
+      "Green": {
+        "start": 49.85,
+        "duration": 0.8
+      },
+      "Find... Green!": {
+        "start": 50.79,
+        "duration": 2.44
+      },
+      "Great job! Green!": {
+        "start": 53.37,
+        "duration": 2.66
+      },
+      "Yes! That is Green!": {
+        "start": 56.17,
+        "duration": 2.82
+      },
+      "Oops! That is Green.": {
+        "start": 59.13,
+        "duration": 2.69
+      },
+      "Can you find Green?": {
+        "start": 61.96,
+        "duration": 1.52
+      },
+      "That is Green.": {
+        "start": 63.62,
+        "duration": 1.23
+      },
+      "Try again! Find Green.": {
+        "start": 64.99,
+        "duration": 3.18
+      },
+      "Yellow": {
+        "start": 68.31,
+        "duration": 0.87
+      },
+      "Find... Yellow!": {
+        "start": 69.32,
+        "duration": 2.44
+      },
+      "Great job! Yellow!": {
+        "start": 71.9,
+        "duration": 2.66
+      },
+      "Yes! That is Yellow!": {
+        "start": 74.7,
+        "duration": 2.79
+      },
+      "Oops! That is Yellow.": {
+        "start": 77.63,
+        "duration": 2.67
+      },
+      "Can you find Yellow?": {
+        "start": 80.44,
+        "duration": 1.58
+      },
+      "That is Yellow.": {
+        "start": 82.16,
+        "duration": 1.22
+      },
+      "Try again! Find Yellow.": {
+        "start": 83.52,
+        "duration": 3.18
+      },
+      "Orange": {
+        "start": 86.84,
+        "duration": 0.8
+      },
+      "Find... Orange!": {
+        "start": 87.78,
+        "duration": 2.45
+      },
+      "Great job! Orange!": {
+        "start": 90.37,
+        "duration": 2.67
+      },
+      "Yes! That is Orange!": {
+        "start": 93.18,
+        "duration": 2.85
+      },
+      "Oops! That is Orange.": {
+        "start": 96.17,
+        "duration": 2.72
+      },
+      "Can you find Orange?": {
+        "start": 99.03,
+        "duration": 1.58
+      },
+      "That is Orange.": {
+        "start": 100.75,
+        "duration": 1.27
+      },
+      "Try again! Find Orange.": {
+        "start": 102.16,
+        "duration": 3.21
+      },
+      "Purple": {
+        "start": 105.51,
+        "duration": 0.87
+      },
+      "Find... Purple!": {
+        "start": 106.52,
+        "duration": 2.52
+      },
+      "Great job! Purple!": {
+        "start": 109.18,
+        "duration": 2.74
+      },
+      "Yes! That is Purple!": {
+        "start": 112.06,
+        "duration": 2.91
+      },
+      "Oops! That is Purple.": {
+        "start": 115.11,
+        "duration": 2.78
+      },
+      "Can you find Purple?": {
+        "start": 118.03,
+        "duration": 1.6
+      },
+      "That is Purple.": {
+        "start": 119.77,
+        "duration": 1.32
+      },
+      "Try again! Find Purple.": {
+        "start": 121.23,
+        "duration": 3.25
+      },
+      "Pink": {
+        "start": 124.62,
+        "duration": 0.74
+      },
+      "Find... Pink!": {
+        "start": 125.5,
+        "duration": 2.33
+      },
+      "Great job! Pink!": {
+        "start": 127.97,
+        "duration": 2.55
+      },
+      "Yes! That is Pink!": {
+        "start": 130.66,
+        "duration": 2.73
+      },
+      "Oops! That is Pink.": {
+        "start": 133.53,
+        "duration": 2.61
+      },
+      "Can you find Pink?": {
+        "start": 136.28,
+        "duration": 1.44
+      },
+      "That is Pink.": {
+        "start": 137.86,
+        "duration": 1.16
+      },
+      "Try again! Find Pink.": {
+        "start": 139.16,
+        "duration": 3.14
+      },
+      "Black": {
+        "start": 142.44,
+        "duration": 0.76
+      },
+      "Find... Black!": {
+        "start": 143.34,
+        "duration": 2.36
+      },
+      "Great job! Black!": {
+        "start": 145.84,
+        "duration": 2.58
+      },
+      "Yes! That is Black!": {
+        "start": 148.56,
+        "duration": 2.72
+      },
+      "Oops! That is Black.": {
+        "start": 151.42,
+        "duration": 2.62
+      },
+      "Can you find Black?": {
+        "start": 154.18,
+        "duration": 1.5
+      },
+      "That is Black.": {
+        "start": 155.82,
+        "duration": 1.18
+      },
+      "Try again! Find Black.": {
+        "start": 157.14,
+        "duration": 3.15
+      },
+      "White": {
+        "start": 160.43,
+        "duration": 0.86
+      },
+      "Find... White!": {
+        "start": 161.43,
+        "duration": 2.42
+      },
+      "Great job! White!": {
+        "start": 163.99,
+        "duration": 2.64
+      },
+      "Yes! That is White!": {
+        "start": 166.77,
+        "duration": 2.76
+      },
+      "Oops! That is White.": {
+        "start": 169.67,
+        "duration": 2.65
+      },
+      "Can you find White?": {
+        "start": 172.46,
+        "duration": 1.57
+      },
+      "That is White.": {
+        "start": 174.17,
+        "duration": 1.21
+      },
+      "Try again! Find White.": {
+        "start": 175.52,
+        "duration": 3.13
+      },
+      "Brown": {
+        "start": 178.79,
+        "duration": 0.81
+      },
+      "Find... Brown!": {
+        "start": 179.74,
+        "duration": 2.47
+      },
+      "Great job! Brown!": {
+        "start": 182.35,
+        "duration": 2.69
+      },
+      "Yes! That is Brown!": {
+        "start": 185.18,
+        "duration": 2.86
+      },
+      "Oops! That is Brown.": {
+        "start": 188.18,
+        "duration": 2.7
+      },
+      "Can you find Brown?": {
+        "start": 191.02,
+        "duration": 1.53
+      },
+      "That is Brown.": {
+        "start": 192.69,
+        "duration": 1.26
+      },
+      "Try again! Find Brown.": {
+        "start": 194.09,
+        "duration": 3.2
+      },
+      "Golden": {
+        "start": 197.43,
+        "duration": 0.91
+      },
+      "Find... Golden!": {
+        "start": 198.48,
+        "duration": 2.49
+      },
+      "Great job! Golden!": {
+        "start": 201.11,
+        "duration": 2.71
+      },
+      "Yes! That is Golden!": {
+        "start": 203.96,
+        "duration": 2.95
+      },
+      "Oops! That is Golden.": {
+        "start": 207.05,
+        "duration": 2.8
+      },
+      "Can you find Golden?": {
+        "start": 209.99,
+        "duration": 1.64
+      },
+      "That is Golden.": {
+        "start": 211.77,
+        "duration": 1.34
+      },
+      "Try again! Find Golden.": {
+        "start": 213.25,
+        "duration": 3.31
+      },
+      "Silver": {
+        "start": 216.7,
+        "duration": 0.97
+      },
+      "Find... Silver!": {
+        "start": 217.81,
+        "duration": 2.54
+      },
+      "Great job! Silver!": {
+        "start": 220.49,
+        "duration": 2.76
+      },
+      "Yes! That is Silver!": {
+        "start": 223.39,
+        "duration": 2.91
+      },
+      "Oops! That is Silver.": {
+        "start": 226.44,
+        "duration": 2.75
+      },
+      "Can you find Silver?": {
+        "start": 229.33,
+        "duration": 1.57
+      },
+      "That is Silver.": {
+        "start": 231.04,
+        "duration": 1.31
+      },
+      "Try again! Find Silver.": {
+        "start": 232.49,
+        "duration": 3.24
+      },
+      "Violet": {
+        "start": 235.87,
+        "duration": 0.94
+      },
+      "Find... Violet!": {
+        "start": 236.95,
+        "duration": 2.55
+      },
+      "Great job! Violet!": {
+        "start": 239.64,
+        "duration": 2.79
+      },
+      "Yes! That is Violet!": {
+        "start": 242.57,
+        "duration": 2.9
+      },
+      "Oops! That is Violet.": {
+        "start": 245.61,
+        "duration": 2.77
+      },
+      "Can you find Violet?": {
+        "start": 248.52,
+        "duration": 1.62
+      },
+      "That is Violet.": {
+        "start": 250.28,
+        "duration": 1.33
+      },
+      "Try again! Find Violet.": {
+        "start": 251.75,
+        "duration": 3.29
+      },
+      "Gray": {
+        "start": 255.18,
+        "duration": 0.73
+      },
+      "Find... Gray!": {
+        "start": 256.05,
+        "duration": 2.36
+      },
+      "Great job! Gray!": {
+        "start": 258.55,
+        "duration": 2.58
+      },
+      "Yes! That is Gray!": {
+        "start": 261.27,
+        "duration": 2.83
+      },
+      "Oops! That is Gray.": {
+        "start": 264.24,
+        "duration": 2.7
+      },
+      "Can you find Gray?": {
+        "start": 267.08,
+        "duration": 1.49
+      },
+      "That is Gray.": {
+        "start": 268.71,
+        "duration": 1.24
+      },
+      "Try again! Find Gray.": {
+        "start": 270.09,
+        "duration": 3.18
+      },
+      "Light Blue": {
+        "start": 273.41,
+        "duration": 1.14
+      },
+      "Find... Light Blue!": {
+        "start": 274.69,
+        "duration": 2.69
+      },
+      "Great job! Light Blue!": {
+        "start": 277.52,
+        "duration": 2.91
+      },
+      "Yes! That is Light Blue!": {
+        "start": 280.57,
+        "duration": 3.04
+      },
+      "Oops! That is Light Blue.": {
+        "start": 283.75,
+        "duration": 2.91
+      },
+      "Can you find Light Blue?": {
+        "start": 286.8,
+        "duration": 1.73
+      },
+      "That is Light Blue.": {
+        "start": 288.67,
+        "duration": 1.46
+      },
+      "Try again! Find Light Blue.": {
+        "start": 290.27,
+        "duration": 3.41
+      },
+      "Fluo Yellow": {
+        "start": 293.82,
+        "duration": 1.35
+      },
+      "Find... Fluo Yellow!": {
+        "start": 295.31,
+        "duration": 2.96
+      },
+      "Great job! Fluo Yellow!": {
+        "start": 298.41,
+        "duration": 3.18
+      },
+      "Yes! That is Fluo Yellow!": {
+        "start": 301.73,
+        "duration": 3.21
+      },
+      "Oops! That is Fluo Yellow.": {
+        "start": 305.08,
+        "duration": 3.11
+      },
+      "Can you find Fluo Yellow?": {
+        "start": 308.33,
+        "duration": 2.06
+      },
+      "That is Fluo Yellow.": {
+        "start": 310.53,
+        "duration": 1.67
+      },
+      "Try again! Find Fluo Yellow.": {
+        "start": 312.34,
+        "duration": 3.68
+      }
+    }
+  },
+  "Sulafat": {
+    "file": "voice-sulafat.mp3",
+    "voice": "en-GB-HollieNeural",
+    "clips": {
+      "Hello children! Let's learn our colours!": {
+        "start": 0.0,
+        "duration": 3.89
+      },
+      "Hello children! Let's colour and match all sixteen colours together!": {
+        "start": 4.03,
+        "duration": 5.54
+      },
+      "Amazing job! You matched all sixteen colors!": {
+        "start": 9.71,
+        "duration": 4.54
+      },
+      "Red": {
+        "start": 14.39,
+        "duration": 0.76
+      },
+      "Find... Red!": {
+        "start": 15.29,
+        "duration": 2.28
+      },
+      "Great job! Red!": {
+        "start": 17.71,
+        "duration": 2.5
+      },
+      "Yes! That is Red!": {
+        "start": 20.35,
+        "duration": 2.66
+      },
+      "Oops! That is Red.": {
+        "start": 23.15,
+        "duration": 2.55
+      },
+      "Can you find Red?": {
+        "start": 25.84,
+        "duration": 1.38
+      },
+      "That is Red.": {
+        "start": 27.36,
+        "duration": 1.1
+      },
+      "Try again! Find Red.": {
+        "start": 28.6,
+        "duration": 3.01
+      },
+      "Blue": {
+        "start": 31.75,
+        "duration": 0.77
+      },
+      "Find... Blue!": {
+        "start": 32.66,
+        "duration": 2.37
+      },
+      "Great job! Blue!": {
+        "start": 35.17,
+        "duration": 2.59
+      },
+      "Yes! That is Blue!": {
+        "start": 37.9,
+        "duration": 2.75
+      },
+      "Oops! That is Blue.": {
+        "start": 40.79,
+        "duration": 2.66
+      },
+      "Can you find Blue?": {
+        "start": 43.59,
+        "duration": 1.49
+      },
+      "That is Blue.": {
+        "start": 45.22,
+        "duration": 1.22
+      },
+      "Try again! Find Blue.": {
+        "start": 46.58,
+        "duration": 3.12
+      },
+      "Green": {
+        "start": 49.84,
+        "duration": 0.8
+      },
+      "Find... Green!": {
+        "start": 50.78,
+        "duration": 2.44
+      },
+      "Great job! Green!": {
+        "start": 53.36,
+        "duration": 2.66
+      },
+      "Yes! That is Green!": {
+        "start": 56.16,
+        "duration": 2.82
+      },
+      "Oops! That is Green.": {
+        "start": 59.12,
+        "duration": 2.69
+      },
+      "Can you find Green?": {
+        "start": 61.95,
+        "duration": 1.52
+      },
+      "That is Green.": {
+        "start": 63.61,
+        "duration": 1.23
+      },
+      "Try again! Find Green.": {
+        "start": 64.98,
+        "duration": 3.18
+      },
+      "Yellow": {
+        "start": 68.3,
+        "duration": 0.87
+      },
+      "Find... Yellow!": {
+        "start": 69.31,
+        "duration": 2.44
+      },
+      "Great job! Yellow!": {
+        "start": 71.89,
+        "duration": 2.66
+      },
+      "Yes! That is Yellow!": {
+        "start": 74.69,
+        "duration": 2.79
+      },
+      "Oops! That is Yellow.": {
+        "start": 77.62,
+        "duration": 2.67
+      },
+      "Can you find Yellow?": {
+        "start": 80.43,
+        "duration": 1.58
+      },
+      "That is Yellow.": {
+        "start": 82.15,
+        "duration": 1.22
+      },
+      "Try again! Find Yellow.": {
+        "start": 83.51,
+        "duration": 3.18
+      },
+      "Orange": {
+        "start": 86.83,
+        "duration": 0.8
+      },
+      "Find... Orange!": {
+        "start": 87.77,
+        "duration": 2.45
+      },
+      "Great job! Orange!": {
+        "start": 90.36,
+        "duration": 2.67
+      },
+      "Yes! That is Orange!": {
+        "start": 93.17,
+        "duration": 2.85
+      },
+      "Oops! That is Orange.": {
+        "start": 96.16,
+        "duration": 2.72
+      },
+      "Can you find Orange?": {
+        "start": 99.02,
+        "duration": 1.59
+      },
+      "That is Orange.": {
+        "start": 100.75,
+        "duration": 1.27
+      },
+      "Try again! Find Orange.": {
+        "start": 102.16,
+        "duration": 3.21
+      },
+      "Purple": {
+        "start": 105.51,
+        "duration": 0.87
+      },
+      "Find... Purple!": {
+        "start": 106.52,
+        "duration": 2.52
+      },
+      "Great job! Purple!": {
+        "start": 109.18,
+        "duration": 2.74
+      },
+      "Yes! That is Purple!": {
+        "start": 112.06,
+        "duration": 2.91
+      },
+      "Oops! That is Purple.": {
+        "start": 115.11,
+        "duration": 2.78
+      },
+      "Can you find Purple?": {
+        "start": 118.03,
+        "duration": 1.6
+      },
+      "That is Purple.": {
+        "start": 119.77,
+        "duration": 1.32
+      },
+      "Try again! Find Purple.": {
+        "start": 121.23,
+        "duration": 3.25
+      },
+      "Pink": {
+        "start": 124.62,
+        "duration": 0.74
+      },
+      "Find... Pink!": {
+        "start": 125.5,
+        "duration": 2.33
+      },
+      "Great job! Pink!": {
+        "start": 127.97,
+        "duration": 2.55
+      },
+      "Yes! That is Pink!": {
+        "start": 130.66,
+        "duration": 2.73
+      },
+      "Oops! That is Pink.": {
+        "start": 133.53,
+        "duration": 2.61
+      },
+      "Can you find Pink?": {
+        "start": 136.28,
+        "duration": 1.44
+      },
+      "That is Pink.": {
+        "start": 137.86,
+        "duration": 1.16
+      },
+      "Try again! Find Pink.": {
+        "start": 139.16,
+        "duration": 3.14
+      },
+      "Black": {
+        "start": 142.44,
+        "duration": 0.76
+      },
+      "Find... Black!": {
+        "start": 143.34,
+        "duration": 2.36
+      },
+      "Great job! Black!": {
+        "start": 145.84,
+        "duration": 2.58
+      },
+      "Yes! That is Black!": {
+        "start": 148.56,
+        "duration": 2.72
+      },
+      "Oops! That is Black.": {
+        "start": 151.42,
+        "duration": 2.62
+      },
+      "Can you find Black?": {
+        "start": 154.18,
+        "duration": 1.5
+      },
+      "That is Black.": {
+        "start": 155.82,
+        "duration": 1.17
+      },
+      "Try again! Find Black.": {
+        "start": 157.13,
+        "duration": 3.15
+      },
+      "White": {
+        "start": 160.42,
+        "duration": 0.86
+      },
+      "Find... White!": {
+        "start": 161.42,
+        "duration": 2.42
+      },
+      "Great job! White!": {
+        "start": 163.98,
+        "duration": 2.64
+      },
+      "Yes! That is White!": {
+        "start": 166.76,
+        "duration": 2.76
+      },
+      "Oops! That is White.": {
+        "start": 169.66,
+        "duration": 2.65
+      },
+      "Can you find White?": {
+        "start": 172.45,
+        "duration": 1.57
+      },
+      "That is White.": {
+        "start": 174.16,
+        "duration": 1.21
+      },
+      "Try again! Find White.": {
+        "start": 175.51,
+        "duration": 3.13
+      },
+      "Brown": {
+        "start": 178.78,
+        "duration": 0.81
+      },
+      "Find... Brown!": {
+        "start": 179.73,
+        "duration": 2.47
+      },
+      "Great job! Brown!": {
+        "start": 182.34,
+        "duration": 2.69
+      },
+      "Yes! That is Brown!": {
+        "start": 185.17,
+        "duration": 2.86
+      },
+      "Oops! That is Brown.": {
+        "start": 188.17,
+        "duration": 2.7
+      },
+      "Can you find Brown?": {
+        "start": 191.01,
+        "duration": 1.53
+      },
+      "That is Brown.": {
+        "start": 192.68,
+        "duration": 1.26
+      },
+      "Try again! Find Brown.": {
+        "start": 194.08,
+        "duration": 3.2
+      },
+      "Golden": {
+        "start": 197.42,
+        "duration": 0.91
+      },
+      "Find... Golden!": {
+        "start": 198.47,
+        "duration": 2.49
+      },
+      "Great job! Golden!": {
+        "start": 201.1,
+        "duration": 2.71
+      },
+      "Yes! That is Golden!": {
+        "start": 203.95,
+        "duration": 2.95
+      },
+      "Oops! That is Golden.": {
+        "start": 207.04,
+        "duration": 2.8
+      },
+      "Can you find Golden?": {
+        "start": 209.98,
+        "duration": 1.64
+      },
+      "That is Golden.": {
+        "start": 211.76,
+        "duration": 1.34
+      },
+      "Try again! Find Golden.": {
+        "start": 213.24,
+        "duration": 3.31
+      },
+      "Silver": {
+        "start": 216.69,
+        "duration": 0.96
+      },
+      "Find... Silver!": {
+        "start": 217.79,
+        "duration": 2.54
+      },
+      "Great job! Silver!": {
+        "start": 220.47,
+        "duration": 2.76
+      },
+      "Yes! That is Silver!": {
+        "start": 223.37,
+        "duration": 2.91
+      },
+      "Oops! That is Silver.": {
+        "start": 226.42,
+        "duration": 2.75
+      },
+      "Can you find Silver?": {
+        "start": 229.31,
+        "duration": 1.57
+      },
+      "That is Silver.": {
+        "start": 231.02,
+        "duration": 1.31
+      },
+      "Try again! Find Silver.": {
+        "start": 232.47,
+        "duration": 3.24
+      },
+      "Violet": {
+        "start": 235.85,
+        "duration": 0.94
+      },
+      "Find... Violet!": {
+        "start": 236.93,
+        "duration": 2.55
+      },
+      "Great job! Violet!": {
+        "start": 239.62,
+        "duration": 2.79
+      },
+      "Yes! That is Violet!": {
+        "start": 242.55,
+        "duration": 2.9
+      },
+      "Oops! That is Violet.": {
+        "start": 245.59,
+        "duration": 2.77
+      },
+      "Can you find Violet?": {
+        "start": 248.5,
+        "duration": 1.62
+      },
+      "That is Violet.": {
+        "start": 250.26,
+        "duration": 1.33
+      },
+      "Try again! Find Violet.": {
+        "start": 251.73,
+        "duration": 3.29
+      },
+      "Gray": {
+        "start": 255.16,
+        "duration": 0.73
+      },
+      "Find... Gray!": {
+        "start": 256.03,
+        "duration": 2.36
+      },
+      "Great job! Gray!": {
+        "start": 258.53,
+        "duration": 2.58
+      },
+      "Yes! That is Gray!": {
+        "start": 261.25,
+        "duration": 2.83
+      },
+      "Oops! That is Gray.": {
+        "start": 264.22,
+        "duration": 2.7
+      },
+      "Can you find Gray?": {
+        "start": 267.06,
+        "duration": 1.49
+      },
+      "That is Gray.": {
+        "start": 268.69,
+        "duration": 1.24
+      },
+      "Try again! Find Gray.": {
+        "start": 270.07,
+        "duration": 3.18
+      },
+      "Light Blue": {
+        "start": 273.39,
+        "duration": 1.14
+      },
+      "Find... Light Blue!": {
+        "start": 274.67,
+        "duration": 2.69
+      },
+      "Great job! Light Blue!": {
+        "start": 277.5,
+        "duration": 2.91
+      },
+      "Yes! That is Light Blue!": {
+        "start": 280.55,
+        "duration": 3.04
+      },
+      "Oops! That is Light Blue.": {
+        "start": 283.73,
+        "duration": 2.91
+      },
+      "Can you find Light Blue?": {
+        "start": 286.78,
+        "duration": 1.73
+      },
+      "That is Light Blue.": {
+        "start": 288.65,
+        "duration": 1.46
+      },
+      "Try again! Find Light Blue.": {
+        "start": 290.25,
+        "duration": 3.41
+      },
+      "Fluo Yellow": {
+        "start": 293.8,
+        "duration": 1.35
+      },
+      "Find... Fluo Yellow!": {
+        "start": 295.29,
+        "duration": 2.96
+      },
+      "Great job! Fluo Yellow!": {
+        "start": 298.39,
+        "duration": 3.18
+      },
+      "Yes! That is Fluo Yellow!": {
+        "start": 301.71,
+        "duration": 3.21
+      },
+      "Oops! That is Fluo Yellow.": {
+        "start": 305.06,
+        "duration": 3.11
+      },
+      "Can you find Fluo Yellow?": {
+        "start": 308.31,
+        "duration": 2.06
+      },
+      "That is Fluo Yellow.": {
+        "start": 310.51,
+        "duration": 1.67
+      },
+      "Try again! Find Fluo Yellow.": {
+        "start": 312.32,
+        "duration": 3.68
+      }
+    }
+  }
+}

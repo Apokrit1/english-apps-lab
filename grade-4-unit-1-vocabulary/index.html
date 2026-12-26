@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+
+<html lang="el">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Greek Vocabulary Practice</title>
+
+    <style>
+
+        * {
+
+            box-sizing: border-box;
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+        }
+
+        
+
+        body {
+
+            background-color: #f5f5f5;
+
+            margin: 0;
+
+            padding: 20px;
+
+            color: #333;
+
+        }
+
+        
+
+        .container {
+
+            max-width: 800px;
+
+            margin: 0 auto;
+
+            background-color: white;
+
+            border-radius: 10px;
+
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+
+            padding: 25px;
+
+        }
+
+        
+
+        header {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+            border-bottom: 2px solid #eaeaea;
+
+            padding-bottom: 15px;
+
+        }
+
+        
+
+        h1 {
+
+            color: #2c3e50;
+
+            margin-bottom: 10px;
+
+        }
+
+        
+
+        .subtitle {
+
+            color: #7f8c8d;
+
+            font-size: 1.1em;
+
+        }
+
+        
+
+        h2 {
+
+            color: #3498db;
+
+            border-left: 4px solid #3498db;
+
+            padding-left: 10px;
+
+            margin-top: 30px;
+
+        }
+
+        
+
+        .vocabulary-item {
+
+            margin: 20px 0;
+
+            padding: 15px;
+
+            background-color: #f9f9f9;
+
+            border-radius: 8px;
+
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+        }
+
+        
+
+        .word-label {
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+
+            font-size: 1.1em;
+
+            color: #2c3e50;
+
+        }
+
+        
+
+        select {
+
+            width: 100%;
+
+            padding: 10px;
+
+            border: 2px solid #ddd;
+
+            border-radius: 5px;
+
+            font-size: 1em;
+
+            background-color: white;
+
+            transition: border-color 0.3s;
+
+        }
+
+        
+
+        select.correct {
+
+            border-color: #27ae60;
+
+        }
+
+        
+
+        select.incorrect {
+
+            border-color: #e74c3c;
+
+        }
+
+        
+
+        select:focus {
+
+            border-color: #3498db;
+
+            outline: none;
+
+        }
+
+        
+
+        .feedback {
+
+            margin-top: 8px;
+
+            font-size: 0.9em;
+
+            min-height: 20px;
+
+            padding: 5px;
+
+            border-radius: 4px;
+
+        }
+
+        
+
+        .correct {
+
+            color: #27ae60;
+
+            font-weight: bold;
+
+            background-color: #eafaf1;
+
+        }
+
+        
+
+        .incorrect {
+
+            color: #e74c3c;
+
+            background-color: #fdedec;
+
+        }
+
+        
+
+        .buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 15px;
+
+            margin-top: 30px;
+
+        }
+
+        
+
+        button {
+
+            padding: 12px 25px;
+
+            border: none;
+
+            border-radius: 5px;
+
+            font-size: 1em;
+
+            cursor: pointer;
+
+            transition: all 0.3s;
+
+        }
+
+        
+
+        #resetBtn {
+
+            background-color: #e74c3c;
+
+            color: white;
+
+        }
+
+        
+
+        #resetBtn:hover {
+
+            background-color: #c0392b;
+
+        }
+
+        
+
+        .score {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            font-size: 1.2em;
+
+            font-weight: bold;
+
+            color: #2c3e50;
+
+        }
+
+        
+
+        .results {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            border-radius: 8px;
+
+            display: none;
+
+        }
+
+        
+
+        .success {
+
+            background-color: #d5f4e6;
+
+            color: #27ae60;
+
+            border: 1px solid #27ae60;
+
+        }
+
+        
+
+        .instructions {
+
+            background-color: #fff9e6;
+
+            border: 1px solid #f1c40f;
+
+            border-radius: 8px;
+
+            padding: 15px;
+
+            margin-bottom: 20px;
+
+        }
+
+        
+
+        @media (max-width: 600px) {
+
+            .container {
+
+                padding: 15px;
+
+            }
+
+            
+
+            .buttons {
+
+                flex-direction: column;
+
+            }
+
+            
+
+            button {
+
+                width: 100%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+
+            <h1>Το Λεξιλόγιό Μου</h1>
+
+            <p class="subtitle">Αγγλικά - Ελληνικά Λεξιλόγιο</p>
+
+        </header>
+
+        
+
+        <div class="instructions">
+
+            <p>Αγαπητέ μαθητή / αγαπητή μαθήτρια,</p>
+
+            <p>Διάλεξε τη σωστή ελληνική μετάφραση για κάθε αγγλική λέξη. Θα λάβετε άμεση ανατροφοδότηση μετά από κάθε επιλογή.</p>
+
+        </div>
+
+        
+
+        <div id="vocabularyContainer">
+
+            <!-- Vocabulary items will be inserted here by JavaScript -->
+
+        </div>
+
+        
+
+        <div class="buttons">
+
+            <button id="resetBtn">Επαναφορά Όλων</button>
+
+        </div>
+
+        
+
+        <div class="score" id="scoreDisplay"></div>
+
+        <div class="results" id="resultsMessage"></div>
+
+    </div>
+
+    <script>
+
+        // Vocabulary data with correct and incorrect translations
+
+        const vocabularyData = {
+
+            "Places/things/people in a school": {
+
+                "basketball court": {
+
+                    correct: "γήπεδο μπάσκετ",
+
+                    incorrect: ["γήπεδο ποδοσφαίρου", "κυλικείο"]
+
+                },
+
+                "class": {
+
+                    correct: "τάξη",
+
+                    incorrect: ["αίθουσα", "γυμναστήριο"]
+
+                },
+
+                "computer room": {
+
+                    correct: "αίθουσα υπολογιστών",
+
+                    incorrect: ["βιβλιοθήκη", "αίθουσα μουσικής"]
+
+                },
+
+                "curtains": {
+
+                    correct: "κουρτίνες",
+
+                    incorrect: ["παραθυρόφυλλα", "ταπετσαρίες"]
+
+                },
+
+                "floor": {
+
+                    correct: "πάτωμα",
+
+                    incorrect: ["ταβάνι", "τοίχος"]
+
+                },
+
+                "headteacher": {
+
+                    correct: "διευθυντής",
+
+                    incorrect: ["καθηγητής", "φύλακας"]
+
+                },
+
+                "map": {
+
+                    correct: "χάρτης",
+
+                    incorrect: ["πλανήτης", "σφαίρα"]
+
+                },
+
+                "music room": {
+
+                    correct: "αίθουσα μουσικής",
+
+                    incorrect: ["αίθουσα ζωγραφικής", "αυλή"]
+
+                },
+
+                "playground": {
+
+                    correct: "παιδική χαρά",
+
+                    incorrect: ["κήπος", "πάρκινγκ"]
+
+                },
+
+                "pupil": {
+
+                    correct: "μαθητής",
+
+                    incorrect: ["δάσκαλος", "γονέας"]
+
+                }
+
+            },
+
+            "Subjects": {
+
+                "Art": {
+
+                    correct: "Εικαστικά",
+
+                    incorrect: ["Γλώσσα", "Μαθηματικά"]
+
+                },
+
+                "Environmental Studies": {
+
+                    correct: "Μελέτη Περιβάλλοντος",
+
+                    incorrect: ["Γεωγραφία", "Βιολογία"]
+
+                },
+
+                "History": {
+
+                    correct: "Ιστορία",
+
+                    incorrect: ["Μυθολογία", "Λογοτεχνία"]
+
+                },
+
+                "Language": {
+
+                    correct: "Γλώσσα",
+
+                    incorrect: ["Ανατομία", "Ορθογραφία"]
+
+                },
+
+                "Maths": {
+
+                    correct: "Μαθηματικά",
+
+                    incorrect: ["Φυσική", "Χημεία"]
+
+                },
+
+                "Music": {
+
+                    correct: "Μουσική",
+
+                    incorrect: ["Θεατρική αγωγή", "Καλλιτεχνικά"]
+
+                },
+
+                "Physical Education": {
+
+                    correct: "Φυσική Αγωγή",
+
+                    incorrect: ["Γυμναστική", "Αθλητισμός"]
+
+                },
+
+                "Religious Education": {
+
+                    correct: "Θρησκευτικά",
+
+                    incorrect: ["Ηθική", "Φιλοσοφία"]
+
+                },
+
+                "Information Technology": {
+
+                    correct: "ΤΠΕ",
+
+                    incorrect: ["Πληροφορική", "Τεχνολογία"]
+
+                },
+
+                "Skills Workshop": {
+
+                    correct: "Εργαστήρια Δεξιοτήτων",
+
+                    incorrect: ["Εργαστήριο Τεχνικών", "Εργαστήριο Εφαρμογών"]
+
+                }
+
+            }
+
+        };
+
+        // Function to shuffle array (Fisher-Yates algorithm)
+
+        function shuffleArray(array) {
+
+            for (let i = array.length - 1; i > 0; i--) {
+
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [array[i], array[j]] = [array[j], array[i]];
+
+            }
+
+            return array;
+
+        }
+
+        // Function to generate vocabulary items
+
+        function generateVocabularyItems() {
+
+            const container = document.getElementById('vocabularyContainer');
+
+            container.innerHTML = '';
+
+            
+
+            for (const category in vocabularyData) {
+
+                // Create category heading
+
+                const categoryHeading = document.createElement('h2');
+
+                categoryHeading.textContent = category;
+
+                container.appendChild(categoryHeading);
+
+                
+
+                // Create vocabulary items for this category
+
+                for (const [englishWord, translations] of Object.entries(vocabularyData[category])) {
+
+                    const itemDiv = document.createElement('div');
+
+                    itemDiv.className = 'vocabulary-item';
+
+                    
+
+                    // Create label
+
+                    const label = document.createElement('div');
+
+                    label.className = 'word-label';
+
+                    label.textContent = englishWord + ':';
+
+                    itemDiv.appendChild(label);
+
+                    
+
+                    // Create select element
+
+                    const select = document.createElement('select');
+
+                    select.id = englishWord;
+
+                    
+
+                    // Create default option
+
+                    const defaultOption = document.createElement('option');
+
+                    defaultOption.value = '';
+
+                    defaultOption.textContent = 'Επίλεξε μετάφραση...';
+
+                    defaultOption.disabled = true;
+
+                    defaultOption.selected = true;
+
+                    select.appendChild(defaultOption);
+
+                    
+
+                    // Create options with shuffled translations
+
+                    const allOptions = [translations.correct, ...translations.incorrect];
+
+                    const shuffledOptions = shuffleArray([...allOptions]);
+
+                    
+
+                    shuffledOptions.forEach(option => {
+
+                        const optionElement = document.createElement('option');
+
+                        optionElement.value = option;
+
+                        optionElement.textContent = option;
+
+                        select.appendChild(optionElement);
+
+                    });
+
+                    
+
+                    // Add event listener for immediate feedback
+
+                    select.addEventListener('change', function() {
+
+                        checkAnswer(this, translations.correct);
+
+                        updateScore();
+
+                    });
+
+                    
+
+                    itemDiv.appendChild(select);
+
+                    
+
+                    // Create feedback element
+
+                    const feedback = document.createElement('div');
+
+                    feedback.className = 'feedback';
+
+                    feedback.id = `${englishWord}-feedback`;
+
+                    itemDiv.appendChild(feedback);
+
+                    
+
+                    container.appendChild(itemDiv);
+
+                }
+
+            }
+
+        }
+
+        // Function to check a single answer
+
+        function checkAnswer(selectElement, correctAnswer) {
+
+            const feedback = document.getElementById(`${selectElement.id}-feedback`);
+
+            
+
+            if (selectElement.value === '') {
+
+                // No selection made
+
+                feedback.textContent = '';
+
+                selectElement.classList.remove('correct', 'incorrect');
+
+            } else if (selectElement.value === correctAnswer) {
+
+                // Correct answer
+
+                feedback.textContent = 'Σωστά!';
+
+                feedback.className = 'feedback correct';
+
+                selectElement.className = 'correct';
+
+            } else {
+
+                // Incorrect answer
+
+                feedback.textContent = `Λάθος. Η σωστή απάντηση είναι: ${correctAnswer}`;
+
+                feedback.className = 'feedback incorrect';
+
+                selectElement.className = 'incorrect';
+
+            }
+
+        }
+
+        // Function to update the score display
+
+        function updateScore() {
+
+            let correctCount = 0;
+
+            let answeredCount = 0;
+
+            let totalCount = 0;
+
+            
+
+            for (const category in vocabularyData) {
+
+                for (const [englishWord, translations] of Object.entries(vocabularyData[category])) {
+
+                    totalCount++;
+
+                    const select = document.getElementById(englishWord);
+
+                    
+
+                    if (select.value !== '') {
+
+                        answeredCount++;
+
+                        
+
+                        if (select.value === translations.correct) {
+
+                            correctCount++;
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+            
+
+            // Display score
+
+            const scoreDisplay = document.getElementById('scoreDisplay');
+
+            scoreDisplay.textContent = `Σωστές απαντήσεις: ${correctCount} από ${answeredCount} (${totalCount} συνολικά)`;
+
+            
+
+            // Show completion message if all are answered
+
+            const resultsMessage = document.getElementById('resultsMessage');
+
+            if (answeredCount === totalCount) {
+
+                resultsMessage.style.display = 'block';
+
+                
+
+                if (correctCount === totalCount) {
+
+                    resultsMessage.textContent = 'Συγχαρητήρια! Όλες οι απαντήσεις είναι σωστές!';
+
+                    resultsMessage.className = 'results success';
+
+                } else if (correctCount >= totalCount * 0.7) {
+
+                    resultsMessage.textContent = 'Πολύ καλά! Σχεδόν όλες οι απαντήσεις είναι σωστές!';
+
+                    resultsMessage.className = 'results success';
+
+                } else {
+
+                    resultsMessage.textContent = 'Συνεχίστε την προσπάθεια! Μπορείτε να κάνετε καλύτερα.';
+
+                    resultsMessage.className = 'results';
+
+                }
+
+            } else {
+
+                resultsMessage.style.display = 'none';
+
+            }
+
+        }
+
+        // Function to reset the quiz
+
+        function resetQuiz() {
+
+            generateVocabularyItems();
+
+            document.getElementById('scoreDisplay').textContent = '';
+
+            document.getElementById('resultsMessage').style.display = 'none';
+
+        }
+
+        // Initialize the application
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            generateVocabularyItems();
+
+            
+
+            // Add event listener to reset button
+
+            document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
