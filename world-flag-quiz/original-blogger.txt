@@ -1,0 +1,649 @@
+<!-- WORLD FLAG QUIZ WIDGET START -->
+
+<!-- Copy from here down to the END comment -->
+
+<div id="flag-quiz-wrapper" style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 500px; margin: 20px auto; background-color: #1e293b; color: #f1f5f9; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3); line-height: 1.5;">
+
+    
+
+    <!-- Scoped Styles for this Widget Only -->
+
+    <style>
+
+        #flag-quiz-wrapper * { box-sizing: border-box; }
+
+        #flag-quiz-wrapper h1 { margin: 0 0 10px 0; font-size: 28px; background: linear-gradient(to right, #60a5fa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; line-height: 1.2; text-align: center; }
+
+        #flag-quiz-wrapper p { color: #cbd5e1; margin-bottom: 15px; font-size: 15px; text-align: center; }
+
+        #flag-quiz-wrapper button { cursor: pointer; border: none; font-family: inherit; }
+
+        
+
+        /* Screens */
+
+        .fq-screen { display: none; padding: 25px; flex-direction: column; min-height: 600px; }
+
+        .fq-screen.active { display: flex; animation: fqFadeIn 0.4s ease-out; }
+
+        
+
+        /* Start Screen Specifics */
+
+        .fq-icon-box { width: 60px; height: 60px; background: #2563eb; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4); }
+
+        
+
+        .fq-instructions-box { background: rgba(30, 41, 59, 0.6); border: 1px solid #334155; border-radius: 12px; padding: 15px; margin-bottom: 20px; font-size: 14px; color: #94a3b8; }
+
+        .fq-instructions-box h3 { color: #fff; margin: 0 0 8px 0; font-size: 16px; font-weight: bold; }
+
+        .fq-instructions-box ul { margin: 0; padding-left: 20px; list-style-type: disc; }
+
+        .fq-instructions-box li { margin-bottom: 4px; }
+
+        .fq-start-btn { width: 100%; background: #2563eb; color: white; padding: 15px; border-radius: 12px; font-weight: bold; font-size: 18px; transition: transform 0.1s; margin-top: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+
+        .fq-start-btn:hover { background: #1d4ed8; transform: scale(1.02); }
+
+        .fq-high-score { background: rgba(15, 23, 42, 0.8); color: #facc15; padding: 8px; border-radius: 8px; font-weight: bold; margin-bottom: 15px; text-align: center; font-size: 14px; border: 1px solid #334155; }
+
+        
+
+        /* Select Box */
+
+        .fq-select-container { margin-bottom: 15px; text-align: left; }
+
+        .fq-label { display: block; color: #94a3b8; font-size: 12px; font-weight: bold; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .fq-select { width: 100%; padding: 12px; background: #334155; color: white; border: 2px solid #475569; border-radius: 10px; font-size: 16px; outline: none; appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 15px center; background-size: 15px; }
+
+        .fq-select:focus { border-color: #60a5fa; }
+
+        /* Game Screen */
+
+        .fq-header { background: rgba(15, 23, 42, 0.5); padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; border-radius: 8px; margin-bottom: 10px; }
+
+        .fq-timer { font-family: monospace; font-size: 20px; font-weight: bold; color: #60a5fa; }
+
+        .fq-timer.low { color: #ef4444; animation: fqPulse 1s infinite; }
+
+        .fq-score-badge { color: #34d399; font-weight: bold; display: flex; align-items: center; gap: 5px; }
+
+        
+
+        .fq-img-area { background: #0f172a; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 200px; position: relative; border-radius: 12px; margin-bottom: 15px; }
+
+        .fq-flag-img { max-width: 100%; max-height: 160px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5); border-radius: 4px; transition: transform 0.3s; }
+
+        .fq-flag-img:hover { transform: scale(1.02); }
+
+        
+
+        .fq-options { flex-grow: 1; display: flex; flex-direction: column; gap: 10px; }
+
+        .fq-opt-btn { width: 100%; padding: 14px; background: #334155; color: #e2e8f0; border-radius: 10px; text-align: left; font-weight: bold; font-size: 15px; display: flex; justify-content: space-between; transition: all 0.2s; border: 2px solid transparent; }
+
+        .fq-opt-btn:hover:not(:disabled) { background: #475569; }
+
+        
+
+        .fq-opt-btn.correct { background: #064e3b; border-color: #10b981; color: #34d399; }
+
+        .fq-opt-btn.wrong { background: #7f1d1d; border-color: #ef4444; color: #f87171; }
+
+        .fq-opt-btn:disabled { opacity: 0.9; cursor: default; }
+
+        
+
+        /* Progress Bar */
+
+        .fq-progress-bar { height: 4px; background: #334155; width: 100%; position: absolute; bottom: 0; left: 0; border-radius: 0 0 12px 12px; overflow: hidden; }
+
+        .fq-progress-fill { height: 100%; background: #3b82f6; width: 0%; transition: width 2s linear; }
+
+        /* Result Screen */
+
+        .fq-result-circle { width: 120px; height: 120px; border-radius: 50%; border: 8px solid #334155; margin: 0 auto 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+
+        .fq-result-score { font-size: 36px; font-weight: 900; color: white; line-height: 1; }
+
+        .fq-result-total { font-size: 12px; color: #94a3b8; font-weight: bold; text-transform: uppercase; }
+
+        
+
+        @keyframes fqFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @keyframes fqPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    </style>
+
+    <!-- START SCREEN -->
+
+    <div id="fq-start" class="fq-screen active">
+
+        <div class="fq-icon-box">
+
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+
+        </div>
+
+        <h1>World Flag Quiz</h1>
+
+        <p>Explore the world through flags! Can you recognize the symbols of nations from Europe to Asia?</p>
+
+        
+
+        <!-- INSTRUCTIONS BLURB -->
+
+        <div class="fq-instructions-box">
+
+            <h3>How to Play:</h3>
+
+            <ul>
+
+                <li>Select a specific region or play "All World".</li>
+
+                <li>You have <strong>15 seconds</strong> to identify the flag.</li>
+
+                <li>Turn up your sound to hear the country names!</li>
+
+                <li>The next question loads automatically.</li>
+
+            </ul>
+
+        </div>
+
+        <div class="fq-high-score">
+
+            🏆 Personal Best: <span id="fq-high-score-display">0</span>
+
+        </div>
+
+        <div class="fq-select-container">
+
+            <label class="fq-label">Select Region:</label>
+
+            <select id="fq-region-select" class="fq-select">
+
+                <option value="all">🌍 All World</option>
+
+                <option value="eu">🏰 Europe</option>
+
+                <option value="as">⛩️ Asia & Oceania</option>
+
+                <option value="af">🦁 Africa</option>
+
+                <option value="am">🌎 The Americas</option>
+
+            </select>
+
+        </div>
+
+        
+
+        <button class="fq-start-btn" onclick="FQ_Game.start()">Start Quiz ▶</button>
+
+    </div>
+
+    <!-- GAME SCREEN -->
+
+    <div id="fq-game" class="fq-screen">
+
+        <div class="fq-header">
+
+            <span style="color:#94a3b8; font-weight:bold; font-size:14px;">Q <span id="fq-q-num">1</span>/10</span>
+
+            <div id="fq-timer" class="fq-timer">00:15</div>
+
+            <div class="fq-score-badge"><span id="fq-score">0</span> ✓</div>
+
+        </div>
+
+        
+
+        <div class="fq-img-area">
+
+            <img id="fq-img" class="fq-flag-img" src="" alt="Flag">
+
+            <div class="fq-progress-bar"><div id="fq-progress" class="fq-progress-fill"></div></div>
+
+        </div>
+
+        
+
+        <div class="fq-options" id="fq-options-box">
+
+            <!-- Buttons go here -->
+
+        </div>
+
+    </div>
+
+    <!-- RESULT SCREEN -->
+
+    <div id="fq-result" class="fq-screen" style="justify-content:center; text-align:center;">
+
+        <h2 id="fq-msg" style="color:white; margin:0 0 5px 0; font-size:24px;">Well Done!</h2>
+
+        <p>Quiz Completed</p>
+
+        
+
+        <div class="fq-result-circle">
+
+            <span id="fq-final-score" class="fq-result-score">0</span>
+
+            <span class="fq-result-total">/ 10</span>
+
+        </div>
+
+        
+
+        <button class="fq-start-btn" style="background:#059669;" onclick="FQ_Game.backToStart()">Play Again ↺</button>
+
+    </div>
+
+</div>
+
+<!-- GAME LOGIC SCRIPT -->
+
+<script>
+
+(function() {
+
+    // --- DATA: Code (c), Name (n), Region (r) ---
+
+    // Regions: eu=Europe, as=Asia/Oceania, af=Africa, am=Americas
+
+    const FLAGS = [
+
+        // Europe
+
+        {n:'United Kingdom',c:'gb',r:'eu'}, {n:'France',c:'fr',r:'eu'}, {n:'Germany',c:'de',r:'eu'},
+
+        {n:'Italy',c:'it',r:'eu'}, {n:'Spain',c:'es',r:'eu'}, {n:'Portugal',c:'pt',r:'eu'},
+
+        {n:'Netherlands',c:'nl',r:'eu'}, {n:'Belgium',c:'be',r:'eu'}, {n:'Switzerland',c:'ch',r:'eu'},
+
+        {n:'Austria',c:'at',r:'eu'}, {n:'Sweden',c:'se',r:'eu'}, {n:'Norway',c:'no',r:'eu'},
+
+        {n:'Denmark',c:'dk',r:'eu'}, {n:'Finland',c:'fi',r:'eu'}, {n:'Greece',c:'gr',r:'eu'},
+
+        {n:'Ireland',c:'ie',r:'eu'}, {n:'Poland',c:'pl',r:'eu'}, {n:'Czechia',c:'cz',r:'eu'},
+
+        {n:'Hungary',c:'hu',r:'eu'}, {n:'Romania',c:'ro',r:'eu'}, {n:'Ukraine',c:'ua',r:'eu'},
+
+        {n:'Russia',c:'ru',r:'eu'}, {n:'Turkey',c:'tr',r:'eu'}, {n:'Croatia',c:'hr',r:'eu'},
+
+        {n:'Serbia',c:'rs',r:'eu'}, {n:'Albania',c:'al',r:'eu'}, {n:'Iceland',c:'is',r:'eu'},
+
+        // Asia & Oceania
+
+        {n:'China',c:'cn',r:'as'}, {n:'Japan',c:'jp',r:'as'}, {n:'South Korea',c:'kr',r:'as'},
+
+        {n:'India',c:'in',r:'as'}, {n:'Indonesia',c:'id',r:'as'}, {n:'Pakistan',c:'pk',r:'as'},
+
+        {n:'Bangladesh',c:'bd',r:'as'}, {n:'Vietnam',c:'vn',r:'as'}, {n:'Thailand',c:'th',r:'as'},
+
+        {n:'Philippines',c:'ph',r:'as'}, {n:'Malaysia',c:'my',r:'as'}, {n:'Singapore',c:'sg',r:'as'},
+
+        {n:'Saudi Arabia',c:'sa',r:'as'}, {n:'Iran',c:'ir',r:'as'}, {n:'Israel',c:'il',r:'as'},
+
+        {n:'United Arab Emirates',c:'ae',r:'as'}, {n:'Australia',c:'au',r:'as'}, {n:'New Zealand',c:'nz',r:'as'},
+
+        {n:'Fiji',c:'fj',r:'as'}, {n:'Papua New Guinea',c:'pg',r:'as'}, {n:'Mongolia',c:'mn',r:'as'},
+
+        // Americas
+
+        {n:'United States',c:'us',r:'am'}, {n:'Canada',c:'ca',r:'am'}, {n:'Mexico',c:'mx',r:'am'},
+
+        {n:'Brazil',c:'br',r:'am'}, {n:'Argentina',c:'ar',r:'am'}, {n:'Colombia',c:'co',r:'am'},
+
+        {n:'Peru',c:'pe',r:'am'}, {n:'Chile',c:'cl',r:'am'}, {n:'Venezuela',c:'ve',r:'am'},
+
+        {n:'Ecuador',c:'ec',r:'am'}, {n:'Cuba',c:'cu',r:'am'}, {n:'Jamaica',c:'jm',r:'am'},
+
+        {n:'Costa Rica',c:'cr',r:'am'}, {n:'Panama',c:'pa',r:'am'}, {n:'Uruguay',c:'uy',r:'am'},
+
+        {n:'Paraguay',c:'py',r:'am'}, {n:'Bolivia',c:'bo',r:'am'}, {n:'Guatemala',c:'gt',r:'am'},
+
+        // Africa
+
+        {n:'Egypt',c:'eg',r:'af'}, {n:'South Africa',c:'za',r:'af'}, {n:'Nigeria',c:'ng',r:'af'},
+
+        {n:'Kenya',c:'ke',r:'af'}, {n:'Morocco',c:'ma',r:'af'}, {n:'Ghana',c:'gh',r:'af'},
+
+        {n:'Ethiopia',c:'et',r:'af'}, {n:'Tanzania',c:'tz',r:'af'}, {n:'Algeria',c:'dz',r:'af'},
+
+        {n:'Uganda',c:'ug',r:'af'}, {n:'Senegal',c:'sn',r:'af'}, {n:'Cameroon',c:'cm',r:'af'},
+
+        {n:'Ivory Coast',c:'ci',r:'af'}, {n:'Tunisia',c:'tn',r:'af'}, {n:'Zimbabwe',c:'zw',r:'af'}
+
+    ];
+
+    let state = {
+
+        pool: [], q: [], idx: 0, score: 0, timer: 15, interval: null, answered: false
+
+    };
+
+    const els = {
+
+        screens: {
+
+            start: document.getElementById('fq-start'),
+
+            game: document.getElementById('fq-game'),
+
+            result: document.getElementById('fq-result')
+
+        },
+
+        highScore: document.getElementById('fq-high-score-display'),
+
+        regionSelect: document.getElementById('fq-region-select'),
+
+        qNum: document.getElementById('fq-q-num'),
+
+        timer: document.getElementById('fq-timer'),
+
+        score: document.getElementById('fq-score'),
+
+        img: document.getElementById('fq-img'),
+
+        opts: document.getElementById('fq-options-box'),
+
+        finalScore: document.getElementById('fq-final-score'),
+
+        msg: document.getElementById('fq-msg'),
+
+        progress: document.getElementById('fq-progress')
+
+    };
+
+    // Load High Score
+
+    els.highScore.textContent = localStorage.getItem('fq_highscore') || 0;
+
+    // --- METHODS ---
+
+    window.FQ_Game = {
+
+        start: function() {
+
+            // Filter by Region
+
+            const region = els.regionSelect.value;
+
+            if (region === 'all') {
+
+                state.pool = [...FLAGS];
+
+            } else {
+
+                state.pool = FLAGS.filter(f => f.r === region);
+
+            }
+
+            // Shuffle and pick 10 (or less if pool is small, though our pools are large enough)
+
+            let shuffled = [...state.pool].sort(() => Math.random() - 0.5);
+
+            let selected = shuffled.slice(0, 10);
+
+            
+
+            state.q = selected.map(flag => {
+
+                // Distractors must come from same pool to make it challenging
+
+                let others = state.pool.filter(f => f.c !== flag.c).sort(() => Math.random() - 0.5).slice(0, 3);
+
+                return { 
+
+                    flag: flag, 
+
+                    opts: [flag, ...others].sort(() => Math.random() - 0.5) 
+
+                };
+
+            });
+
+            
+
+            state.idx = 0;
+
+            state.score = 0;
+
+            this.showScreen('game');
+
+            this.loadQ();
+
+        },
+
+        backToStart: function() {
+
+            this.showScreen('start');
+
+        },
+
+        loadQ: function() {
+
+            let current = state.q[state.idx];
+
+            state.answered = false;
+
+            state.timer = 15;
+
+            
+
+            // Update UI
+
+            els.qNum.textContent = state.idx + 1;
+
+            els.score.textContent = state.score;
+
+            els.timer.textContent = "00:15";
+
+            els.timer.classList.remove('low');
+
+            els.img.src = 'https://flagcdn.com/w640/' + current.flag.c + '.png';
+
+            els.progress.style.width = '0%'; 
+
+            
+
+            // Build Buttons
+
+            els.opts.innerHTML = '';
+
+            current.opts.forEach(opt => {
+
+                let btn = document.createElement('button');
+
+                btn.className = 'fq-opt-btn';
+
+                btn.innerHTML = opt.n;
+
+                btn.onclick = () => this.answer(opt, btn);
+
+                els.opts.appendChild(btn);
+
+            });
+
+            // Start Timer
+
+            if(state.interval) clearInterval(state.interval);
+
+            state.interval = setInterval(() => {
+
+                state.timer--;
+
+                els.timer.textContent = "00:" + (state.timer < 10 ? "0" : "") + state.timer;
+
+                if(state.timer <= 5) els.timer.classList.add('low');
+
+                if(state.timer <= 0) this.timeOut();
+
+            }, 1000);
+
+        },
+
+        speak: function(text) {
+
+            if('speechSynthesis' in window) {
+
+                window.speechSynthesis.cancel();
+
+                let u = new SpeechSynthesisUtterance(text);
+
+                u.lang = 'en-US';
+
+                window.speechSynthesis.speak(u);
+
+            }
+
+        },
+
+        answer: function(choice, btn) {
+
+            if(state.answered) return;
+
+            clearInterval(state.interval);
+
+            state.answered = true;
+
+            let correct = state.q[state.idx].flag;
+
+            this.speak(correct.n);
+
+            if(choice.c === correct.c) {
+
+                state.score++;
+
+                btn.classList.add('correct');
+
+                btn.innerHTML += ' ✓';
+
+            } else {
+
+                btn.classList.add('wrong');
+
+                btn.innerHTML += ' ✗';
+
+                Array.from(els.opts.children).forEach(b => {
+
+                    if(b.textContent === correct.n) b.classList.add('correct');
+
+                });
+
+            }
+
+            this.finishTurn();
+
+        },
+
+        timeOut: function() {
+
+            if(state.answered) return;
+
+            clearInterval(state.interval);
+
+            state.answered = true;
+
+            let correct = state.q[state.idx].flag;
+
+            this.speak(correct.n);
+
+            
+
+            Array.from(els.opts.children).forEach(b => {
+
+                if(b.textContent === correct.n) b.classList.add('correct');
+
+            });
+
+            this.finishTurn();
+
+        },
+
+        finishTurn: function() {
+
+            els.score.textContent = state.score;
+
+            Array.from(els.opts.children).forEach(b => b.disabled = true);
+
+            els.progress.style.width = '100%';
+
+            setTimeout(() => {
+
+                this.next();
+
+            }, 2000);
+
+        },
+
+        next: function() {
+
+            if(state.idx < 9) {
+
+                state.idx++;
+
+                this.loadQ();
+
+            } else {
+
+                this.endGame();
+
+            }
+
+        },
+
+        endGame: function() {
+
+            let oldHigh = parseInt(localStorage.getItem('fq_highscore') || 0);
+
+            if(state.score > oldHigh) {
+
+                localStorage.setItem('fq_highscore', state.score);
+
+                els.highScore.textContent = state.score;
+
+            }
+
+            
+
+            els.finalScore.textContent = state.score;
+
+            
+
+            let p = state.score;
+
+            if(p === 10) els.msg.textContent = "Perfect Score! 🌟";
+
+            else if(p >= 8) els.msg.textContent = "Great Job! 🎉";
+
+            else if(p >= 5) els.msg.textContent = "Good Effort! 👍";
+
+            else els.msg.textContent = "Keep Practicing! 📚";
+
+            this.showScreen('result');
+
+        },
+
+        showScreen: function(name) {
+
+            ['start', 'game', 'result'].forEach(s => els.screens[s].classList.remove('active'));
+
+            els.screens[name].classList.add('active');
+
+        }
+
+    };
+
+})();
+
+</script>
+
+<!-- WORLD FLAG QUIZ WIDGET END -->

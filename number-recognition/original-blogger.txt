@@ -1,0 +1,360 @@
+<p>&nbsp;<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Number Words Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Scoped styles to prevent messing up the rest of your Blogger site */
+        .game-widget {
+            /* Animated Rainbow Background */
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb, #d4fc79, #96e6a1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            touch-action: manipulation; /* Prevent double-tap zoom on mobile */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Fun Animations */
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px) rotate(-3deg); }
+            40%, 80% { transform: translateX(10px) rotate(3deg); }
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); }
+            100% { transform: scale(0.85); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120%) rotate(360deg); opacity: 0; }
+        }
+
+        .anim-shake { animation: shake 0.5s ease-in-out; }
+        .anim-pop { animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .anim-pulse { animation: pulse-ring 2s infinite; }
+        
+        .floating-emoji {
+            position: absolute; /* Keeps confetti inside the game box */
+            font-size: 2.5rem;
+            pointer-events: none;
+            z-index: 50;
+            animation: floatUp 2s ease-out forwards;
+        }
+
+        /* Cartoon Button Styles */
+        .btn-cartoon {
+            border-bottom-width: 6px;
+            transition: all 0.1s;
+        }
+        .btn-cartoon:active:not(:disabled) {
+            border-bottom-width: 0px;
+            transform: translateY(6px);
+        }
+        
+        /* Ensure text fits perfectly on very small phones */
+        @media (max-width: 380px) {
+            .tiny-text-shrink { font-size: 2.5rem !important; }
+            .tiny-pad-shrink { padding: 1rem !important; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-0 sm:p-4 flex justify-center items-center min-h-screen m-0">
+
+    <!-- GAME CONTAINER: This keeps everything constrained for Blogger/Mobile -->
+    <!-- Max height ensures it fits on mobile screens without scrolling, aspect ratio keeps it looking like an app -->
+    <div id="game-container" class="game-widget relative w-full max-w-md mx-auto rounded-none sm:rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col font-sans select-none" style="height: 100dvh; max-height: 850px; min-height: 500px;">
+        
+        <!-- START SCREEN -->
+        <div id="start-screen" class="absolute inset-0 bg-white/40 backdrop-blur-sm p-6 flex flex-col justify-center items-center text-center transition-all duration-500 z-20">
+            <div class="bg-white/90 p-8 rounded-3xl shadow-xl w-full border-4 border-white">
+                <h1 class="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 mb-4 pb-2 leading-tight">
+                    Word Match!
+                </h1>
+                <p class="text-xl sm:text-2xl text-gray-700 mb-8 font-bold leading-snug">Listen to the word and pick the right letters!</p>
+                <button id="start-btn" class="w-full bg-green-400 hover:bg-green-500 text-white font-black py-5 px-6 rounded-2xl text-2xl sm:text-3xl btn-cartoon border-green-600 shadow-md flex items-center justify-center gap-3">
+                    <svg class="w-8 h-8 sm:w-10 sm:h-10" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                    PLAY!
+                </button>
+            </div>
+        </div>
+
+        <!-- INTRO SCREEN -->
+        <div id="intro-screen" class="hidden absolute inset-0 bg-white/95 backdrop-blur-md p-6 flex-col justify-center items-center text-center z-15">
+            <h2 class="text-2xl sm:text-3xl font-black text-blue-500 mb-4 sm:mb-8 tracking-wide uppercase">Let's learn!</h2>
+            <div id="intro-display" class="flex flex-col items-center justify-center flex-1 w-full">
+                <div id="intro-digit" class="text-[8rem] sm:text-[10rem] font-black text-pink-500 leading-none drop-shadow-xl transition-transform">1</div>
+                <div id="intro-word" class="text-5xl sm:text-7xl font-black text-purple-600 capitalize mt-4">One</div>
+            </div>
+            <button id="skip-btn" class="mt-auto mb-4 text-gray-400 font-bold hover:text-gray-600 underline py-2 px-4 focus:outline-none">Skip Intro &gt;&gt;</button>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div id="game-screen" class="hidden absolute inset-0 flex-col p-4 sm:p-6 w-full h-full z-10">
+            
+            <!-- Header / Score -->
+            <div class="w-full flex justify-between items-center mb-4 sm:mb-6 bg-white/90 backdrop-blur p-3 sm:p-4 rounded-2xl shadow-md border-2 sm:border-4 border-white shrink-0">
+                <h1 class="text-xl sm:text-2xl font-black text-blue-600 tracking-wide drop-shadow-sm">Numbers 1-10</h1>
+                <div class="flex items-center gap-2 bg-yellow-300 px-4 py-1.5 rounded-xl border-2 sm:border-4 border-yellow-400 shadow-sm anim-pop" id="score-container">
+                    <svg class="w-6 h-6 sm:w-8 sm:h-8 text-yellow-600" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    <span id="score-display" class="text-2xl sm:text-3xl font-black text-yellow-700">0</span>
+                </div>
+            </div>
+
+            <!-- Main Play Area -->
+            <div class="w-full bg-white/95 backdrop-blur rounded-[2rem] shadow-xl p-4 sm:p-6 flex flex-col items-center flex-1 border-4 sm:border-8 border-white/50 relative overflow-hidden">
+                
+                <!-- Speaker Button -->
+                <div class="mb-4 sm:mb-6 flex flex-col items-center shrink-0">
+                    <p class="text-base sm:text-lg text-gray-500 mb-2 sm:mb-3 font-extrabold tracking-wide uppercase">Tap to hear</p>
+                    <button id="speaker-btn" class="bg-blue-400 hover:bg-blue-500 text-white rounded-full p-6 sm:p-8 btn-cartoon border-blue-600 anim-pulse flex items-center justify-center focus:outline-none">
+                        <svg class="w-12 h-12 sm:w-16 sm:h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Choices (Grid adapts to take remaining space) -->
+                <div class="w-full flex-1 flex flex-col gap-4 sm:gap-6 mb-12 sm:mb-16" id="options-container">
+                    <!-- Buttons injected by JS -->
+                </div>
+
+                <!-- Feedback text -->
+                <div id="feedback-msg" class="absolute bottom-4 sm:bottom-6 text-2xl sm:text-3xl font-black text-center w-full opacity-0 transition-opacity duration-300 px-4 left-0">
+                    <!-- Text injected by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const numbers = [
+            { num: 1, word: 'one' }, { num: 2, word: 'two' }, { num: 3, word: 'three' }, 
+            { num: 4, word: 'four' }, { num: 5, word: 'five' }, { num: 6, word: 'six' }, 
+            { num: 7, word: 'seven' }, { num: 8, word: 'eight' }, { num: 9, word: 'nine' }, { num: 10, word: 'ten' }
+        ];
+
+        // --- STATE ---
+        let score = 0;
+        let currentTarget = null;
+        let isPlaying = false;
+
+        // --- DOM ELEMENTS ---
+        const gameContainer = document.getElementById('game-container');
+        const startScreen = document.getElementById('start-screen');
+        const introScreen = document.getElementById('intro-screen');
+        const introDigit = document.getElementById('intro-digit');
+        const introWord = document.getElementById('intro-word');
+        const skipBtn = document.getElementById('skip-btn');
+        const gameScreen = document.getElementById('game-screen');
+        const startBtn = document.getElementById('start-btn');
+        const speakerBtn = document.getElementById('speaker-btn');
+        const optionsContainer = document.getElementById('options-container');
+        const scoreDisplay = document.getElementById('score-display');
+        const scoreContainer = document.getElementById('score-container');
+        const feedbackMsg = document.getElementById('feedback-msg');
+
+        // --- AUDIO ENGINE ---
+        function speak(text, pitch = 1.3, rate = 0.85) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); 
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.pitch = pitch; 
+                utterance.rate = rate;   
+                utterance.lang = 'en-US';
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // --- CONFETTI EFFECT ---
+        function createConfetti() {
+            const emojis = ['⭐', '🎉', '🎈', '🌟', '🏆', '💖'];
+            const containerRect = gameContainer.getBoundingClientRect();
+            
+            for (let i = 0; i < 12; i++) {
+                const conf = document.createElement('div');
+                conf.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                conf.className = 'floating-emoji';
+                
+                // Position relative to the game container, not the whole web page
+                conf.style.left = (Math.random() * 80 + 10) + '%'; 
+                conf.style.bottom = '-50px';
+                
+                const duration = Math.random() * 1.5 + 1.5;
+                conf.style.animationDuration = duration + 's';
+                
+                gameContainer.appendChild(conf);
+                setTimeout(() => conf.remove(), duration * 1000);
+            }
+        }
+
+        // --- GAME LOGIC ---
+        let introTimeout;
+        let isIntroSkipped = false;
+
+        function startGame() {
+            startScreen.classList.add('hidden');
+            introScreen.classList.remove('hidden');
+            introScreen.classList.add('flex');
+            score = 0;
+            updateScore();
+            isIntroSkipped = false;
+            
+            speak("Let's learn our numbers!", 1.4, 1);
+            introTimeout = setTimeout(() => playIntroSequence(0), 2000);
+        }
+
+        function playIntroSequence(index) {
+            if (isIntroSkipped) return;
+            
+            if (index >= numbers.length) {
+                finishIntro();
+                return;
+            }
+
+            const current = numbers[index];
+            
+            // Update UI
+            introDigit.innerText = current.num;
+            introWord.innerText = current.word;
+            
+            // Pop animation
+            introDigit.classList.remove('anim-pop');
+            void introDigit.offsetWidth; // trigger reflow
+            introDigit.classList.add('anim-pop');
+
+            // Alternate colors for fun visuals
+            const colors = ['text-pink-500', 'text-purple-500', 'text-blue-500', 'text-green-500', 'text-yellow-500'];
+            introDigit.className = `text-[8rem] sm:text-[10rem] font-black leading-none drop-shadow-xl anim-pop ${colors[index % colors.length]}`;
+
+            speak(current.word, 1.3, 0.85);
+
+            // Move to next number after 1.8 seconds
+            introTimeout = setTimeout(() => playIntroSequence(index + 1), 1800);
+        }
+
+        function finishIntro() {
+            isIntroSkipped = true;
+            clearTimeout(introTimeout);
+            introScreen.classList.remove('flex');
+            introScreen.classList.add('hidden');
+            
+            gameScreen.classList.remove('hidden');
+            gameScreen.classList.add('flex');
+            
+            speak("Now it's your turn!", 1.4, 1);
+            setTimeout(nextRound, 1500);
+        }
+
+        function nextRound() {
+            isPlaying = false;
+            feedbackMsg.style.opacity = '0';
+            
+            const targetIndex = Math.floor(Math.random() * numbers.length);
+            currentTarget = numbers[targetIndex];
+
+            let distractorIndex;
+            do {
+                distractorIndex = Math.floor(Math.random() * numbers.length);
+            } while (distractorIndex === targetIndex);
+            
+            let options = [currentTarget.word, numbers[distractorIndex].word];
+            if (Math.random() > 0.5) options.reverse();
+
+            optionsContainer.innerHTML = '';
+            
+            const colors = [
+                { bg: 'bg-pink-400', hover: 'hover:bg-pink-500', border: 'border-pink-600' },
+                { bg: 'bg-purple-400', hover: 'hover:bg-purple-500', border: 'border-purple-600' }
+            ];
+
+            options.forEach((word, index) => {
+                const btn = document.createElement('button');
+                // Flex-1 allows the buttons to stretch dynamically to fill available vertical space
+                btn.className = `${colors[index].bg} ${colors[index].hover} ${colors[index].border} text-white btn-cartoon text-4xl sm:text-6xl tiny-text-shrink font-black rounded-2xl sm:rounded-[2rem] shadow-lg w-full flex-1 transform transition-all capitalize focus:outline-none`;
+                btn.innerText = word;
+                btn.onclick = () => handleGuess(word, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            speakerBtn.classList.add('anim-pulse');
+            setTimeout(() => {
+                speak(currentTarget.word);
+            }, 300);
+        }
+
+        function handleGuess(guessedWord, btnElement) {
+            if (isPlaying) return; 
+            isPlaying = true;
+            speakerBtn.classList.remove('anim-pulse');
+
+            if (guessedWord === currentTarget.word) {
+                // CORRECT
+                btnElement.classList.remove('bg-pink-400', 'bg-purple-400');
+                btnElement.classList.add('bg-green-400', 'border-green-600', 'anim-pop', 'z-10');
+                
+                score++;
+                updateScore();
+                
+                feedbackMsg.innerText = "YAY! Great Job! 🎉";
+                feedbackMsg.className = "absolute bottom-4 sm:bottom-6 text-2xl sm:text-3xl font-black text-center w-full text-green-500 anim-pop opacity-100 transition-opacity duration-300 px-4 left-0";
+                
+                speak("Great job!", 1.5, 1);
+                createConfetti();
+
+                setTimeout(nextRound, 2200);
+
+            } else {
+                // INCORRECT
+                btnElement.classList.add('anim-shake', 'opacity-50');
+                setTimeout(() => btnElement.classList.remove('anim-shake'), 500);
+
+                feedbackMsg.innerText = "Oops! Try again!";
+                feedbackMsg.className = "absolute bottom-4 sm:bottom-6 text-2xl sm:text-3xl font-black text-center w-full text-red-500 anim-shake opacity-100 transition-opacity duration-300 px-4 left-0";
+
+                speak("Oops, try again.", 1, 1);
+
+                setTimeout(() => {
+                    speak(currentTarget.word);
+                    isPlaying = false;
+                    speakerBtn.classList.add('anim-pulse');
+                    feedbackMsg.style.opacity = '0';
+                    btnElement.classList.remove('opacity-50'); // reset opacity so they can try again
+                }, 1500);
+            }
+        }
+
+        function updateScore() {
+            scoreDisplay.innerText = score;
+            scoreContainer.classList.remove('anim-pop');
+            void scoreContainer.offsetWidth; 
+            scoreContainer.classList.add('anim-pop');
+        }
+
+        // --- EVENT LISTENERS ---
+        startBtn.addEventListener('click', startGame);
+        skipBtn.addEventListener('click', finishIntro);
+        speakerBtn.addEventListener('click', () => {
+            if (currentTarget && !isPlaying) {
+                speak(currentTarget.word);
+            }
+        });
+    </script>
+</body>
+</html>
+               
