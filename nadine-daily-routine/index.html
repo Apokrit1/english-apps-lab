@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nadine's Daily Routine</title>
+    
+    
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+        }
+        /* Simple fade-in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+    
+        *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#eff6ff;display:flex;justify-content:center;align-items:center;padding:1rem}
+        body>div{background:white;width:100%;max-width:39rem;padding:clamp(1rem,3vw,2rem);border-radius:1rem;box-shadow:0 12px 30px #18264a24}
+        h1{font-size:clamp(1.45rem,4vw,2rem);color:#1e293b;text-align:center;margin:0 0 .6rem}
+        #progress-text,#prompt-text{text-align:center}#progress-text{color:#64748b}#prompt-text{font-size:1.15rem;font-weight:600}
+        img{width:100%;max-height:250px;object-fit:contain;display:block;border-radius:.75rem}
+        .flex{display:flex}#prefix{flex:none;padding:.75rem;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:.55rem 0 0 .55rem}
+        input{font:inherit;width:100%;min-width:0;border:1px solid #cbd5e1;border-radius:0 .55rem .55rem 0;padding:.75rem}
+        #feedback-msg{min-height:2em;margin:1rem 0;text-align:center;font-weight:600;line-height:1.4}.text-green-600{color:#15803d}.text-red-600{color:#b91c1c}
+        button{font:inherit;font-weight:650;cursor:pointer;border:0;border-radius:.6rem;padding:.8rem;margin:.25rem 0;color:#fff;background:#1d4ed8;width:100%}
+        button:focus-visible,input:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}button:disabled{opacity:.55;cursor:not-allowed}
+        #help-btn{background:#fbbf24;color:#422006}#story-btn{background:#7c3aed}#main-btn[data-action=next]{background:#15803d}
+        .grid{display:grid;grid-template-columns:1fr;gap:.5rem}.hidden{display:none!important}.text-center{text-align:center}.text-left{text-align:left}
+        @media(min-width:540px){.grid{grid-template-columns:1fr 1fr}}
+        #story-output{white-space:pre-wrap;background:#f8fafc;border:1px solid #cbd5e1;padding:1rem;border-radius:.6rem;line-height:1.6}
+        #local-panel{padding:.75rem;background:#f1f5f9;border-radius:.6rem;margin-top:1rem;font-size:.88rem;color:#334155}
+        #local-panel summary{cursor:pointer;font-weight:650}#model-status{margin:.5rem 0;overflow-wrap:anywhere}
+        #model-progress{width:100%}#disable-model{background:#475569}
+        @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+    </style>
+</head>
+<body class="bg-blue-50 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Game Card --><div class="bg-white w-full max-w-lg rounded-2xl shadow-xl p-6 md:p-8">
+    
+        <!-- Game Content Area --><div id="game-area">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800 text-center mb-2" id="game-title">Nadine's Daily Routine</h1>
+            <p class="text-center text-gray-500 mb-4" id="progress-text">Step 1 of 6</p>
+            
+            <!-- Image --><img id="activity-image" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23F0E4D4%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22185%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%22110%22%3E%F0%9F%8C%85%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2233%22%20fill%3D%22%235B4636%22%3EGet%20Up%20%2F%20Morning%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Activity illustration" class="w-full h-48 md:h-64 object-cover rounded-lg mb-4 shadow-md">
+            
+            <!-- Prompt --><p id="prompt-text" class="text-center text-lg text-gray-700 font-medium mb-4">Prompt: get up / morning</p>
+            
+            <!-- Input Area --><div class="flex">
+                <span id="prefix" class="flex-shrink-0 bg-gray-100 text-gray-700 px-4 py-3 rounded-l-lg border border-r-0 border-gray-300 font-medium text-lg">
+                    Nadine
+                </span>
+                <input type="text" id="sentence-input" placeholder="Type the rest of the sentence..." class="flex-grow p-3 rounded-r-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-lg w-full">
+            </div>
+            
+            <!-- Feedback Message --><p id="feedback-msg" class="text-center font-semibold mt-4 h-6"></p>
+        </div>
+
+        <!-- Win Screen (Hidden by default) --><div id="win-screen" class="hidden text-center fade-in">
+            <h1 class="text-3xl font-bold text-green-600 mb-4">Congratulations!</h1>
+            <p class="text-lg text-gray-700 mb-6">You described Nadine's entire day!</p>
+            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23E0F2FE%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22185%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%22110%22%3E%E2%AD%90%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2233%22%20fill%3D%22%230E7490%22%3EGreat%20Job%21%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Celebration" class="w-full h-48 md:h-64 object-cover rounded-lg mb-6 shadow-md">
+        
+            <!-- Gemini Story Feature --><button id="story-btn" class="w-full bg-purple-600 text-white p-3 rounded-lg mt-4 font-semibold text-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-all duration-200">
+                ✨ Write Nadine's Story
+            </button>
+            <div id="story-output" class="hidden mt-4 p-4 bg-gray-50 rounded-lg text-left text-gray-700 border border-gray-200">
+                <!-- Story will be injected here --></div>
+        </div>
+        
+        <!-- Button Container --><div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Gemini Help Feature --><button id="help-btn" class="w-full bg-yellow-500 text-yellow-900 p-3 rounded-lg font-semibold text-lg hover:bg-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2 transition-all duration-200 order-2 sm:order-1">
+                ✨ Ask for Help
+            </button>
+            <!-- Main Button --><button id="main-btn" data-action="check" class="w-full bg-blue-600 text-white p-3 rounded-lg font-semibold text-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 order-1 sm:order-2">
+                Check Answer
+            </button>
+        </div>
+
+        <details id="local-panel">
+          <summary>Teacher option: local AI</summary>
+          <p>Optional SmolLM2 360M on-device model. About 207 MB model files plus runtime; reserve at least 250 MB storage. Initial download needs internet and compatible WebGPU with shader-f16. No account or API key. Exercises work without AI. Learner text is processed only in this browser.</p>
+          <button type="button" id="enable-model">Enable and download local AI</button>
+          <button type="button" id="disable-model" hidden>Cancel / disable local AI</button>
+          <progress id="model-progress" max="1" value="0" hidden></progress>
+          <p id="model-status" role="status" aria-live="polite">Offline mode · prepared examples</p>
+        </details>
+    </div>
+
+    <script>
+        const activities = [
+            {
+                image: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23F0E4D4%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22185%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%22110%22%3E%F0%9F%8C%85%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2233%22%20fill%3D%22%235B4636%22%3EGet%20Up%20%2F%20Morning%3C%2Ftext%3E%3C%2Fsvg%3E",
+                prompt: "get up / morning",
+                keywords: ["gets up", "morning"],
+                hint: "Almost! Try 'Nadine gets up in the morning.'",
+                feedbackTips: ["Did you include 'gets up'?", "Did you mention 'morning'?", "Check your verb tense!"]
+            },
+            {
+                image: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23D4E4F0%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22185%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%22110%22%3E%F0%9F%A5%A3%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2233%22%20fill%3D%22%2336465B%22%3EHave%20Breakfast%3C%2Ftext%3E%3C%2Fsvg%3E",
+                prompt: "have / breakfast",
+                keywords: [["has", "breakfast"], ["eats", "breakfast"]],
+                hint: "Good try! Remember to use 'has' or 'eats' for Nadine.",
+                feedbackTips: ["Did you use 'has' or 'eats'?", "Don't forget 'breakfast'!", "Make sure your sentence is complete."]
+            },
+            {
+                image: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23FDE4E4%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22185%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%22110%22%3E%F0%9F%91%95%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2233%22%20fill%3D%22%235B3636%22%3EGet%20Dressed%3C%2Ftext%3E%3C%2Fsvg%3E",
+                prompt: "get / dressed",
+                keywords: ["gets", "dressed"],
+                hint: "Close! Try 'Nadine gets dressed.'",
+                feedbackTips: ["Did you use 'gets dressed'?", "Is the verb tense correct for Nadine?"]
+            },
+            {
+                image: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23FEF9C3%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22185%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%22110%22%3E%F0%9F%9A%8C%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2233%22%20fill%3D%22%23713F12%22%3EGo%20to%20School%20by%20Bus%3C%2Ftext%3E%3C%2Fsvg%3E",
+                prompt: "Go / school / bus",
+                keywords: ["goes", "school", "bus"],
+                hint: "Almost! How does she go to school? 'Nadine goes to school by bus.'",
+                feedbackTips: ["How does Nadine go to school?", "Did you include 'school' and 'bus'?", "Check the verb 'go' for Nadine."]
+            },
+            {
+                image: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23E0F2FE%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22185%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%22110%22%3E%F0%9F%93%9A%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2233%22%20fill%3D%22%230E7490%22%3EDo%20Homework%3C%2Ftext%3E%3C%2Fsvg%3E",
+                prompt: "Afternoon / do / homework",
+                keywords: ["does", "homework", "afternoon"],
+                hint: "Remember to use 'does' for Nadine. '...does her homework in the afternoon.'",
+                feedbackTips: ["Did you use 'does her homework'?", "What time of day does she do it?", "Make sure the sentence describes the action."]
+            },
+            {
+                image: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23E5E7EB%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22185%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%22110%22%3E%F0%9F%8D%BD%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2233%22%20fill%3D%22%231F2937%22%3EHave%20Dinner%20at%206%3A00%3C%2Ftext%3E%3C%2Fsvg%3E",
+                prompt: "6:00 / have dinner",
+                keywords: [["has", "dinner"], ["eats", "dinner"]],
+                hint: "Try again! Use 'has dinner' or 'eats dinner'.",
+                feedbackTips: ["Did you mention 'dinner'?", "What time does she eat?", "Check the verb for 'have dinner'."]
+            }
+        ];
+
+        let currentStep = 0;
+        let userSentences = []; // Store user's correct answers
+        let isCallingAPI = false; // Local request in flight
+
+        // Get DOM Elements
+        const gameArea = document.getElementById('game-area');
+        const winScreen = document.getElementById('win-screen');
+        const imgEl = document.getElementById('activity-image');
+        const promptEl = document.getElementById('prompt-text');
+        const inputEl = document.getElementById('sentence-input');
+        const feedbackEl = document.getElementById('feedback-msg');
+        const mainBtn = document.getElementById('main-btn');
+        const helpBtn = document.getElementById('help-btn'); // New
+        const storyBtn = document.getElementById('story-btn'); // New
+        const storyOutput = document.getElementById('story-output'); // New
+        const progressEl = document.getElementById('progress-text');
+        const prefixEl = document.getElementById('prefix');
+        const titleEl = document.getElementById('game-title');
+
+
+        // Main button click handler
+        mainBtn.addEventListener('click', handleButtonClick);
+        
+        // New Gemini button handlers
+        helpBtn.addEventListener('click', getHelp);
+        storyBtn.addEventListener('click', generateStory);
+
+        function handleButtonClick() {
+            const action = mainBtn.dataset.action;
+            
+            if (action === 'check') {
+                checkAnswer();
+            } else if (action === 'next') {
+                nextStep();
+            } else if (action === 'restart') {
+                restartGame();
+            }
+        }
+
+        function containsPhrase(text,phrase) {
+            return (' '+text.replace(/[^a-z0-9]+/g,' ').trim()+' ').includes(' '+phrase+' ');
+        }
+        inputEl.maxLength=180;
+        inputEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();handleButtonClick();}});
+        feedbackEl.setAttribute('aria-live','polite');
+        function checkAnswer() {
+            if (inputEl.disabled) return; // Answer cannot be submitted twice
+
+            const userText = "nadine " + inputEl.value.toLowerCase().trim();
+            if (!inputEl.value.trim()) { feedbackEl.textContent="Write a sentence first.";return; }
+            const currentActivity = activities[currentStep];
+            const checks = currentActivity.keywords;
+            
+            let isValid = false;
+
+            if (Array.isArray(checks[0])) {
+                // This is an OR condition (e.g., [["has", "breakfast"], ["eats", "breakfast"]])
+                isValid = checks.some(group => group.every(kw => containsPhrase(userText,kw)));
+            } else {
+                // This is a simple AND condition (e.g., ["gets up", "morning"])
+                isValid = checks.every(kw => containsPhrase(userText,kw));
+            }
+
+            if (/(?:\bnot\b|\bnever\b|n['’]t\b)/i.test(userText)) isValid=false;
+            if (currentStep===5 && !/(?:\b6(?::00|\.00)?\b(?![:.]\d)|\bsix\b)/i.test(userText)) isValid=false;
+            if (isValid) {
+                // --- CORRECT ---
+                const fullSentence = "Nadine " + inputEl.value.trim();
+                userSentences.push(fullSentence); // Save the correct answer
+
+                feedbackEl.textContent = "Excellent! That's correct.";
+                feedbackEl.className = "text-center font-semibold mt-4 h-6 text-green-600 fade-in";
+                inputEl.disabled = true;
+                helpBtn.disabled = true; // Disable help button
+                
+                // Change button to "Next"
+                mainBtn.textContent = "Next";
+                mainBtn.dataset.action = "next";
+                mainBtn.className = "w-full bg-green-600 text-white p-3 rounded-lg font-semibold text-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-all duration-200 order-1 sm:order-2";
+            } else {
+                // --- INCORRECT ---
+                let feedbackMessage = "";
+                const randomGeneralFeedback = ["Not quite!", "Keep trying!", "Almost there!", "Give it another shot!"];
+                feedbackMessage += randomGeneralFeedback[Math.floor(Math.random() * randomGeneralFeedback.length)] + " ";
+
+                // Provide specific tips if available
+                if (currentActivity.feedbackTips && currentActivity.feedbackTips.length > 0) {
+                    const randomTip = currentActivity.feedbackTips[Math.floor(Math.random() * currentActivity.feedbackTips.length)];
+                    feedbackMessage += randomTip + " ";
+                }
+                
+                feedbackMessage += currentActivity.hint; // Always provide the main hint too
+
+                feedbackEl.textContent = feedbackMessage;
+                feedbackEl.className = "text-center font-semibold mt-4 h-6 text-red-600 fade-in";
+                // Vibrate slightly on error
+                gameArea.classList.add('animate-shake');
+                setTimeout(() => gameArea.classList.remove('animate-shake'), 300);
+            }
+        }
+
+        function nextStep() {
+            generationEpoch++;
+            currentStep++;
+            
+            if (currentStep < activities.length) {
+                // --- LOAD NEXT ACTIVITY ---
+                const activity = activities[currentStep];
+                
+                // Add fade-in effect to all elements
+                const elementsToFade = [imgEl, promptEl, inputEl, prefixEl, progressEl, titleEl];
+                elementsToFade.forEach(el => el.classList.add('fade-in'));
+                
+                imgEl.src = activity.image;
+                promptEl.textContent = `Prompt: ${activity.prompt}`;
+                progressEl.textContent = `Step ${currentStep + 1} of 6`;
+                
+                inputEl.value = "";
+                inputEl.disabled = false;
+                helpBtn.disabled = false; // Re-enable help button
+                feedbackEl.textContent = "";
+                feedbackEl.className = "text-center font-semibold mt-4 h-6";
+                
+                // Change button back to "Check"
+                mainBtn.textContent = "Check Answer";
+                mainBtn.dataset.action = "check";
+                mainBtn.className = "w-full bg-blue-600 text-white p-3 rounded-lg font-semibold text-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 order-1 sm:order-2";
+                mainBtn.style.marginTop = '0'; // Reset margin top which was set on win screen
+                helpBtn.style.display = 'block'; // Show help button
+                
+                // Remove fade-in class after animation finishes
+                setTimeout(() => {
+                    elementsToFade.forEach(el => el.classList.remove('fade-in'));
+                }, 500);
+
+            } else {
+                // --- SHOW WIN SCREEN ---
+                showWinScreen();
+            }
+        }
+
+        function showWinScreen() {
+            gameArea.classList.add('hidden');
+            winScreen.classList.remove('hidden');
+
+            // Hide main game buttons
+            mainBtn.style.display = 'none';
+            helpBtn.style.display = 'none';
+
+            // Show restart button
+            const restartBtn = document.createElement('button');
+            restartBtn.id = 'restart-btn-win';
+            restartBtn.textContent = 'Play Again';
+            restartBtn.dataset.action = 'restart';
+            restartBtn.className = "w-full bg-indigo-600 text-white p-3 rounded-lg mt-4 font-semibold text-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-all duration-200";
+            
+            // Ensure only one restart button exists
+            const existingRestartBtn = document.getElementById('restart-btn-win');
+            if (existingRestartBtn) {
+                existingRestartBtn.remove();
+            }
+            
+            winScreen.appendChild(restartBtn);
+            restartBtn.addEventListener('click', restartGame);
+        }
+
+        function restartGame() {
+            currentStep = 0;
+            generationEpoch++;
+            userSentences = []; // Clear the sentences
+            winScreen.classList.add('hidden');
+            gameArea.classList.remove('hidden');
+
+            // Remove win-screen restart button
+            const existingRestartBtn = document.getElementById('restart-btn-win');
+            if (existingRestartBtn) {
+                existingRestartBtn.remove();
+            }
+
+            // Hide story output
+            storyOutput.innerHTML = '';
+            storyOutput.classList.add('hidden');
+            
+            // Load the first activity
+            const activity = activities[0];
+            imgEl.src = activity.image;
+            promptEl.textContent = `Prompt: ${activity.prompt}`;
+            progressEl.textContent = `Step 1 of 6`;
+            
+            inputEl.value = "";
+            inputEl.disabled = false;
+            helpBtn.disabled = false; // Re-enable help button
+            feedbackEl.textContent = "";
+            feedbackEl.className = "text-center font-semibold mt-4 h-6";
+
+            // Change button back to "Check"
+            mainBtn.textContent = "Check Answer";
+            mainBtn.dataset.action = "check";
+            mainBtn.className = "w-full bg-blue-600 text-white p-3 rounded-lg font-semibold text-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 order-1 sm:order-2";
+            mainBtn.style.display = 'block'; // Show main button
+            helpBtn.style.display = 'block'; // Show help button
+        }
+
+
+        const EXAMPLES=[
+          ["Nadine gets up in the morning.","Nadine gets up early in the morning."],
+          ["Nadine has breakfast.","Nadine eats breakfast."],
+          ["Nadine gets dressed.","Nadine gets dressed for school."],
+          ["Nadine goes to school by bus.","Nadine goes to school on the bus."],
+          ["Nadine does her homework in the afternoon.","Nadine does her homework every afternoon."],
+          ["Nadine has dinner at 6:00.","Nadine eats dinner at six o'clock."]
+        ];
+        const TRANSITIONS=[["First",""],["Next","Then",""],["Then","After that",""],["Next","Then","After that",""],["Later","In the afternoon",""],["Finally","At the end of the day",""]];
+        const DEFAULT_TRANSITIONS=["First","Next","Then","After that","Later","Finally"];
+        const MODEL="SmolLM2-360M-Instruct-q4f16_1-MLC";
+        const enable=document.getElementById("enable-model"), disable=document.getElementById("disable-model"), status=document.getElementById("model-status"), progress=document.getElementById("model-progress");
+        let worker=null,ready=false,loading=false,generationEpoch=0,setupEpoch=0,requestSerial=0,pending=new Map(),startupTimer=null;
+        const setStatus=t=>status.textContent=t;
+        function stopLocal(reason="Offline mode · prepared examples"){
+          if(worker) worker.terminate();
+          worker=null;setupEpoch++;clearTimeout(startupTimer);ready=false;loading=false;
+          for(const [id,p] of pending){clearTimeout(p.timer);p.reject(new Error("Local AI stopped"))}
+          pending.clear();enable.disabled=false;disable.hidden=true;progress.hidden=true;setStatus(reason);
+        }
+        disable.onclick=()=>stopLocal("Offline mode · local AI disabled");
+        enable.onclick=async()=>{
+          if(worker||loading)return;
+          if(!confirm("Download about 207 MB of model files plus runtime? Internet is needed for setup. Local AI is optional; the game always works without it."))return;
+          const token=++setupEpoch;loading=true;enable.disabled=true;disable.hidden=false;progress.hidden=false;progress.value=0;setStatus("Checking WebGPU…");
+          try{
+            if(!navigator.gpu||!isSecureContext)throw Error("WebGPU unavailable");
+            const adapter=await navigator.gpu.requestAdapter();
+            if(!loading||token!==setupEpoch)return;
+            if(!adapter||!adapter.features.has("shader-f16"))throw Error("Compatible WebGPU shader-f16 not available");
+            if(location.protocol==="file:")throw Error("Open the hosted HTTPS page for optional AI");
+            worker=new Worker(new URL("./nadine-worker.js",location.href),{type:"module"});
+            const selectedWorker=worker;
+            worker.onmessage=e=>{
+              if(worker!==selectedWorker)return;
+              const m=e.data;
+              if(m.type==="progress"){progress.value=Math.max(0,Math.min(1,Number(m.progress)||0));setStatus("Loading local AI: "+Math.round(progress.value*100)+"%");}
+              if(m.type==="ready"){clearTimeout(startupTimer);ready=true;loading=false;progress.hidden=true;setStatus("Local AI ready · SmolLM2 360M");}
+              if(m.type==="error"){stopLocal("Offline mode · "+String(m.error||"Local AI failed").slice(0,140));}
+              if(m.type==="reply"){const p=pending.get(m.id);if(!p)return;pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(m.error)):p.resolve(m.text);}
+            };
+            worker.onerror=()=>stopLocal("Offline mode · local AI failed to load");
+            startupTimer=setTimeout(()=>stopLocal("Offline mode · local setup timed out"),300000);
+            worker.postMessage({type:"load",model:MODEL});
+          }catch(e){if(loading&&token===setupEpoch)stopLocal("Offline mode · "+e.message);}
+        };
+        function localGenerate(system,user,maxTokens=48){
+          if(!ready||!worker)return Promise.reject(Error("Offline"));
+          return new Promise((resolve,reject)=>{
+            const id=++requestSerial;
+            const timer=setTimeout(()=>{pending.delete(id);reject(Error("Timed out"));stopLocal("Offline mode · generation timed out");},20000);
+            pending.set(id,{resolve,reject,timer});
+            worker.postMessage({type:"generate",id,system,user,maxTokens});
+          });
+        }
+        function showExample(sentence,local){
+          inputEl.value=sentence.replace(/^Nadine /i,"");
+          feedbackEl.textContent=local?"Local AI example · read it, then check.":"Prepared example · read it, then check.";
+          feedbackEl.className="text-center font-semibold mt-4";
+        }
+        function normalizeSentence(s){return String(s).trim().replace(/\s+/g," ").replace(/[.!?]+$/,"").toLowerCase();}
+        async function getHelp(){
+          if(inputEl.disabled||isCallingAPI)return;
+          const step=currentStep, epoch=++generationEpoch, options=EXAMPLES[step];
+          showExample(options[0],false);const fallbackValue=inputEl.value;
+          if(!ready)return;
+          isCallingAPI=true;helpBtn.disabled=true;
+          try{
+            const raw=await localGenerate("You are an English tutor. Return exactly one of the two provided example sentences, with no extra text.","Select the clearest sentence for a beginner. "+JSON.stringify(options),32);
+            const chosen=options.find(x=>normalizeSentence(x)===normalizeSentence(raw));
+            if(chosen&&epoch===generationEpoch&&step===currentStep&&!inputEl.disabled&&inputEl.value===fallbackValue)showExample(chosen,true);
+          }catch(e){/* prepared example remains */}
+          finally{isCallingAPI=false;if(step===currentStep&&!inputEl.disabled)helpBtn.disabled=false;}
+        }
+        function constructStory(sentences,transitions){
+          return sentences.map((s,i)=>{
+            const sentence=s.trim().replace(/[.!?]+$/,"")+".";
+            const transition=transitions[i];
+            return transition?transition+", "+sentence:sentence;
+          }).join(" ");
+        }
+        function validTransitions(a){
+          return Array.isArray(a)&&a.length===6&&a.every((t,i)=>TRANSITIONS[i].includes(t));
+        }
+        async function generateStory(){
+          if(userSentences.length!==6)return;
+          const sentences=userSentences.slice(),epoch=++generationEpoch;
+          storyOutput.textContent="Prepared story · your six sentences\n\n"+constructStory(sentences,DEFAULT_TRANSITIONS);
+          storyOutput.classList.remove("hidden");
+          if(!ready||isCallingAPI)return;
+          isCallingAPI=true;storyBtn.disabled=true;
+          try{
+            const raw=await localGenerate("Choose six short transitions for the six sentences in order. Return ONLY a JSON array with six strings, each selected from the corresponding allowed list. Do not invent information or repeat sentences.","Sentences: "+JSON.stringify(sentences)+"\nAllowed transitions: "+JSON.stringify(TRANSITIONS),64);
+            let choice;try{choice=JSON.parse(raw.trim());}catch{}
+            if(epoch===generationEpoch&&validTransitions(choice)){
+              storyOutput.textContent="Local AI-assisted story · your six sentences, connected by AI-selected transitions\n\n"+constructStory(sentences,choice);
+            }
+          }catch(e){/* prepared story remains */}
+          finally{isCallingAPI=false;storyBtn.disabled=false;}
+        }
+        // Add a simple shake animation for incorrect answers
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+            .animate-shake {
+                animation: shake 0.3s ease-in-out;
+            }
+        `;
+        document.head.appendChild(style);
+
+    </script>
+</body>
+</html>

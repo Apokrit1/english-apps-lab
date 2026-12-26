@@ -1,6 +1,6 @@
-const CACHE='english-apps-lab-github-pages-v10';
-const shell=['./','./index.html','./portfolio.css?v=2','./covers.js?v=10','./gallery.js?v=10','./sound-signal/','./igor-sikorsky/','./igor-sikorsky/index.css','./igor-sikorsky/app.js','./cities-reading/'];
-const routes=['sound-signal','igor-sikorsky','cities-reading'];
+const CACHE='english-apps-lab-github-pages-v11';
+const shell=['./','./index.html','./portfolio.css?v=2','./covers.js?v=11','./gallery.js?v=11','./sound-signal/','./igor-sikorsky/','./igor-sikorsky/index.css','./igor-sikorsky/app.js','./cities-reading/','./different-school/','./different-school/letter.mp3','./nadine-daily-routine/','./nadine-daily-routine/nadine-worker.js'];
+const routes=['sound-signal','igor-sikorsky','cities-reading','different-school','nadine-daily-routine'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(shell)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('english-apps-lab-github-pages-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

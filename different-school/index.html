@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2: A Different School</title>
+    <style>
+        /* --- Basic Styles --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 25px 40px;
+        }
+
+        h1 {
+            color: #007bff;
+            border-bottom: 2px solid #eef;
+            padding-bottom: 10px;
+            font-size: 2.2em;
+        }
+
+        h2 {
+            color: #17a2b8;
+            margin-top: 30px;
+            font-size: 1.8em;
+            /* Use flexbox to align button */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        p {
+            font-size: 1.1em;
+        }
+
+        /* --- Activity 1: Fill-in-the-blanks --- */
+        .word-bank {
+            background-color: #fdfdea;
+            border: 1px dashed #c0c091;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .word-bank-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        .word-bank code {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 3px 8px;
+            font-size: 1.1em;
+            font-family: "Courier New", Courier, monospace;
+        }
+
+        .letter {
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            padding: 20px;
+            font-size: 1.15em;
+            line-height: 2;
+        }
+        
+        /* --- Interactive Inputs --- */
+        .fill-in-blank {
+            width: 100px;
+            font-size: 1em;
+            border: none;
+            border-bottom: 2px solid #ccc;
+            padding: 4px 6px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .fill-in-blank:focus {
+            outline: none;
+            border-bottom: 2px solid #007bff;
+        }
+
+        /* Feedback classes */
+        .fill-in-blank.correct {
+            border-bottom: 2px solid #28a745;
+            background-color: #e6f8e9;
+        }
+
+        .fill-in-blank.incorrect {
+            border-bottom: 2px solid #dc3545;
+            background-color: #fdebee;
+        }
+
+        /* --- Activity 2: Routine --- */
+        .routine-list {
+            list-style-type: decimal;
+            padding-left: 30px;
+        }
+
+        .routine-list li {
+            margin-bottom: 20px; /* Increased spacing */
+            font-size: 1.1em;
+        }
+        
+        /* NEW: Style for the sentence prompts */
+        .prompt-text {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 1em;
+            font-weight: bold;
+            color: #333;
+            background-color: #e9ecef;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: block; /* Stack on top of input */
+            margin-bottom: 8px;
+        }
+
+        .routine-input {
+            width: 100%; /* Make input full width */
+            font-size: 1em;
+            padding: 8px; /* More padding */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-left: 0; /* Remove old margin */
+            transition: all 0.3s ease;
+            box-sizing: border-box; /* Fix width issue */
+        }
+
+        .routine-input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.25);
+        }
+
+        /* Feedback classes for routine */
+        .routine-input.correct {
+            border-color: #28a745;
+            background-color: #e6f8e9;
+        }
+
+        .routine-input.incorrect {
+            border-color: #dc3545;
+            background-color: #fdebee;
+        }
+
+
+        /* --- Buttons and Feedback --- */
+        .controls {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        button {
+            font-size: 1.1em;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        #checkButton {
+            background-color: #007bff;
+            color: white;
+        }
+
+        #checkButton:hover {
+            background-color: #0056b3;
+        }
+
+        #resetButton {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        #resetButton:hover {
+            background-color: #5a6268;
+        }
+
+        #feedback {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 5px;
+            display: none; /* Hidden by default */
+        }
+
+        #feedback.correct {
+            background-color: #e6f8e9;
+            color: #28a745;
+            border: 1px solid #b8e6c3;
+            display: block;
+        }
+
+        #feedback.incorrect {
+            background-color: #fdebee;
+            color: #dc3545;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        /* --- TTS Button and Loader --- */
+        #ttsButton {
+            background-color: #17a2b8;
+            color: white;
+            font-size: 0.8em;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        #ttsButton:hover {
+            background-color: #138496;
+        }
+        #ttsButton:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        #ttsButton svg {
+            width: 18px;
+            height: 18px;
+            fill: white;
+        }
+        
+        /* Simple CSS spinner */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #17a2b8;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            animation: spin 1s linear infinite;
+            display: none; /* Hidden by default */
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #tts-audio {
+            display: none; /* Hide until loaded */
+            margin-top: 15px;
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Unit 2: A Different School</h1>
+
+        <!-- --- ACTIVITY 1 (Unchanged) --- -->
+        <section id="activity-1">
+            <h2>
+                1. Complete the letter
+                <button id="ttsButton">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                    Read Aloud
+                </button>
+            </h2>
+            <div id="tts-loader" class="loader" style="margin-left: auto; margin-right: auto;"></div>
+            <audio id="tts-audio" controls></audio>
+            
+            <div class="word-bank">
+                <span class="word-bank-title">Use these words (one is extra):</span>
+                <code>prepare</code>
+                <code>wakes</code>
+                <code>finish</code>
+                <code>broomstick</code>
+                <code>use</code>
+                <code>start</code>
+                <code>best</code>
+                <code>have</code>
+            </div>
+
+            <div class="letter">
+                <p>Hi, Ben,</p>
+                <p>
+                    This is my life in my new school at Zabwards. Every morning Balloo, my owl,
+                    <input type="text" id="blank-1" class="fill-in-blank" data-answer="wakes">
+                    me up at 8:00 o'clock. We
+                    <input type="text" id="blank-2" class="fill-in-blank" data-answer="have">
+                    breakfast in the blue dining hall at 9:00. Lessons
+                    <input type="text" id="blank-3" class="fill-in-blank" data-answer="start">
+                    at 9:30 a.m. and
+                    <input type="text" id="blank-4" class="fill-in-blank" data-answer="finish">
+                    at 2:00 p.m. My favourite class is with Mr Higgins at the lab. We
+                    <input type="text" id="blank-5" class="fill-in-blank" data-answer="prepare">
+                    magic potions and do spells. I don't know how to
+                    <input type="text" id="blank-6" class="fill-in-blank" data-answer="use">
+                    my magic wand yet but I try. In the afternoon I play with my friends Rob and Hermina. They are my
+                    <input type="text" id="blank-7" class="fill-in-blank" data-answer="best">
+                    friends. I like my new school a lot and I'm proud of my...
+                </p>
+                <p>Henry</p>
+            </div>
+        </section>
+
+        <!-- --- ACTIVITY 2 (UPDATED) --- -->
+        <section id="activity-2">
+            <h2>2. Make sentences</h2>
+            <p>Use the prompts to write complete sentences about Henry.</p>
+            <ol class="routine-list">
+                <li>
+                    <code class="prompt-text">put on/school uniform/morning</code>
+                    <input type="text" id="sentence-1" class="routine-input" placeholder="e.g., He puts on his uniform in the morning.">
+                </li>
+                <li>
+                    <code class="prompt-text">do/magic spells/wand</code>
+                    <input type="text" id="sentence-2" class="routine-input" placeholder="Write your sentence here...">
+                </li>
+                <li>
+                    <code class="prompt-text">10 a.m./study/school library</code>
+                    <input type="text" id="sentence-3" class="routine-input" placeholder="Write your sentence here...">
+                </li>
+                <li>
+                    <code class="prompt-text">feed owl/three times/day</code>
+                    <input type="text" id="sentence-4" class="routine-input" placeholder="Write your sentence here...">
+                </li>
+            </ol>
+        </section>
+
+        <!-- --- CONTROLS (Unchanged) --- -->
+        <div class="controls">
+            <button id="checkButton">Check Answers</button>
+            <button id="resetButton">Reset</button>
+            <div id="feedback"></div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkButton = document.getElementById('checkButton');
+            const resetButton = document.getElementById('resetButton');
+            const feedbackEl = document.getElementById('feedback');
+            const ttsButton = document.getElementById('ttsButton');
+            const ttsLoader = document.getElementById('tts-loader');
+            const ttsAudio = document.getElementById('tts-audio');
+
+            // --- Define Correct Answers ---
+
+            // Activity 1: Fill-in-the-blanks
+            const activity1Answers = [
+                { id: 'blank-1', answer: 'wakes' },
+                { id: 'blank-2', answer: 'have' },
+                { id: 'blank-3', answer: 'start' },
+                { id: 'blank-4', answer: 'finish' },
+                { id: 'blank-5', answer: 'prepare' },
+                { id: 'blank-6', answer: 'use' },
+                { id: 'blank-7', answer: 'best' }
+            ];
+            
+            // UPDATED: Activity 2: Sentence keyword checks
+            // This structure checks for one word from each inner array.
+            // e.g., for [ 'put', 'puts' ], it checks if the answer contains "put" OR "puts".
+            const activity2SentenceChecks = [
+                { id: 'sentence-1', keywords: [ ['put', 'puts'], ['uniform'], ['morning'] ] },
+                { id: 'sentence-2', keywords: [ ['do', 'does'], ['magic', 'spell'], ['wand'] ] },
+                { id: 'sentence-3', keywords: [ ['10'], ['study', 'studies'], ['library'] ] },
+                { id: 'sentence-4', keywords: [ ['feed', 'feeds'], ['owl'], ['three'], ['times'], ['day'] ] }
+            ];
+
+            // --- Check Answers Function ---
+            checkButton.addEventListener('click', () => {
+                let totalCorrect = 0;
+                let allCorrect = true;
+                
+                // Clear previous feedback
+                clearFeedback(false); // Don't clear inputs
+
+                // --- Check Activity 1 ---
+                activity1Answers.forEach(item => {
+                    const input = document.getElementById(item.id);
+                    const userAnswer = input.value.trim().toLowerCase();
+
+                    if (userAnswer === item.answer) {
+                        input.classList.add('correct');
+                        totalCorrect++;
+                    } else {
+                        input.classList.add('incorrect');
+                        allCorrect = false;
+                    }
+                });
+
+                // --- UPDATED: Check Activity 2 ---
+                activity2SentenceChecks.forEach(check => {
+                    const input = document.getElementById(check.id);
+                    const userAnswer = input.value.trim().toLowerCase();
+                    let allKeywordGroupsFound = true;
+
+                    if (userAnswer === '') {
+                        allKeywordGroupsFound = false;
+                    } else {
+                        // Check if one word from each keyword group is present
+                        for (const group of check.keywords) {
+                            const oneWordFound = group.some(keyword => userAnswer.includes(keyword));
+                            if (!oneWordFound) {
+                                allKeywordGroupsFound = false;
+                                break; // Stop checking this sentence if a group is missing
+                            }
+                        }
+                    }
+
+                    if (allKeywordGroupsFound) {
+                        input.classList.add('correct');
+                        totalCorrect++;
+                    } else if (userAnswer !== '') {
+                        input.classList.add('incorrect');
+                        allCorrect = false;
+                    } else {
+                        allCorrect = false; // Empty is not correct
+                    }
+                });
+
+
+                // --- Show Final Feedback ---
+                const totalQuestions = activity1Answers.length + activity2SentenceChecks.length;
+                feedbackEl.textContent = `You got ${totalCorrect} out of ${totalQuestions} correct!`;
+
+                if (allCorrect) {
+                    feedbackEl.textContent = `Excellent! You got all ${totalQuestions} answers correct!`;
+                    feedbackEl.className = 'correct';
+                } else {
+                    feedbackEl.className = 'incorrect';
+                }
+                feedbackEl.style.display = 'block';
+            });
+
+            // --- Reset Function ---
+            resetButton.addEventListener('click', () => {
+                clearFeedback(true); // Clear inputs
+                feedbackEl.textContent = '';
+                feedbackEl.className = '';
+                feedbackEl.style.display = 'none';
+                ttsAudio.style.display = 'none'; // Hide audio player on reset
+                ttsAudio.pause();
+                ttsAudio.removeAttribute('src');
+                ttsAudio.load();
+            });
+
+            function clearFeedback(clearInputs) {
+                // Clear all input styling
+                const allInputs = document.querySelectorAll('.fill-in-blank, .routine-input');
+                allInputs.forEach(input => {
+                    input.classList.remove('correct', 'incorrect');
+                    if (clearInputs) {
+                        input.value = '';
+                    }
+                });
+
+                // Hide feedback box
+                feedbackEl.style.display = 'none'; 
+            }
+
+            // Local, pre-recorded British English narration of the original completed letter.
+            ttsButton.addEventListener('click', async () => {
+                if(ttsButton.disabled)return;
+                ttsButton.disabled=true;
+                ttsLoader.style.display='block';
+                try {
+                    if(!ttsAudio.getAttribute('src'))ttsAudio.src='./letter.mp3';
+                    ttsAudio.style.display='block';
+                    ttsAudio.currentTime=0;
+                    await ttsAudio.play();
+                }catch(error){
+                    feedbackEl.textContent='Audio could not be played. Try the audio controls again.';
+                    feedbackEl.className='incorrect';
+                    feedbackEl.style.display='block';
+                }finally{
+                    ttsLoader.style.display='none';
+                    ttsButton.disabled=false;
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
