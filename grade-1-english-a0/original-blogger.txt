@@ -1,0 +1,488 @@
+<a href="https://poe.com/preview/or1AO4vUDnQgUbh4Tr9m">https://poe.com/preview/or1AO4vUDnQgUbh4Tr9m
+</a><html lang="el">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"></meta>
+    <title>A0 - Our English Class</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for a clean, modern typography -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"></link>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"></link>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></link>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        accent: '#860009'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .activity-card {
+            transition: all 0.3s ease-in-out;
+        }
+        .activity-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .audio-card {
+            transition: all 0.2s ease-in-out;
+        }
+        .audio-card:hover {
+            transform: scale(1.05);
+        }
+        .audio-card.playing {
+            animation: pulse 1.5s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(93, 92, 222, 0.4);
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1.05); }
+            50% { transform: scale(1.1); }
+        }
+        .loading-spinner {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #5D5CDE;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #5D5CDE;
+            transition: width 0.3s ease-in-out;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="text-gray-800 dark:text-gray-200 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+
+    <!-- Header Section -->
+    <header class="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50 transition-colors duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-800 dark:text-white">A0 - Our English Class</h1>
+            <nav class="hidden md:flex space-x-6">
+                <a class="nav-link text-gray-600 dark:text-gray-300 hover:text-primary transition" href="#description">Περιγραφή</a>
+                <a class="nav-link text-gray-600 dark:text-gray-300 hover:text-primary transition" href="#procedure">Διαδικασία</a>
+                <a class="nav-link text-gray-600 dark:text-gray-300 hover:text-primary transition" href="#material">Υλικό</a>
+            </nav>
+            <!-- Mobile menu button -->
+            <button class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" id="mobile-menu-btn">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                    <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile menu -->
+        <div class="hidden md:hidden bg-white dark:bg-gray-800 px-6 pb-4" id="mobile-menu">
+            <a class="block py-2 text-gray-600 dark:text-gray-300 hover:text-primary transition" href="#description">Περιγραφή</a>
+            <a class="block py-2 text-gray-600 dark:text-gray-300 hover:text-primary transition" href="#procedure">Διαδικασία</a>
+            <a class="block py-2 text-gray-600 dark:text-gray-300 hover:text-primary transition" href="#material">Υλικό</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-6 md:p-8">
+
+        <!-- Main Title and Quick Navigation -->
+        <div class="text-center mb-12 fade-in">
+            <p class="text-lg text-gray-500 dark:text-gray-400 mb-2">ΕΚΠΑΙΔΕΥΤΙΚΟ ΥΛΙΚΟ - Α' τάξη</p>
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
+                Καλώς ήρθατε στο μάθημα Αγγλικών!
+            </h2>
+            <div class="flex flex-wrap justify-center gap-4 mt-8">
+                <a class="bg-primary hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition transform hover:scale-105 text-base" href="#description">
+                    Περιγραφή Δραστηριότητας
+                </a>
+                <a class="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition transform hover:scale-105 text-base" href="#procedure">
+                    Προτεινόμενη Διαδικασία
+                </a>
+                <a class="bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition transform hover:scale-105 text-base" href="#material">
+                    Διαδραστικό Υλικό
+                </a>
+            </div>
+        </div>
+
+        <!-- Section 1: Activity Description -->
+        <section class="mb-12 fade-in" id="description">
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg activity-card">
+                <h2 class="text-3xl font-bold mb-6 border-b-2 border-accent dark:border-primary pb-2 text-accent dark:text-primary">
+                    Περιγραφή Δραστηριότητας
+                </h2>
+                <p class="text-lg mb-6 text-justify leading-relaxed">
+                    Γνωριζόμαστε μεταξύ μας και εξοικειωνόμαστε με τα Αγγλικά. Τα παιδιά γνωρίζονται με τον/την εκπαιδευτικό και έρχονται σε επαφή με την αγγλική γλώσσα στο σχολείο για πρώτη φορά. Ακούν και βλέπουν γνώριμους λογότυπους με ξένες λέξεις και φτιάχνουν κολλάζ με δικούς τους λογότυπους.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-2xl font-semibold mb-4 text-accent dark:text-primary">Γλωσσικοί Στόχοι</h3>
+                        <ul class="list-disc list-inside space-y-3 text-justify">
+                            <li>Να ευαισθητοποιηθούν σε απλές φράσεις/χαιρετισμούς (Hello, Good morning / I'm Miss / Mr. / Mrs… / This is your English class / I'm your English teacher).</li>
+                            <li>Να ακούσουν γνωστές λέξεις στα Αγγλικά και να τις συνδέσουν με τους λογότυπους που συναντούν στην καθημερινότητά τους όπως puzzle, no smoking, mini market, STOP, EXIT, hotel, parking, etc.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-2xl font-semibold mb-4 text-accent dark:text-primary">Παιδαγωγικοί Στόχοι</h3>
+                        <ul class="list-disc list-inside space-y-3 text-justify">
+                            <li>Να γνωριστούν με τον/την εκπαιδευτικό ώστε να αναπτυχθεί ένα οικείο μαθησιακό περιβάλλον.</li>
+                            <li>Να αντιληφθούν ότι τα Αγγλικά δεν είναι «ξένα» με τις εμπειρίες τους, αλλά υπάρχουν στο άμεσο κοινωνικό τους περιβάλλον.</li>
+                            <li>Να αρχίσουν να αναλογίζονται κίνητρα για να μάθουν την αγγλική γλώσσα.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-8 border-t border-gray-200 dark:border-gray-600 pt-6">
+                    <p class="text-lg">
+                        <strong class="text-accent dark:text-primary">Προτεινόμενος διδακτικός χρόνος:</strong> 
+                        <span class="bg-accent dark:bg-primary text-white px-3 py-1 rounded-full text-base ml-2">2 διδακτικές ώρες</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Proposed Procedure -->
+        <section class="mb-12 fade-in" id="procedure">
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg activity-card">
+                <h2 class="text-3xl font-bold mb-6 border-b-2 border-green-500 pb-2 text-green-700 dark:text-green-400">
+                    Προτεινόμενη Εκπαιδευτική Διαδικασία
+                </h2>
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4 bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <div class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-base flex-shrink-0">1</div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-green-700 dark:text-green-400 mb-2">Εισαγωγή και Συστάσεις</h4>
+                            <p class="text-justify leading-relaxed">Συστηνόμαστε στα παιδιά (π.χ. I'm Mrs. / Mr. / Miss … I'm an English teacher - είμαι η κυρία/ ο κύριος ... και μαζί θα κάνουμε Αγγλικά 2 φορές την εβδομάδα). Ζητάμε από το κάθε παιδί να μας πει το μικρό του όνομα.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4 bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <div class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-base flex-shrink-0">2</div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-green-700 dark:text-green-400 mb-2">Εξερεύνηση Προγνώσεων</h4>
+                            <p class="text-justify leading-relaxed">Ζητάμε από τα παιδιά να μας πουν τι γνωρίζουν για την αγγλική γλώσσα γενικά, κάνοντας ερωτήσεις όπως: "Ξέρετε κάποιον που μιλάει Αγγλικά;", "Βλέπετε κινούμενα σχέδια στα Αγγλικά;", "Γιατί μαθαίνουμε Αγγλικά;".</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4 bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <div class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-base flex-shrink-0">3</div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-green-700 dark:text-green-400 mb-2">Παρουσίαση Υλικού</h4>
+                            <p class="text-justify leading-relaxed">Παρουσιάζουμε στην τάξη ένα δικό μας κολλάζ με λογότυπους ή εικόνες με αναγνωρίσιμες λέξεις στα Αγγλικά. Διαβάζουμε τις λέξεις και ρωτάμε τα παιδιά πού τις έχουν δει.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4 bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <div class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-base flex-shrink-0">4</div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-green-700 dark:text-green-400 mb-2">Αναζήτηση Λέξεων</h4>
+                            <p class="text-justify leading-relaxed">Ζητάμε από τα παιδιά να αναζητήσουν αγγλικές λέξεις στις τσάντες, τις κασετίνες και τα ρούχα τους. Προαιρετικά, ζητάμε να φέρουν αποκόμματα με λογότυπους από το σπίτι.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4 bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <div class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-base flex-shrink-0">5</div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-green-700 dark:text-green-400 mb-2">Δημιουργία Κολλάζ</h4>
+                            <p class="text-justify leading-relaxed">Στο επόμενο μάθημα, χωρίζουμε τα παιδιά σε ομάδες για να φτιάξουν τα δικά τους κολλάζ με τους λογότυπους που έφεραν. Τοποθετούμε τα κολλάζ στον τοίχο της τάξης.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Interactive Educational Material -->
+        <section class="mb-12 fade-in" id="material">
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg activity-card">
+                <h2 class="text-3xl font-bold mb-6 border-b-2 border-orange-500 pb-2 text-orange-700 dark:text-orange-400">
+                    Διαδραστικό Υλικό
+                </h2>
+                <div class="text-center mb-8">
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-4">Κάντε κλικ στην εικόνα για να ακούσετε τη λέξη στα Αγγλικά!</p>
+                    <div class="flex items-center justify-center space-x-2 text-base text-gray-500 dark:text-gray-400">
+                        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20">
+                            <path clip-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.816L4.846 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.846l3.537-3.816a1 1 0 011.617.816z" fill-rule="evenodd"></path>
+                        </svg>
+                        <span>Πατήστε για αναπαραγωγή ήχου</span>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Audio Card Component for each word -->
+                    <div class="audio-card text-center p-6 border-2 border-gray-200 dark:border-gray-600 rounded-xl shadow-md bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 hover:border-primary dark:hover:border-primary cursor-pointer" onclick="playAudio('exit')">
+                        <h4 class="text-2xl font-semibold mb-4 text-gray-700 dark:text-gray-200">Exit</h4>
+                        <div class="relative">
+                            <img alt="Exit Sign" class="max-h-48 w-auto object-contain rounded-md mx-auto mb-4" src="https://raw.githubusercontent.com/Apokrit1/alpha-english-assets/main/%CE%910%20page-4%20exit.jpg" />
+                            <div class="hidden absolute inset-0 flex items-center justify-center bg-white dark:bg-gray-800 bg-opacity-90 rounded-md" id="loading-exit">
+                                <div class="loading-spinner"></div>
+                            </div>
+                        </div>
+                        <div class="text-base text-gray-500 dark:text-gray-400 h-6 flex items-center justify-center" id="status-exit">
+                            <span>Πατήστε για αναπαραγωγή</span>
+                        </div>
+                        <audio id="audio-exit" oncanplaythrough="hideLoading('exit')" onended="resetStatus('exit')" onerror="showError('exit')" onloadstart="showLoading('exit')" preload="auto">
+                            <source src="https://raw.githubusercontent.com/Apokrit1/alpha-english-assets/main/exit_.mp3" type="audio/mpeg"></source>
+                        </audio>
+                    </div>
+
+                    <div class="audio-card text-center p-6 border-2 border-gray-200 dark:border-gray-600 rounded-xl shadow-md bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 hover:border-primary dark:hover:border-primary cursor-pointer" onclick="playAudio('hotel')">
+                        <h4 class="text-2xl font-semibold mb-4 text-gray-700 dark:text-gray-200">Hotel</h4>
+                        <div class="relative">
+                            <img alt="Hotel Sign" class="max-h-48 w-auto object-contain rounded-md mx-auto mb-4" src="https://raw.githubusercontent.com/Apokrit1/alpha-english-assets/main/%CE%910%20page-4%20hotel.jpg" />
+                            <div class="hidden absolute inset-0 flex items-center justify-center bg-white dark:bg-gray-800 bg-opacity-90 rounded-md" id="loading-hotel">
+                                <div class="loading-spinner"></div>
+                            </div>
+                        </div>
+                        <div class="text-base text-gray-500 dark:text-gray-400 h-6 flex items-center justify-center" id="status-hotel">
+                            <span>Πατήστε για αναπαραγωγή</span>
+                        </div>
+                        <audio id="audio-hotel" oncanplaythrough="hideLoading('hotel')" onended="resetStatus('hotel')" onerror="showError('hotel')" onloadstart="showLoading('hotel')" preload="auto">
+                            <source src="https://raw.githubusercontent.com/Apokrit1/alpha-english-assets/main/hotel_.mp3" type="audio/mpeg"></source>
+                        </audio>
+                    </div>
+
+                    <div class="audio-card text-center p-6 border-2 border-gray-200 dark:border-gray-600 rounded-xl shadow-md bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 hover:border-primary dark:hover:border-primary cursor-pointer" onclick="playAudio('no-smoking')">
+                        <h4 class="text-2xl font-semibold mb-4 text-gray-700 dark:text-gray-200">No Smoking</h4>
+                        <div class="relative">
+                            <img alt="No Smoking Sign" class="max-h-48 w-auto object-contain rounded-md mx-auto mb-4" src="https://raw.githubusercontent.com/Apokrit1/alpha-english-assets/main/%CE%910%20page-4%20no%20smoking.jpg" />
+                            <div class="hidden absolute inset-0 flex items-center justify-center bg-white dark:bg-gray-800 bg-opacity-90 rounded-md" id="loading-no-smoking">
+                                <div class="loading-spinner"></div>
+                            </div>
+                        </div>
+                        <div class="text-base text-gray-500 dark:text-gray-400 h-6 flex items-center justify-center" id="status-no-smoking">
+                            <span>Πατήστε για αναπαραγωγή</span>
+                        </div>
+                        <audio id="audio-no-smoking" oncanplaythrough="hideLoading('no-smoking')" onended="resetStatus('no-smoking')" onerror="showError('no-smoking')" onloadstart="showLoading('no-smoking')" preload="auto">
+                            <source src="https://raw.githubusercontent.com/Apokrit1/alpha-english-assets/main/no_smoking_.mp3" type="audio/mpeg"></source>
+                        </audio>
+                    </div>
+
+                    <div class="audio-card text-center p-6 border-2 border-gray-200 dark:border-gray-600 rounded-xl shadow-md bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 hover:border-primary dark:hover:border-primary cursor-pointer" onclick="playAudio('parking')">
+                        <h4 class="text-2xl font-semibold mb-4 text-gray-700 dark:text-gray-200">Parking</h4>
+                        <div class="relative">
+                            <img alt="Parking Sign" class="max-h-48 w-auto object-contain rounded-md mx-auto mb-4" src="https://raw.githubusercontent.com/Apokrit1/alpha-english-assets/main/%CE%910%20page-4%20parking.jpg" />
+                            <div class="hidden absolute inset-0 flex items-center justify-center bg-white dark:bg-gray-800 bg-opacity-90 rounded-md" id="loading-parking">
+                                <div class="loading-spinner"></div>
+                            </div>
+                        </div>
+                        <div class="text-base text-gray-500 dark:text-gray-400 h-6 flex items-center justify-center" id="status-parking">
+                            <span>Πατήστε για αναπαραγωγή</span>
+                        </div>
+                        <audio id="audio-parking" oncanplaythrough="hideLoading('parking')" onended="resetStatus('parking')" onerror="showError('parking')" onloadstart="showLoading('parking')" preload="auto">
+                            <source src="https://raw.githubusercontent.com/Apokrit1/alpha-english-assets/main/parking_.mp3" type="audio/mpeg"></source>
+                        </audio>
+                    </div>
+
+                    <div class="audio-card text-center p-6 border-2 border-gray-200 dark:border-gray-600 rounded-xl shadow-md bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 hover:border-primary dark:hover:border-primary cursor-pointer" onclick="playAudio('puzzle')">
+                        <h4 class="text-2xl font-semibold mb-4 text-gray-700 dark:text-gray-200">Puzzle</h4>
+                        <div class="relative">
+                            <img alt="Puzzle" class="max-h-48 w-auto object-contain rounded-md mx-auto mb-4" src="https://raw.githubusercontent.com/Apokrit1/alpha-english-assets/main/%CE%910%20page-4%20puzzle.jpg" />
+                            <div class="hidden absolute inset-0 flex items-center justify-center bg-white dark:bg-gray-800 bg-opacity-90 rounded-md" id="loading-puzzle">
+                                <div class="loading-spinner"></div>
+                            </div>
+                        </div>
+                        <div class="text-base text-gray-500 dark:text-gray-400 h-6 flex items-center justify-center" id="status-puzzle">
+                            <span>Πατήστε για αναπαραγωγή</span>
+                        </div>
+                        <audio id="audio-puzzle" oncanplaythrough="hideLoading('puzzle')" onended="resetStatus('puzzle')" onerror="showError('puzzle')" onloadstart="showLoading('puzzle')" preload="auto">
+                            <source src="https://raw.githubusercontent.com/Apokrit1/alpha-english-assets/main/puzzle_.mp3" type="audio/mpeg"></source>
+                        </audio>
+                    </div>
+
+                    <div class="audio-card text-center p-6 border-2 border-gray-200 dark:border-gray-600 rounded-xl shadow-md bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 hover:border-primary dark:hover:border-primary cursor-pointer" onclick="playAudio('smile')">
+                        <h4 class="text-2xl font-semibold mb-4 text-gray-700 dark:text-gray-200">Smile</h4>
+                        <div class="relative">
+                            <img alt="Smile" class="max-h-48 w-auto object-contain rounded-md mx-auto mb-4" src="https://raw.githubusercontent.com/Apokrit1/alpha-english-assets/main/%CE%910%20page-4_smile.jpg" />
+                            <div class="hidden absolute inset-0 flex items-center justify-center bg-white dark:bg-gray-800 bg-opacity-90 rounded-md" id="loading-smile">
+                                <div class="loading-spinner"></div>
+                            </div>
+                        </div>
+                        <div class="text-base text-gray-500 dark:text-gray-400 h-6 flex items-center justify-center" id="status-smile">
+                            <span>Πατήστε για αναπαραγωγή</span>
+                        </div>
+                        <audio id="audio-smile" oncanplaythrough="hideLoading('smile')" onended="resetStatus('smile')" onerror="showError('smile')" onloadstart="showLoading('smile')" preload="auto">
+                            <source src="https://raw.githubusercontent.com/Apokrit1/alpha-english-assets/main/smile_.mp3" type="audio/mpeg"></source>
+                        </audio>
+                    </div>
+
+                    <div class="audio-card text-center p-6 border-2 border-gray-200 dark:border-gray-600 rounded-xl shadow-md bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 hover:border-primary dark:hover:border-primary cursor-pointer" onclick="playAudio('stop')">
+                        <h4 class="text-2xl font-semibold mb-4 text-gray-700 dark:text-gray-200">Stop</h4>
+                        <div class="relative">
+                            <img alt="Stop Sign" class="max-h-48 w-auto object-contain rounded-md mx-auto mb-4" src="https://raw.githubusercontent.com/Apokrit1/alpha-english-assets/main/%CE%910%20page-4%20stop.jpg" />
+                            <div class="hidden absolute inset-0 flex items-center justify-center bg-white dark:bg-gray-800 bg-opacity-90 rounded-md" id="loading-stop">
+                                <div class="loading-spinner"></div>
+                            </div>
+                        </div>
+                        <div class="text-base text-gray-500 dark:text-gray-400 h-6 flex items-center justify-center" id="status-stop">
+                            <span>Πατήστε για αναπαραγωγή</span>
+                        </div>
+                        <audio id="audio-stop" oncanplaythrough="hideLoading('stop')" onended="resetStatus('stop')" onerror="showError('stop')" onloadstart="showLoading('stop')" preload="auto">
+                            <source src="https://raw.githubusercontent.com/Apokrit1/alpha-english-assets/main/stop_.mp3" type="audio/mpeg"></source>
+                        </audio>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 dark:bg-gray-900 text-white mt-12 transition-colors duration-300">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>© 2024 Βελτιωμένη Εκπαιδευτική Εφαρμογή. Βασισμένη στο πρωτότυπο περιεχόμενο από ΠΕΑΠ.</p>
+            <p class="text-sm text-gray-400 mt-2">Αυτή είναι μια μοντέρνα υλοποίηση για εκπαιδευτικούς σκοπούς.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode detection and handling
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Enhanced audio functionality
+        let currentPlaying = null;
+
+        function playAudio(word) {
+            const audio = document.getElementById(`audio-${word}`);
+            const card = audio.closest('.audio-card');
+            const status = document.getElementById(`status-${word}`);
+            
+            // Stop any currently playing audio
+            if (currentPlaying && currentPlaying !== audio) {
+                currentPlaying.pause();
+                currentPlaying.currentTime = 0;
+                currentPlaying.closest('.audio-card').classList.remove('playing');
+                resetStatus(currentPlaying.id.replace('audio-', ''));
+            }
+            
+            if (audio.paused) {
+                status.innerHTML = '<span class="text-green-600 dark:text-green-400">▶ Παίζει...</span>';
+                card.classList.add('playing');
+                audio.play().catch(e => {
+                    console.error('Error playing audio:', e);
+                    showError(word);
+                });
+                currentPlaying = audio;
+            } else {
+                audio.pause();
+                audio.currentTime = 0;
+                resetStatus(word);
+                card.classList.remove('playing');
+                currentPlaying = null;
+            }
+        }
+
+        function showLoading(word) {
+            const loading = document.getElementById(`loading-${word}`);
+            const status = document.getElementById(`status-${word}`);
+            loading.classList.remove('hidden');
+            status.innerHTML = '<span class="text-blue-600 dark:text-blue-400">Φορτώνει...</span>';
+        }
+
+        function hideLoading(word) {
+            const loading = document.getElementById(`loading-${word}`);
+            loading.classList.add('hidden');
+        }
+
+        function resetStatus(word) {
+            const status = document.getElementById(`status-${word}`);
+            const card = document.getElementById(`audio-${word}`).closest('.audio-card');
+            status.innerHTML = '<span>Πατήστε για αναπαραγωγή</span>';
+            card.classList.remove('playing');
+        }
+
+        function showError(word) {
+            const status = document.getElementById(`status-${word}`);
+            const loading = document.getElementById(`loading-${word}`);
+            loading.classList.add('hidden');
+            status.innerHTML = '<span class="text-red-600 dark:text-red-400">Σφάλμα φόρτωσης</span>';
+        }
+
+        // Keyboard navigation support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && currentPlaying) {
+                currentPlaying.pause();
+                currentPlaying.currentTime = 0;
+                resetStatus(currentPlaying.id.replace('audio-', ''));
+                currentPlaying.closest('.audio-card').classList.remove('playing');
+                currentPlaying = null;
+            }
+        });
+
+        // Smooth fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>

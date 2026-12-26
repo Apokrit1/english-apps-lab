@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 - Our Multicultural Class</title>
+    <style>
+        /* Base64 encoded SVGs for images to make the file self-contained */
+        :root {
+            --info-svg: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM3ZmE0ZTciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCI+PC9jaXJjbGU+PGxpbmUgeDE9IjEyIiB5MT0iMTYiIHgyPSIxMiIgeTI9IjEyIj48L2xpbmU+PGxpbmUgeDE9IjEyIiB5MT0iOCIgeDI9IjEyLjAxIiB5Mj0iOCI+PC9saW5lPjwvc3ZnPg==");
+        }
+
+        html {
+            margin-bottom: 1px;
+        }
+
+        body {
+            margin: auto;
+            padding: 20px;
+            margin-bottom: 1px;
+            font-family: "Trebuchet MS", Verdana, Arial, Helvetica, sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        .eclass_ebook_clear {
+            clear: both;
+        }
+
+        span.glossary,
+        a.glossary {
+            border-bottom: 1px dotted #727266;
+            color: #cc3333 !important;
+            text-decoration: none !important;
+            cursor: help;
+        }
+
+        a.glossary:hover {
+            border-bottom: 1px solid #727266;
+            cursor: pointer;
+        }
+
+        .info_message {
+            background-color: #e1e9f9;
+            border-top: 2px solid #7fa4e7;
+            border-bottom: 2px solid #7fa4e7;
+            padding: 10px 50px;
+            background-image: var(--info-svg);
+            background-repeat: no-repeat;
+            background-position: 15px center; /* Adjusted position */
+            background-size: 24px; /* Added size */
+            margin: 10px auto;
+            width: 600px;
+        }
+
+        /* Custom styles to match screenshot */
+        .content-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .newcomers-box {
+            border: 2px solid #f0c869;
+            background-color: #fffae1;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            position: relative;
+        }
+        
+        .newcomers-box h2 {
+            text-align: center;
+            color: #d9534f;
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .passage {
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .sentence {
+            cursor: pointer;
+            transition: background-color 0.3s;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        
+        .sentence:hover {
+            background-color: #fcf8e3;
+        }
+        
+        .sentence.playing {
+            background-color: #f0c869;
+            color: #333;
+        }
+        
+        /* New processing indicator style */
+        .sentence.playing::after {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            margin-left: 8px;
+            background-color: #d9534f;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite ease-in-out;
+            vertical-align: middle;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+        }
+        
+        .passage-author {
+            text-align: right;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        .play-all-button {
+            display: block;
+            margin: 20px auto 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            background-color: #5cb85c;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .play-all-button:hover {
+            background-color: #4cae4c;
+        }
+        
+        .play-all-button.playing {
+            background-color: #d9534f;
+        }
+
+        /* Interactive Table Styles */
+        .interactive-select {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            width: 90%;
+            font-size: 1em;
+            background-color: white;
+        }
+        .correct-answer {
+            border: 2px solid #5cb85c;
+            background-color: #dff0d8;
+        }
+        .incorrect-answer {
+            border: 2px solid #d9534f;
+            background-color: #f2dede;
+        }
+        .check-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+            background-color: #7DB7AE;
+            color: white;
+            font-weight: bold;
+            display: block;
+            margin: 10px 0 10px auto; /* Aligns to the right */
+        }
+        #results {
+            text-align: right;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-top: 10px;
+            min-height: 20px;
+        }
+
+        /* Drag and Drop Game Styles */
+        #answer-bank {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 10px;
+            margin: 15px 0;
+            background-color: #f3f3f3;
+            border-radius: 5px;
+            border: 2px dashed #ccc;
+        }
+        .answer-tile {
+            padding: 10px 15px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 5px;
+            cursor: grab;
+            box-shadow: 0 2px 2px rgba(0,0,0,0.1);
+            transition: box-shadow 0.2s, background-color 0.2s;
+            user-select: none;
+        }
+        .answer-tile.dragging {
+            opacity: 0.5;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .drop-zone {
+            min-height: 50px; /* Ensure space for dropping */
+            transition: background-color 0.2s;
+        }
+        .drop-zone.drag-over {
+            background-color: #e0f0e0;
+        }
+        .drop-zone .answer-tile {
+            cursor: default;
+        }
+        .button-container {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .picture-dictionary-container {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .picture-dictionary-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .picture-dictionary-container a:hover img {
+            transform: scale(1.03);
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        footer img {
+            max-height: 40px;
+            margin: 5px;
+        }
+
+
+        /* Table Styles */
+        .exercises {
+            margin-top: 40px;
+        }
+        .exercises h2 {
+            color: #333;
+            border-bottom: 2px solid #7DB7AE;
+            padding-bottom: 5px;
+            font-size: 20px;
+        }
+        .styled-table {
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 1em;
+            min-width: 400px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            border-radius: 5px 5px 0 0;
+            overflow: hidden;
+        }
+        .styled-table thead tr {
+            background-color: #7DB7AE;
+            color: #ffffff;
+            text-align: left;
+        }
+        .styled-table th,
+        .styled-table td {
+            padding: 12px 15px;
+        }
+        .styled-table tbody tr {
+            border-bottom: 1px solid #dddddd;
+        }
+        .styled-table tbody tr:nth-of-type(even) {
+            background-color: #f3f3f3;
+        }
+        .styled-table tbody tr:last-of-type {
+            border-bottom: 2px solid #7DB7AE;
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div class="content-container">
+        <h1>Lesson 1: Meeting the newcomers</h1>
+        <h2>1. Reading</h2>
+        <p>This year the 6th Class of our International School welcomes some new pupils from different countries. All the other pupils want to know them better. They are reading the newcomers’ reports about their countries in the school newsletter. Read the reports below to find answers in the Geography quiz:</p>
+
+        <!-- Ukraine Section -->
+        <div class="newcomers-box">
+            <h2>OUR NEWCOMERS TO SCHOOL</h2>
+            <div class="passage">
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0001%205th%20un1%20ukrainei_come_from_ukraine__the_second_largest_country_in_europe_.mp3">I come from Ukraine, the second largest country in Europe.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0001%205th%20un1%20ukraineit_is_between_poland_and_moldavia_in_the_west_and_russia_in_the_east_.mp3">It is between Poland and Moldavia in the west and Russia in the east.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0001%205th%20un1%20ukrainei_don_t_come_from_the_capital_kiev_.mp3">I don't come from the capital Kiev.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0001%205th%20un1%20ukrainemy_hometown_is_odessa__on_the_coast_of_the_black_sea_.mp3">My hometown is Odessa, on the coast of the Black Sea.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0001%205th%20un1%20ukraineukraine_has_got_large_plains_but_also_high_mountains__such_as_the_carpathians_.mp3">Ukraine has got large plains but also high mountains, such as the Carpathians.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0001%205th%20un1%20ukrainethe_river_dnipo_flows_across_the_country_splitting_it_in_two_parts_.mp3">The River Dnipo flows across the country splitting it in two parts.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0001%205th%20un1%20ukrainein_winter_the_weather_gets_very_cold_.mp3">In winter the weather gets very cold.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0001%205th%20un1%20ukrainesummers_are_warm_across_the_greater_part_of_the_country_and_cool_along_the_black_sea__so_we_spend_much_more_time_outdoors_.mp3">Summers are warm across the greater part of the country and cool along the Black Sea, so we spend much more time outdoors.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0001%205th%20un1%20ukrainea_nuclear_power_plant_accident_in_chernobyl__in_1986__is_still_causing_serious_environmental_problems_which_worry_ukrainian_people_.mp3">A nuclear power plant accident in Chernobyl, in 1986, is still causing serious environmental problems which worry Ukrainian people.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0001%205th%20un1%20ukrainetoday_we_don_t_have_enough_drinking_water_supplies_because_of_that_accident_.mp3">Today we don't have enough drinking water supplies because of that accident.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0001%205th%20un1%20ukrainedespite_these_problems__i_believe_ukraine_is_a_beautiful_country_with_outgoing_and_brave_people_.mp3">Despite these problems, I believe Ukraine is a beautiful country with outgoing and brave people.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0001%205th%20un1%20ukrainei_love_it_very_much_.mp3">I love it very much.</span>
+            </div>
+            <button class="play-all-button">Listen to the full passage</button>
+            <div class="passage-author">Sasha</div>
+        </div>
+
+        <!-- Albania Section -->
+        <div class="newcomers-box">
+            <div class="passage">
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0002%206th%20un1%20albania%20albania__the_ancient_illyria__is_where_i_come_from_.mp3">Albania, the ancient Illyria, is where I come from.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0002%206th%20un1%20albania%20my_hometown_is_tirana__the_capital_of_albania_.mp3">My hometown is Tirana, the capital of Albania.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0002%206th%20un1%20albania%20albania_shares_borders_with_serbia__montenegro_and_greece_.mp3">Albania shares borders with Serbia, Montenegro and Greece.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0002%206th%20un1%20albania%20on_the_west__it_is_bordering_the_adriatic_sea_and_the_ionian_sea_.mp3">On the west, it is bordering the Adriatic Sea and the Ionian Sea.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0002%206th%20un1%20albania%20the_beaches_are_beautiful_and_during_the_hot__dry_summers_we_swim_in_the_clear_sea__but_in_winter_the_temperature_usually_drops_and_it_often_rains_heavily__so_there_are_a_lot_of_forests_.mp3">The beaches are beautiful and during the hot, dry summers we swim in the clear sea, but in winter the temperature usually drops and it often rains heavily, so there are a lot of forests.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0002%206th%20un1%20albania%20we_often_have_problems_with_natural_disasters__such_as_earthquakes_or_tsunamis_that_happen_along_the_south_coast_.mp3">We often have problems with natural disasters, such as earthquakes or tsunamis that happen along the South coast.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0002%206th%20un1%20albania%20mother_teresa__the_popular_nun_and_humanitarian_nobel_prize_winner__is_of_albanian_origin_.mp3">Mother Teresa, the popular nun and humanitarian Nobel Prize winner, is of Albanian origin.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0002%206th%20un1%20albania%20my_country_is_not_very_rich_and_our_parents_sometimes_go_to_other_countries__such_as_italy__france_or_greece__and_work_there_.mp3">My country is not very rich and our parents sometimes go to other countries, such as Italy, France or Greece, and work there.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0002%206th%20un1%20albania%20however__we_miss_our_homeland_.mp3">However, we miss our homeland.</span>
+            </div>
+            <button class="play-all-button">Listen to the full passage</button>
+            <div class="passage-author">Christina</div>
+        </div>
+
+        <!-- Georgia Section -->
+        <div class="newcomers-box">
+            <div class="passage">
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0003%206th%20un1%20georgia%20do_you_remember_the_ancient_colchis_and_the_myth_of_jason_and_the_golden_fleece_.wav">Do you remember the ancient Colchis and the myth of Jason and the Golden Fleece?</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0003%206th%20un1%20georgia%20that_is_where_i_come_from__georgia_.wav">That is where I come from, Georgia.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0003%206th%20un1%20georgia%20it_is_in_the_west_asia__bordering_the_black_sea__which_the_greeks_called_pontus_euxinos__turkey_and_russia_.wav">It is in the West Asia, bordering the Black Sea, which the Greeks called Pontus Euxinos, Turkey and Russia.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0003%206th%20un1%20georgia%20the_temperature_is_mild_and_it_is_usually_sunny_and_warm_.wav">The temperature is mild and it is usually sunny and warm.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0003%206th%20un1%20georgia%20the_country_is_mountainous__but_along_the_coast_we_grow_vines__tea_and_citrus_fruit_.wav">The country is mountainous, but along the coast we grow vines, tea and citrus fruit.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0003%206th%20un1%20georgia%20in_this_area_the_temperature_rarely_drops_below_zero_.wav">In this area the temperature rarely drops below zero.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0003%206th%20un1%20georgia%20many_people_work_in_copper_and_coal_mines__or_in_oil_wells_.wav">Many people work in copper and coal mines, or in oil wells.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0003%206th%20un1%20georgia%20others_sometimes_leave_their_hometown_to_find_work_.wav">Others sometimes leave their hometown to find work.</span>
+                <span class="sentence" data-audio="https://raw.githubusercontent.com/Apokrit1/digital-books/main/0003%206th%20un1%20georgia%20my_uncle_works_in_t_blisi__the_capital_of_georgia_.wav">My uncle works in T'blisi, the capital of Georgia.</span>
+            </div>
+            <button class="play-all-button">Listen to the full passage</button>
+            <div class="passage-author">Georgi</div>
+        </div>
+
+        <div class="exercises">
+            <h2>A. Look at the map and write the capital city next to each country. Then write in the relevant nationality.</h2>
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Country</th>
+                        <th>Capital</th>
+                        <th>Nationality</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Georgia</td>
+                        <td>
+                            <select class="interactive-select" data-answer="T'blisi">
+                                <option value="">Select Capital</option>
+                                <option value="T'blisi">T'blisi</option>
+                                <option value="Batumi">Batumi</option>
+                                <option value="Kutaisi">Kutaisi</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select class="interactive-select" data-answer="Georgian">
+                                <option value="">Select Nationality</option>
+                                <option value="Georgian">Georgian</option>
+                                <option value="Russian">Russian</option>
+                                <option value="Turkish">Turkish</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Albania</td>
+                        <td>
+                            <select class="interactive-select" data-answer="Tirana">
+                                <option value="">Select Capital</option>
+                                <option value="Durres">Durres</option>
+                                <option value="Tirana">Tirana</option>
+                                <option value="Vlore">Vlore</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select class="interactive-select" data-answer="Albanian">
+                                <option value="">Select Nationality</option>
+                                <option value="Greek">Greek</option>
+                                <option value="Albanian">Albanian</option>
+                                <option value="Serbian">Serbian</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Ukraine</td>
+                         <td>
+                            <select class="interactive-select" data-answer="Kiev">
+                                <option value="">Select Capital</option>
+                                <option value="Odessa">Odessa</option>
+                                <option value="Kiev">Kiev</option>
+                                <option value="Lviv">Lviv</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select class="interactive-select" data-answer="Ukrainian">
+                                <option value="">Select Nationality</option>
+                                <option value="Polish">Polish</option>
+                                <option value="Russian">Russian</option>
+                                <option value="Ukrainian">Ukrainian</option>
+                            </select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <button id="check-table-1" class="check-button">Check Answers</button>
+            <div id="results"></div>
+        </div>
+
+        <div class="exercises">
+            <h2>B. Work in pairs. Use the information in the reports to fill in the table below:</h2>
+            
+            <div id="answer-bank">
+                <div class="answer-tile" draggable="true" data-answer="mountainous">Mountainous</div>
+                <div class="answer-tile" draggable="true" data-answer="mild">Mild, sunny, warm</div>
+                <div class="answer-tile" draggable="true" data-answer="natural_disasters">Natural disasters</div>
+                <div class="answer-tile" draggable="true" data-answer="large_plains">Large plains & high mountains</div>
+                <div class="answer-tile" draggable="true" data-answer="cold_winter_warm_summer">Cold winters, warm summers</div>
+                <div class="answer-tile" draggable="true" data-answer="environmental">Environmental problems</div>
+            </div>
+
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Country</th>
+                        <th>Terrain</th>
+                        <th>Weather</th>
+                        <th>Problems</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Albania</td>
+                        <td class="drop-zone" data-correct="mountainous"></td>
+                        <td class="drop-zone" data-correct="mild"></td>
+                        <td class="drop-zone" data-correct="natural_disasters"></td>
+                    </tr>
+                    <tr>
+                        <td>Georgia</td>
+                        <td class="drop-zone" data-correct="mountainous"></td>
+                        <td class="drop-zone" data-correct="mild"></td>
+                        <td class="drop-zone" data-correct=""></td> <!-- No problem mentioned for Georgia -->
+                    </tr>
+                    <tr>
+                        <td>Ukraine</td>
+                        <td class="drop-zone" data-correct="large_plains"></td>
+                        <td class="drop-zone" data-correct="cold_winter_warm_summer"></td>
+                        <td class="drop-zone" data-correct="environmental"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="button-container">
+                <button id="reset-table-2" class="check-button">Reset</button>
+                <button id="check-table-2" class="check-button">Check Answers</button>
+            </div>
+            <div id="results-2"></div>
+        </div>
+
+         <div class="picture-dictionary-container">
+            <a href="https://photodentro.edu.gr/v/item/ds/8521/6370" target="_blank">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/4QAiRXhpZgAATU0AKgAAAAgAAQESAAMAAAABAAEAAAAAAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCAEsAgsDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+V+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigA" alt="Picture Dictionary: Nations and Nationalities">
+            </a>
+        </div>
+
+        <div class="info_message">
+            This is an informational message. You can use it to provide extra details or instructions to the students.
+        </div>
+
+        <footer>
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAAUCAYAAABq210VAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADISURBVFhH7dixDYAwEATRGUYhCFOwowhcrI3aQagJFEAJB3AAMnhyB3x1/948LxRKaW+/EyKk8+YYHYhB5Eik0A92oZk3sTWz/Z/H/Z7X/N2rO/O2e//K3+kchg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2Mhg2MhA10B+8/0B+xtLri+d42ZAAAAAElFTkSuQmCC" alt="Creative Commons License">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfEAAABACAYAAAADK/DMAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAACMxSURBVHhe7Z0JnFVV0cfz17M7CwoLCm4FFRAFV3A3iooGEd+LihEj0aCxaBRFjImJBhPRHBEfxB2JiYYYl4uAgsGFgiJuF2EXdhYWWHbnzO/Vd6+pqu5UXae6p6u+p5/0VF1/3apTdc6pU6fOnYv8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8yZ/8//9k=" alt="ESPA Logo">
+        </footer>
+
+    </div>
+    
+    <audio id="audioPlayer"></audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audioPlayer = new Audio();
+            let audioQueue = [];
+            let currentTrack = 0;
+            let currentPlayingSentence = null;
+            let currentPlayingButton = null;
+
+            function stopAllPlayback() {
+                audioPlayer.pause();
+                audioQueue = [];
+                currentTrack = 0;
+                
+                // Clear any sentence highlight
+                if (currentPlayingSentence) {
+                    currentPlayingSentence.classList.remove('playing');
+                    currentPlayingSentence = null;
+                }
+                
+                // Reset all "Play All" buttons
+                document.querySelectorAll('.play-all-button').forEach(btn => {
+                    btn.classList.remove('playing');
+                    btn.textContent = 'Listen to the full passage';
+                });
+                currentPlayingButton = null;
+            }
+
+            function playSentence(sentenceElement) {
+                const audioSrc = sentenceElement.getAttribute('data-audio');
+                if (!audioSrc) return;
+
+                // If clicking the same sentence that's playing, toggle pause/play.
+                if (currentPlayingSentence === sentenceElement && !audioPlayer.paused) {
+                    stopAllPlayback();
+                    return;
+                }
+
+                stopAllPlayback(); // Stop any other playback before starting a new one.
+
+                currentPlayingSentence = sentenceElement;
+                currentPlayingSentence.classList.add('playing');
+                
+                audioPlayer.src = audioSrc;
+                audioPlayer.play().catch(e => {
+                    console.error("Audio playback error:", e);
+                    // If playback fails, remove the playing state
+                    stopAllPlayback();
+                });
+            }
+            
+            function playNextInQueue() {
+                if (currentTrack < audioQueue.length) {
+                    const sentenceToPlay = audioQueue[currentTrack];
+                    
+                    // Remove highlight from previous sentence
+                    if(currentPlayingSentence) {
+                        currentPlayingSentence.classList.remove('playing');
+                    }
+
+                    currentPlayingSentence = sentenceToPlay;
+                    currentPlayingSentence.classList.add('playing');
+                    
+                    const audioSrc = sentenceToPlay.getAttribute('data-audio');
+                    audioPlayer.src = audioSrc;
+                    audioPlayer.play().catch(e => console.error("Audio playback error:", e));
+                    
+                    currentTrack++;
+                } else {
+                    stopAllPlayback(); // End of queue
+                }
+            }
+
+            audioPlayer.onended = () => {
+                // If it was part of a queue, play the next one. Otherwise, just clean up.
+                if (audioQueue.length > 0 && currentTrack <= audioQueue.length) {
+                    playNextInQueue();
+                } else {
+                    if (currentPlayingSentence) {
+                        currentPlayingSentence.classList.remove('playing');
+                        currentPlayingSentence = null;
+                    }
+                }
+            };
+
+            // --- Event Listeners ---
+            document.querySelectorAll('.sentence').forEach(sentence => {
+                sentence.addEventListener('click', () => playSentence(sentence));
+            });
+
+            document.querySelectorAll('.play-all-button').forEach(button => {
+                button.addEventListener('click', () => {
+                    if (button === currentPlayingButton) {
+                        stopAllPlayback();
+                    } else {
+                        stopAllPlayback(); // Stop any other playback
+                        currentPlayingButton = button;
+                        button.classList.add('playing');
+                        button.textContent = 'Stop Listening';
+                        
+                        const passageContainer = button.closest('.newcomers-box');
+                        audioQueue = Array.from(passageContainer.querySelectorAll('.sentence'));
+                        currentTrack = 0;
+                        playNextInQueue();
+                    }
+                });
+            });
+
+            // --- Header Toggle Script ---
+            const header = document.getElementById('eclass_ebook_header');
+            const hideBtn = document.getElementById('hideDisplay');
+            const showBtn = document.getElementById('showDisplay');
+            const bodyContent = document.getElementById('eclass_ebook_body');
+
+            if (header && hideBtn && showBtn && bodyContent) {
+                hideBtn.addEventListener('click', () => {
+                    header.style.top = '-100px';
+                    bodyContent.style.marginTop = '20px';
+                    hideBtn.style.display = 'none';
+                    showBtn.style.display = 'inline-block';
+                });
+
+                showBtn.addEventListener('click', () => {
+                    header.style.top = '0';
+                    bodyContent.style.marginTop = '120px';
+                    hideBtn.style.display = 'inline-block';
+                    showBtn.style.display = 'none';
+                });
+            }
+
+            // --- Interactive Table 1: Dropdown Quiz ---
+            document.getElementById('check-table-1').addEventListener('click', () => {
+                const selects = document.querySelectorAll('.interactive-select');
+                let correctCount = 0;
+                selects.forEach(select => {
+                    select.classList.remove('correct-answer', 'incorrect-answer');
+                    if (select.value === select.dataset.answer) {
+                        select.classList.add('correct-answer');
+                        correctCount++;
+                    } else if (select.value !== "") {
+                        select.classList.add('incorrect-answer');
+                    }
+                });
+                document.getElementById('results').textContent = `You got ${correctCount} out of ${selects.length} correct.`;
+            });
+
+            // --- Interactive Table 2: Drag and Drop ---
+            const tiles = document.querySelectorAll('.answer-tile');
+            const dropZones = document.querySelectorAll('.drop-zone');
+            const answerBank = document.getElementById('answer-bank');
+            let draggedTile = null;
+
+            tiles.forEach(tile => {
+                tile.addEventListener('dragstart', () => {
+                    draggedTile = tile;
+                    setTimeout(() => tile.classList.add('dragging'), 0);
+                });
+                tile.addEventListener('dragend', () => {
+                    draggedTile.classList.remove('dragging');
+                    draggedTile = null;
+                });
+            });
+
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    zone.classList.add('drag-over');
+                });
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('drag-over');
+                });
+                zone.addEventListener('drop', e => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    // If zone already has a tile, move it back to the bank
+                    if(zone.children.length > 0) {
+                        answerBank.appendChild(zone.firstElementChild);
+                    }
+                    if (draggedTile) {
+                        zone.appendChild(draggedTile);
+                    }
+                });
+            });
+            
+            document.getElementById('check-table-2').addEventListener('click', () => {
+                dropZones.forEach(zone => {
+                    zone.classList.remove('correct-answer', 'incorrect-answer');
+                    if (zone.children.length > 0) {
+                        const tile = zone.firstElementChild;
+                        if (tile.dataset.answer === zone.dataset.correct) {
+                            zone.classList.add('correct-answer');
+                        } else {
+                            zone.classList.add('incorrect-answer');
+                        }
+                    } else if (zone.dataset.correct !== "") {
+                        zone.classList.add('incorrect-answer'); // Mark empty if it should have an answer
+                    }
+                });
+            });
+
+            document.getElementById('reset-table-2').addEventListener('click', () => {
+                dropZones.forEach(zone => {
+                    zone.classList.remove('correct-answer', 'incorrect-answer');
+                    if (zone.children.length > 0) {
+                        answerBank.appendChild(zone.firstElementChild);
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
