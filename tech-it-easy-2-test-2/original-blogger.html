@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech it Easy! 2 - Interactive Test</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        /* Custom scrollbar hiding for the navigation on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .animate-bounce-in {
+            animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // Destructure dependencies from globals
+        const { useState, useEffect } = React;
+
+        // --- Inline Icon Components ---
+        const Icon = ({ children, size = 24, className = "" }) => (
+            <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                width={size} 
+                height={size} 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                strokeWidth="2" 
+                strokeLinecap="round" 
+                strokeLinejoin="round" 
+                className={className}
+            >
+                {children}
+            </svg>
+        );
+
+        const Check = (props) => <Icon {...props}><polyline points="20 6 9 17 4 12" /></Icon>;
+        const X = (props) => <Icon {...props}><path d="M18 6 6 18"/><path d="m6 6 12 12"/></Icon>;
+        const Trophy = (props) => <Icon {...props}><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></Icon>;
+        const BookOpen = (props) => <Icon {...props}><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></Icon>;
+        const PenTool = (props) => <Icon {...props}><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></Icon>;
+        const Brain = (props) => <Icon {...props}><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></Icon>;
+        const ArrowRight = (props) => <Icon {...props}><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></Icon>;
+        const RefreshCcw = (props) => <Icon {...props}><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></Icon>;
+        const Save = (props) => <Icon {...props}><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></Icon>;
+
+
+        // --- Components ---
+
+        const Card = ({ children, className = "" }) => (
+            <div className={`bg-white rounded-xl shadow-lg p-6 ${className}`}>
+                {children}
+            </div>
+        );
+
+        const Button = ({ onClick, children, variant = "primary", disabled = false, className = "" }) => {
+            const baseStyle = "px-6 py-2 rounded-lg font-semibold transition-all duration-200 flex items-center gap-2 transform active:scale-95";
+            const variants = {
+                primary: "bg-indigo-600 text-white hover:bg-indigo-700 shadow-md hover:shadow-lg disabled:bg-indigo-300",
+                secondary: "bg-white text-indigo-600 border-2 border-indigo-100 hover:border-indigo-600",
+                success: "bg-green-500 text-white hover:bg-green-600",
+                outline: "border-2 border-gray-200 text-gray-600 hover:border-gray-400"
+            };
+
+            return (
+                <button onClick={onClick} disabled={disabled} className={`${baseStyle} ${variants[variant]} ${className}`}>
+                    {children}
+                </button>
+            );
+        };
+
+        const Input = ({ value, onChange, placeholder, status }) => {
+            let borderColor = "border-gray-200";
+            if (status === "correct") borderColor = "border-green-500 bg-green-50";
+            if (status === "incorrect") borderColor = "border-red-500 bg-red-50";
+
+            return (
+                <input
+                    type="text"
+                    value={value}
+                    onChange={onChange}
+                    placeholder={placeholder}
+                    className={`w-full p-3 rounded-lg border-2 ${borderColor} focus:outline-none focus:border-indigo-500 transition-colors`}
+                />
+            );
+        };
+
+        const Select = ({ value, onChange, options, placeholder = "Select...", status }) => {
+            let borderColor = "border-gray-200";
+            if (status === "correct") borderColor = "border-green-500 bg-green-50";
+            if (status === "incorrect") borderColor = "border-red-500 bg-red-50";
+
+            return (
+                <div className="relative inline-block w-full">
+                    <select
+                        value={value}
+                        onChange={onChange}
+                        className={`w-full p-3 rounded-lg border-2 ${borderColor} appearance-none bg-white focus:outline-none focus:border-indigo-500 transition-colors cursor-pointer`}
+                    >
+                        <option value="" disabled>{placeholder}</option>
+                        {options.map((opt, i) => (
+                            <option key={i} value={opt}>{opt}</option>
+                        ))}
+                    </select>
+                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                        <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                            <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                        </svg>
+                    </div>
+                </div>
+            );
+        };
+
+        const QuestionSection = ({ title, icon: Icon, children }) => (
+            <div className="mb-8 animate-fadeIn">
+                <div className="flex items-center gap-3 mb-4">
+                    <div className="p-2 bg-indigo-100 rounded-lg text-indigo-600">
+                        <Icon size={24} />
+                    </div>
+                    <h2 className="text-xl font-bold text-gray-800">{title}</h2>
+                </div>
+                {children}
+            </div>
+        );
+
+        // --- Main App ---
+
+        function App() {
+            const [activeTab, setActiveTab] = useState('vocabulary');
+            const [answers, setAnswers] = useState({});
+            const [showResults, setShowResults] = useState(false);
+            const [score, setScore] = useState(0);
+
+            // Data structure containing questions and answers
+            // Added 'options' arrays to grammar and pastContinuous sections for the dropdown menus
+            const testData = {
+                vocabulary: {
+                    multipleChoice: [
+                        { id: "v1", q: "Jake often takes care of the baby. He's very ___.", options: ["selfish", "helpful"], correct: "helpful" },
+                        { id: "v2", q: "Helen is angry because I didn't wash the ___ yesterday.", options: ["earrings", "dishes"], correct: "dishes" },
+                        { id: "v3", q: "What time does the plane ___ in Greece?", options: ["arrive", "decide"], correct: "arrive" },
+                        { id: "v4", q: "Elina ___ that she's got a lot of homework.", options: ["steals", "complains"], correct: "complains" },
+                        { id: "v5", q: "There isn't any food for the dog. We must go to the ___.", options: ["reporter", "pet shop"], correct: "pet shop" },
+                        { id: "v6", q: "What are you ___ in this chest?", options: ["looking for", "breaking into"], correct: "looking for" },
+                        { id: "v7", q: "I'm sorry but this isn't the ___ answer.", options: ["upset", "right"], correct: "right" },
+                        { id: "v8", q: "Evelyn has got long ___ hair and green eyes.", options: ["chubby", "curly"], correct: "curly" },
+                        { id: "v9", q: "Mike isn't speaking to his best friend. It's very ___.", options: ["colourful", "strange"], correct: "strange" },
+                        { id: "v10", q: "Let's wear our ___ and go to the gym.", options: ["tracksuits", "torches"], correct: "tracksuits" },
+                        { id: "v11", q: "Stevie left two months ago. I ___ him.", options: ["happen", "miss"], correct: "miss" },
+                        { id: "v12", q: "Grandpa hasn't got a moustache but he's got a ___.", options: ["on time", "beard"], correct: "beard" },
+                        { id: "v13", q: "Angela is never late for work. She's always ___.", options: ["on time", "anything"], correct: "on time" },
+                        { id: "v14", q: "___ did Christina stay at that hotel? - For a long time.", options: ["What's up", "How long"], correct: "How long" },
+                        { id: "v15", q: "Molly was ill last week but she ___ quickly.", options: ["got well", "made fun"], correct: "got well" }
+                    ],
+                    definitions: [
+                        { id: "d1", word: "attic", hint: "A room at the top of a house under the roof", options: ["attic", "village", "factory"] },
+                        { id: "d2", word: "thief", hint: "A person who steals things", options: ["leader", "thief", "nurse"] },
+                        { id: "d3", word: "factory", hint: "A building where things are made by machines", options: ["factory", "bench", "mess"] },
+                        { id: "d4", word: "waitress", hint: "A woman who serves food in a restaurant", options: ["nurse", "waitress", "jealous"] },
+                        { id: "d5", word: "scarf", hint: "Clothing worn around the neck for warmth", options: ["scarf", "sweater", "trousers"] }
+                    ]
+                },
+                grammar: {
+                    pastSimpleRegular: [
+                        { id: "g1", verb: "order", sentence: "I {input} burgers and chips yesterday.", correct: "ordered", options: ["order", "ordered", "ordering"] },
+                        { id: "g2", verb: "stop", sentence: "They {input} at the bank two hours ago.", correct: "stopped", options: ["stop", "stopped", "stoped"] },
+                        { id: "g3", verb: "not talk", sentence: "We {input} on the phone last night.", correct: "didn't talk", options: ["didn't talk", "not talk", "don't talk"] },
+                        { id: "g4", verb: "you/like", sentence: "{input} rock music in the past?", correct: "Did you like", options: ["Did you like", "Do you like", "Were you like"] },
+                        { id: "g5", verb: "study", sentence: "Connor {input} maths at university years ago.", correct: "studied", options: ["study", "studied", "studyed"] },
+                        { id: "g6", verb: "not travel", sentence: "Natalie {input} to France in 2012.", correct: "didn't travel", options: ["didn't travel", "not travel", "didn't traveled"] },
+                        { id: "g7", verb: "Teddy/answer", sentence: "{input} your email last Monday?", correct: "Did Teddy answer", options: ["Did Teddy answer", "Does Teddy answer", "Teddy answered"] }
+                    ],
+                    pastSimpleIrregular: [
+                        { id: "gi1", verb: "come", sentence: "I {input} home very late yesterday.", correct: "came", options: ["come", "came", "comed"] },
+                        { id: "gi2", verb: "you/sing", sentence: "{input} in that competition in 2017?", correct: "Did you sing", options: ["Did you sing", "Do you sing", "Did you sang"] },
+                        { id: "gi3", verb: "not speak", sentence: "Charlie {input} to us at the party last night.", correct: "didn't speak", options: ["didn't speak", "not speak", "didn't spoke"] },
+                        { id: "gi4", verb: "take", sentence: "We {input} the children to the zoo when they were little.", correct: "took", options: ["take", "took", "taked"] },
+                        { id: "gi5", verb: "lose", sentence: "Kelly {input} the tennis match three days ago.", correct: "lost", options: ["lose", "lost", "losed"] },
+                        { id: "gi6", verb: "they/drive", sentence: "{input} to Madrid last week?", correct: "Did they drive", options: ["Did they drive", "Do they drive", "Did they drove"] },
+                        { id: "gi7", verb: "not fly", sentence: "Mr Miller {input} to the USA yesterday afternoon.", correct: "didn't fly", options: ["didn't fly", "not fly", "didn't flew"] }
+                    ],
+                    irregularList: [
+                        { id: "ir1", base: "drink", correct: "drank", options: ["drink", "drank", "drunk"] },
+                        { id: "ir2", base: "do", correct: "did", options: ["do", "did", "done"] },
+                        { id: "ir3", base: "eat", correct: "ate", options: ["eat", "ate", "eaten"] },
+                        { id: "ir4", base: "give", correct: "gave", options: ["give", "gave", "given"] },
+                        { id: "ir5", base: "meet", correct: "met", options: ["meet", "met", "meeted"] },
+                        { id: "ir6", base: "go", correct: "went", options: ["go", "went", "gone"] },
+                        { id: "ir7", base: "have", correct: "had", options: ["have", "had", "has"] },
+                        { id: "ir8", base: "make", correct: "made", options: ["make", "made", "maked"] },
+                        { id: "ir9", base: "know", correct: "knew", options: ["know", "knew", "known"] },
+                        { id: "ir10", base: "buy", correct: "bought", options: ["buy", "bought", "buyed"] }
+                    ]
+                },
+                context: {
+                    usedTo: [
+                        { id: "u1", q: "Jean was an athlete. She ___ train every day.", options: ["used to", "use"], correct: "used to" },
+                        { id: "u2", q: "We ___ row a lot when we were young.", options: ["used", "used to"], correct: "used to" },
+                        { id: "u3", q: "My aunt didn't ___ work years ago.", options: ["used", "use to"], correct: "use to" },
+                        { id: "u4", q: "Did you ___ watch films in your free time?", options: ["use", "use to"], correct: "use to" },
+                        { id: "u5", q: "Kids didn't ___ video games in the past.", options: ["use to play", "played"], correct: "use to play" },
+                        { id: "u6", q: "Did Freddie use to ride a motorbike? - Yes, he ___.", options: ["did", "used"], correct: "did" }
+                    ],
+                    pastContinuous: [
+                        { id: "pc1", verb: "cook", sentence: "I {input} fish at that moment.", correct: "was cooking", options: ["cooked", "was cooking", "were cooking"] },
+                        { id: "pc2", verb: "not wear", sentence: "She {input} her uniform at that time.", correct: "wasn't wearing", options: ["didn't wear", "wasn't wearing", "weren't wearing"] },
+                        { id: "pc3", verb: "listen", sentence: "We {input} to our new song at 7:00 yesterday.", correct: "were listening", options: ["listened", "was listening", "were listening"] },
+                        { id: "pc4", verb: "you/leave", sentence: "{input} for school at that moment?", correct: "Were you leaving", options: ["Did you leave", "Were you leaving", "Was you leaving"] },
+                        { id: "pc5", verb: "wait", sentence: "Johnny {input} at the bus station at that time.", correct: "was waiting", options: ["waited", "was waiting", "were waiting"] },
+                        { id: "pc6", verb: "not tidy", sentence: "The boys {input} their room then.", correct: "weren't tidying", options: ["didn't tidy", "wasn't tidying", "weren't tidying"] },
+                        { id: "pc7", verb: "Olivia/jog", sentence: "{input} at 11:00 yesterday morning?", correct: "Was Olivia jogging", options: ["Did Olivia jog", "Was Olivia jogging", "Were Olivia jogging"] }
+                    ],
+                    whileWhen: [
+                        { id: "ww1", q: "___ we were running on the beach, the bell rang.", options: ["While", "When"], correct: "While" },
+                        { id: "ww2", q: "They were leaving the shop ___ a man broke into it.", options: ["while", "when"], correct: "when" },
+                        { id: "ww3", q: "I was swimming in the sea ___ a woman started to scream.", options: ["while", "when"], correct: "when" },
+                        { id: "ww4", q: "___ Katy was drawing, Walter was sending messages.", options: ["While", "When"], correct: "While" },
+                        { id: "ww5", q: "The Philips arrived ___ Linda was decorating the living room.", options: ["while", "when"], correct: "while" },
+                        { id: "ww6", q: "___ Gregory called Nancy, she was brushing her teeth.", options: ["When", "While"], correct: "When" }
+                    ],
+                    mixedTenses: [
+                        { id: "mt1", q: "While we ___, the bell rang.", options: ["slept", "were sleeping"], correct: "were sleeping" },
+                        { id: "mt2", q: "Sophia broke her leg as she ___ with her sisters.", options: ["skied", "was skiing"], correct: "was skiing" },
+                        { id: "mt3", q: "Margaret was doing a project when her cousin ___ the library.", options: ["entered", "was entering"], correct: "entered" },
+                        { id: "mt4", q: "I was walking to the city centre when I ___ some nice souvenirs.", options: ["saw", "was seeing"], correct: "saw" },
+                        { id: "mt5", q: "They fell while they ___ a tree in the garden.", options: ["climbed", "were climbing"], correct: "were climbing" },
+                        { id: "mt6", q: "When Gregory ___ Nancy, she was brushing her teeth.", options: ["called", "was calling"], correct: "called" },
+                        { id: "mt7", q: "As we ___ in the park, it started to snow.", options: ["cycled", "were cycling"], correct: "were cycling" }
+                    ]
+                }
+            };
+
+            const handleInputChange = (id, value) => {
+                setAnswers(prev => ({ ...prev, [id]: value }));
+            };
+
+            const calculateScore = () => {
+                let totalCorrect = 0;
+                let totalQuestions = 0;
+
+                // Helper to check answers
+                const check = (id, correct) => {
+                    totalQuestions++;
+                    if (answers[id]?.toLowerCase().trim() === correct.toLowerCase()) {
+                        totalCorrect++;
+                        return true;
+                    }
+                    return false;
+                };
+
+                // Vocabulary
+                testData.vocabulary.multipleChoice.forEach(q => check(q.id, q.correct));
+                testData.vocabulary.definitions.forEach(q => check(q.id, q.word));
+
+                // Grammar
+                testData.grammar.pastSimpleRegular.forEach(q => check(q.id, q.correct));
+                testData.grammar.pastSimpleIrregular.forEach(q => check(q.id, q.correct));
+                testData.grammar.irregularList.forEach(q => check(q.id, q.correct));
+
+                // Context
+                testData.context.usedTo.forEach(q => check(q.id, q.correct));
+                testData.context.pastContinuous.forEach(q => check(q.id, q.correct));
+                testData.context.whileWhen.forEach(q => check(q.id, q.correct));
+                testData.context.mixedTenses.forEach(q => check(q.id, q.correct));
+
+                return Math.round((totalCorrect / totalQuestions) * 100);
+            };
+
+            const handleSubmit = () => {
+                const finalScore = calculateScore();
+                setScore(finalScore);
+                setShowResults(true);
+                window.scrollTo(0, 0);
+            };
+
+            const getStatus = (id, correct) => {
+                if (!showResults) return "neutral";
+                return answers[id]?.toLowerCase().trim() === correct.toLowerCase() ? "correct" : "incorrect";
+            };
+
+            const renderNavButton = (tab, label, Icon) => (
+                <button
+                    onClick={() => { setActiveTab(tab); window.scrollTo(0, 0); }}
+                    className={`flex items-center gap-2 px-4 py-3 rounded-xl font-medium transition-all ${
+                        activeTab === tab 
+                        ? "bg-indigo-600 text-white shadow-lg shadow-indigo-200" 
+                        : "bg-white text-gray-600 hover:bg-gray-50"
+                    }`}
+                >
+                    <Icon size={18} />
+                    <span className="hidden md:inline">{label}</span>
+                </button>
+            );
+
+            return (
+                <div className="min-h-screen bg-gray-50 font-sans text-gray-800">
+                    {/* Header */}
+                    <div className="bg-white border-b sticky top-0 z-10 shadow-sm">
+                        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                                    T2
+                                </div>
+                                <div>
+                                    <h1 className="text-xl font-bold text-gray-900 leading-tight">Tech it Easy! 2</h1>
+                                    <p className="text-xs text-gray-500 font-medium">Interactive Test 2 • Lessons 7-12</p>
+                                </div>
+                            </div>
+                            
+                            {showResults && (
+                                <div className="flex items-center gap-3 bg-indigo-50 px-4 py-2 rounded-lg border border-indigo-100">
+                                    <Trophy className="text-indigo-600" size={20} />
+                                    <span className="font-bold text-indigo-900 text-lg">{score}%</span>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Navigation */}
+                        <div className="max-w-4xl mx-auto px-4 pb-4 mt-2 flex gap-2 overflow-x-auto no-scrollbar">
+                            {renderNavButton('vocabulary', 'Vocabulary', BookOpen)}
+                            {renderNavButton('grammar', 'Grammar', PenTool)}
+                            {renderNavButton('context', 'In Context', Brain)}
+                            {renderNavButton('writing', 'Writing', Save)}
+                        </div>
+                    </div>
+
+                    <main className="max-w-4xl mx-auto px-4 py-8">
+                        
+                        {/* Vocabulary Tab */}
+                        {activeTab === 'vocabulary' && (
+                            <div className="space-y-6">
+                                <Card>
+                                    <QuestionSection title="Word Choice" icon={BookOpen}>
+                                        <div className="grid gap-4">
+                                            {testData.vocabulary.multipleChoice.map((q, idx) => (
+                                                <div key={q.id} className={`p-4 rounded-lg border-2 transition-colors ${
+                                                    getStatus(q.id, q.correct) === "correct" ? "border-green-200 bg-green-50" :
+                                                    getStatus(q.id, q.correct) === "incorrect" ? "border-red-200 bg-red-50" :
+                                                    "border-gray-100 bg-gray-50"
+                                                }`}>
+                                                    <p className="font-medium text-gray-800 mb-3"><span className="text-indigo-500 font-bold mr-2">{idx + 1}.</span> {q.q}</p>
+                                                    <div className="flex flex-wrap gap-2">
+                                                        {q.options.map(opt => (
+                                                            <button
+                                                                key={opt}
+                                                                onClick={() => handleInputChange(q.id, opt)}
+                                                                className={`px-4 py-2 rounded-md text-sm font-semibold transition-all ${
+                                                                    answers[q.id] === opt
+                                                                    ? "bg-indigo-600 text-white shadow-md"
+                                                                    : "bg-white text-gray-600 border border-gray-200 hover:border-indigo-300"
+                                                                }`}
+                                                            >
+                                                                {opt}
+                                                            </button>
+                                                        ))}
+                                                    </div>
+                                                    {showResults && answers[q.id] !== q.correct && (
+                                                        <p className="text-xs text-red-500 mt-2 font-semibold">Correct: {q.correct}</p>
+                                                    )}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </QuestionSection>
+                                </Card>
+
+                                <Card>
+                                    <QuestionSection title="Definitions" icon={Brain}>
+                                        <p className="text-gray-500 mb-4">Choose the word that matches the definition.</p>
+                                        <div className="grid gap-4">
+                                            {testData.vocabulary.definitions.map((q, idx) => (
+                                                <div key={q.id} className={`p-4 rounded-lg border-2 transition-colors ${
+                                                    getStatus(q.id, q.word) === "correct" ? "border-green-200 bg-green-50" :
+                                                    getStatus(q.id, q.word) === "incorrect" ? "border-red-200 bg-red-50" :
+                                                    "border-gray-100 bg-gray-50"
+                                                }`}>
+                                                    <div className="mb-3">
+                                                        <span className="font-bold text-indigo-500 mr-2">{idx + 1}.</span>
+                                                        <span className="font-medium text-gray-700">{q.hint}</span>
+                                                    </div>
+                                                    <div className="flex flex-wrap gap-2">
+                                                        {q.options.map(opt => (
+                                                            <button
+                                                                key={opt}
+                                                                onClick={() => handleInputChange(q.id, opt)}
+                                                                className={`px-4 py-2 rounded-md text-sm font-semibold transition-all ${
+                                                                    answers[q.id] === opt
+                                                                    ? "bg-indigo-600 text-white shadow-md"
+                                                                    : "bg-white text-gray-600 border border-gray-200 hover:border-indigo-300"
+                                                                }`}
+                                                            >
+                                                                {opt}
+                                                            </button>
+                                                        ))}
+                                                    </div>
+                                                    {showResults && answers[q.id] !== q.word && (
+                                                        <p className="text-xs text-red-500 mt-2 font-semibold">Correct: {q.word}</p>
+                                                    )}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </QuestionSection>
+                                </Card>
+
+                                <div className="flex justify-end">
+                                    <Button onClick={() => { setActiveTab('grammar'); window.scrollTo(0,0); }}>
+                                        Next Section <ArrowRight size={18} />
+                                    </Button>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Grammar Tab */}
+                        {activeTab === 'grammar' && (
+                            <div className="space-y-6">
+                                <Card>
+                                    <QuestionSection title="Past Simple (Regular)" icon={PenTool}>
+                                        <p className="text-sm text-gray-500 mb-4 bg-yellow-50 p-3 rounded-lg border border-yellow-100">
+                                            Choose the correct Past Simple form of the regular verbs given in brackets. Watch out for questions (?) and negatives (not).
+                                        </p>
+                                        <div className="space-y-4">
+                                            {testData.grammar.pastSimpleRegular.map((q) => (
+                                                <div key={q.id} className="p-3 bg-gray-50 rounded-lg">
+                                                    <p className="text-gray-800 leading-loose">
+                                                        <span className="inline-block bg-white px-2 py-1 rounded text-xs font-bold text-gray-400 mr-2 uppercase tracking-wide">{q.verb}</span>
+                                                        {q.sentence.split('{input}').map((part, i, arr) => (
+                                                            <React.Fragment key={i}>
+                                                                {part}
+                                                                {i < arr.length - 1 && (
+                                                                    <span className="inline-block w-48 mx-1">
+                                                                        <Select
+                                                                            value={answers[q.id] || ''}
+                                                                            onChange={(e) => handleInputChange(q.id, e.target.value)}
+                                                                            options={q.options}
+                                                                            status={getStatus(q.id, q.correct)}
+                                                                        />
+                                                                    </span>
+                                                                )}
+                                                            </React.Fragment>
+                                                        ))}
+                                                    </p>
+                                                    {showResults && getStatus(q.id, q.correct) === "incorrect" && (
+                                                        <p className="text-xs text-red-500 mt-1 ml-2">Correct: <b>{q.correct}</b></p>
+                                                    )}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </QuestionSection>
+                                </Card>
+
+                                <Card>
+                                    <QuestionSection title="Past Simple (Irregular)" icon={PenTool}>
+                                        <div className="space-y-4">
+                                            {testData.grammar.pastSimpleIrregular.map((q) => (
+                                                <div key={q.id} className="p-3 bg-gray-50 rounded-lg">
+                                                    <p className="text-gray-800 leading-loose">
+                                                        <span className="inline-block bg-white px-2 py-1 rounded text-xs font-bold text-gray-400 mr-2 uppercase tracking-wide">{q.verb}</span>
+                                                        {q.sentence.split('{input}').map((part, i, arr) => (
+                                                            <React.Fragment key={i}>
+                                                                {part}
+                                                                {i < arr.length - 1 && (
+                                                                    <span className="inline-block w-48 mx-1">
+                                                                        <Select
+                                                                            value={answers[q.id] || ''}
+                                                                            onChange={(e) => handleInputChange(q.id, e.target.value)}
+                                                                            options={q.options}
+                                                                            status={getStatus(q.id, q.correct)}
+                                                                        />
+                                                                    </span>
+                                                                )}
+                                                            </React.Fragment>
+                                                        ))}
+                                                    </p>
+                                                    {showResults && getStatus(q.id, q.correct) === "incorrect" && (
+                                                        <p className="text-xs text-red-500 mt-1 ml-2">Correct: <b>{q.correct}</b></p>
+                                                    )}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </QuestionSection>
+                                </Card>
+
+                                <Card>
+                                    <QuestionSection title="Irregular Verb Challenge" icon={RefreshCcw}>
+                                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                            {testData.grammar.irregularList.map((q) => (
+                                                <div key={q.id} className="flex flex-col">
+                                                    <label className="text-xs font-bold text-gray-500 mb-1 uppercase">{q.base}</label>
+                                                    <Select
+                                                        value={answers[q.id] || ''}
+                                                        onChange={(e) => handleInputChange(q.id, e.target.value)}
+                                                        options={q.options}
+                                                        placeholder="Select..."
+                                                        status={getStatus(q.id, q.correct)}
+                                                    />
+                                                    {showResults && getStatus(q.id, q.correct) === "incorrect" && (
+                                                        <span className="text-xs text-red-500 mt-1">{q.correct}</span>
+                                                    )}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </QuestionSection>
+                                </Card>
+
+                                <div className="flex justify-between">
+                                    <Button variant="secondary" onClick={() => { setActiveTab('vocabulary'); window.scrollTo(0,0); }}>
+                                        Previous
+                                    </Button>
+                                    <Button onClick={() => { setActiveTab('context'); window.scrollTo(0,0); }}>
+                                        Next Section <ArrowRight size={18} />
+                                    </Button>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Context Tab */}
+                        {activeTab === 'context' && (
+                            <div className="space-y-6">
+                                <Card>
+                                    <QuestionSection title="Used To" icon={RefreshCcw}>
+                                        <div className="grid gap-3">
+                                            {testData.context.usedTo.map((q, idx) => (
+                                                <div key={q.id} className={`flex flex-col md:flex-row md:items-center justify-between p-3 rounded-lg border ${
+                                                    getStatus(q.id, q.correct) === "correct" ? "border-green-200 bg-green-50" :
+                                                    getStatus(q.id, q.correct) === "incorrect" ? "border-red-200 bg-red-50" :
+                                                    "border-gray-100 bg-gray-50"
+                                                }`}>
+                                                    <p className="font-medium text-gray-800 mb-2 md:mb-0 md:mr-4 flex-1">
+                                                        {q.q.split('___').map((part, i) => (
+                                                            <React.Fragment key={i}>
+                                                                {part}
+                                                                {i === 0 && <span className="inline-block w-24 h-6 border-b-2 border-dashed border-gray-300 mx-1"></span>}
+                                                            </React.Fragment>
+                                                        ))}
+                                                    </p>
+                                                    <div className="flex gap-2">
+                                                        {q.options.map(opt => (
+                                                            <button
+                                                                key={opt}
+                                                                onClick={() => handleInputChange(q.id, opt)}
+                                                                className={`px-3 py-1 text-sm rounded-full border transition-all ${
+                                                                    answers[q.id] === opt
+                                                                    ? "bg-indigo-600 text-white border-indigo-600"
+                                                                    : "bg-white text-gray-600 border-gray-300 hover:border-indigo-400"
+                                                                }`}
+                                                            >
+                                                                {opt}
+                                                            </button>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </QuestionSection>
+                                </Card>
+
+                                <Card>
+                                    <QuestionSection title="Past Continuous" icon={Brain}>
+                                        <div className="space-y-4">
+                                            {testData.context.pastContinuous.map((q) => (
+                                                <div key={q.id} className="p-3 bg-gray-50 rounded-lg">
+                                                    <p className="text-gray-800 leading-loose">
+                                                        <span className="inline-block bg-white px-2 py-1 rounded text-xs font-bold text-gray-400 mr-2 uppercase tracking-wide">{q.verb}</span>
+                                                        {q.sentence.split('{input}').map((part, i, arr) => (
+                                                            <React.Fragment key={i}>
+                                                                {part}
+                                                                {i < arr.length - 1 && (
+                                                                    <span className="inline-block w-48 mx-1">
+                                                                        <Select
+                                                                            value={answers[q.id] || ''}
+                                                                            onChange={(e) => handleInputChange(q.id, e.target.value)}
+                                                                            options={q.options}
+                                                                            status={getStatus(q.id, q.correct)}
+                                                                        />
+                                                                    </span>
+                                                                )}
+                                                            </React.Fragment>
+                                                        ))}
+                                                    </p>
+                                                    {showResults && getStatus(q.id, q.correct) === "incorrect" && (
+                                                        <p className="text-xs text-red-500 mt-1 ml-2">Correct: <b>{q.correct}</b></p>
+                                                    )}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </QuestionSection>
+                                </Card>
+
+                                <Card>
+                                    <QuestionSection title="While / When" icon={Brain}>
+                                        <div className="grid gap-3">
+                                            {testData.context.whileWhen.map((q) => (
+                                                <div key={q.id} className={`p-4 rounded-lg border ${
+                                                    getStatus(q.id, q.correct) === "correct" ? "border-green-200 bg-green-50" :
+                                                    getStatus(q.id, q.correct) === "incorrect" ? "border-red-200 bg-red-50" :
+                                                    "border-gray-100 bg-white"
+                                                }`}>
+                                                    <div className="flex flex-col gap-3">
+                                                        <div className="flex gap-2 mb-2">
+                                                            {q.options.map(opt => (
+                                                                <button
+                                                                    key={opt}
+                                                                    onClick={() => handleInputChange(q.id, opt)}
+                                                                    className={`px-4 py-1 text-sm rounded-full font-medium transition-all ${
+                                                                        answers[q.id] === opt
+                                                                        ? "bg-indigo-600 text-white shadow-sm"
+                                                                        : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                                                                    }`}
+                                                                >
+                                                                    {opt}
+                                                                </button>
+                                                            ))}
+                                                        </div>
+                                                        <p className="text-lg text-gray-800">
+                                                            {q.q.replace("___", answers[q.id] ? (
+                                                                // Use a span here, but we can't put complex React nodes into a string replace easily
+                                                                // The original code was fine, but just to be safe in the single-file transformation:
+                                                                // We will conditionally render the display below.
+                                                                "_____"
+                                                            ) : "_____")}
+                                                            {/* Overlay the answer if it exists for better visual (simulating the original code logic) */}
+                                                        </p>
+                                                        {answers[q.id] && (
+                                                            <p className="text-indigo-600 font-bold underline -mt-8 ml-1 pointer-events-none">
+                                                                {q.q.replace("___", answers[q.id])}
+                                                            </p>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </QuestionSection>
+                                </Card>
+
+                                <Card>
+                                    <QuestionSection title="Mixed Tenses" icon={Trophy}>
+                                        <div className="space-y-4">
+                                            {testData.context.mixedTenses.map((q, idx) => (
+                                                <div key={q.id} className={`p-3 rounded border-l-4 ${
+                                                    getStatus(q.id, q.correct) === "correct" ? "border-green-500 bg-green-50" :
+                                                    getStatus(q.id, q.correct) === "incorrect" ? "border-red-500 bg-red-50" :
+                                                    "border-indigo-200 bg-indigo-50"
+                                                }`}>
+                                                    <p className="mb-2 font-medium">{idx + 1}. {q.q.split('___')[0]} <span className="inline-block w-20 border-b border-gray-400 mx-1"></span> {q.q.split('___')[1]}</p>
+                                                    <div className="flex gap-2">
+                                                        {q.options.map(opt => (
+                                                            <button
+                                                                key={opt}
+                                                                onClick={() => handleInputChange(q.id, opt)}
+                                                                className={`px-3 py-1 text-xs uppercase tracking-wider rounded font-bold transition-all ${
+                                                                    answers[q.id] === opt
+                                                                    ? "bg-indigo-600 text-white"
+                                                                    : "bg-white text-indigo-600 border border-indigo-200"
+                                                                }`}
+                                                            >
+                                                                {opt}
+                                                            </button>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </QuestionSection>
+                                </Card>
+
+                                <div className="flex justify-between">
+                                    <Button variant="secondary" onClick={() => { setActiveTab('grammar'); window.scrollTo(0,0); }}>
+                                        Previous
+                                    </Button>
+                                    <Button onClick={() => { setActiveTab('writing'); window.scrollTo(0,0); }}>
+                                        Next Section <ArrowRight size={18} />
+                                    </Button>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Writing Tab */}
+                        {activeTab === 'writing' && (
+                            <div className="space-y-6 animate-fadeIn">
+                                <Card className="border-t-4 border-indigo-500">
+                                    <div className="flex items-start gap-4 mb-6">
+                                        <div className="p-3 bg-indigo-100 rounded-full text-indigo-600">
+                                            <PenTool size={24} />
+                                        </div>
+                                        <div>
+                                            <h2 className="text-2xl font-bold text-gray-800">Story Time: The Witness</h2>
+                                            <p className="text-gray-600 mt-2">
+                                                Imagine that you were a witness to a robbery. Write a story about it for the school magazine.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="grid md:grid-cols-3 gap-6">
+                                        <div className="md:col-span-1 space-y-4">
+                                            <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-100 text-sm">
+                                                <h3 className="font-bold text-yellow-800 mb-2">Paragraph 1</h3>
+                                                <ul className="list-disc pl-4 space-y-1 text-yellow-700">
+                                                    <li>When did it happen?</li>
+                                                    <li>Where were you?</li>
+                                                    <li>Who were you with?</li>
+                                                </ul>
+                                            </div>
+                                            <div className="bg-orange-50 p-4 rounded-lg border border-orange-100 text-sm">
+                                                <h3 className="font-bold text-orange-800 mb-2">Paragraph 2</h3>
+                                                <ul className="list-disc pl-4 space-y-1 text-orange-700">
+                                                    <li>What were you doing?</li>
+                                                    <li>What was the thief wearing?</li>
+                                                    <li>What did he/she do?</li>
+                                                </ul>
+                                            </div>
+                                            <div className="bg-blue-50 p-4 rounded-lg border border-blue-100 text-sm">
+                                                <h3 className="font-bold text-blue-800 mb-2">Paragraph 3 & 4</h3>
+                                                <ul className="list-disc pl-4 space-y-1 text-blue-700">
+                                                    <li>How did you feel?</li>
+                                                    <li>What did you do?</li>
+                                                    <li>How did the story end?</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                        <div className="md:col-span-2">
+                                            <textarea
+                                                className="w-full h-96 p-4 rounded-xl border-2 border-gray-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 transition-all resize-none text-lg leading-relaxed text-gray-700 placeholder-gray-300 font-medium"
+                                                placeholder="It was a rainy afternoon..."
+                                                value={answers['story'] || ''}
+                                                onChange={(e) => handleInputChange('story', e.target.value)}
+                                            />
+                                            <div className="flex justify-between items-center mt-4">
+                                                <span className="text-sm text-gray-500">
+                                                    {(answers['story'] || '').split(' ').filter(w => w.length > 0).length} words
+                                                </span>
+                                                {!showResults && (
+                                                    <Button onClick={handleSubmit} variant="success">
+                                                        Finish Test <Check size={18} />
+                                                    </Button>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </Card>
+
+                                {showResults && (
+                                    <div className="bg-white p-8 rounded-xl shadow-lg text-center animate-bounce-in">
+                                        <h2 className="text-3xl font-bold text-gray-800 mb-4">Great Job!</h2>
+                                        <p className="text-gray-600 mb-6">You have completed the test. Check your score at the top and review your answers in the tabs.</p>
+                                        <Button onClick={() => window.location.reload()} variant="outline" className="mx-auto">
+                                            Start Over <RefreshCcw size={18} />
+                                        </Button>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
