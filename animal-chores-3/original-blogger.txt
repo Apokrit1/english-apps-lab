@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Chores Learning Platform v3.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        secondary: '#FF6B6B',
+                        success: '#4ADE80',
+                        warning: '#FBBF24',
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                },
+            },
+            darkMode: 'class',
+        }
+    </script>
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .bounce {
+            animation: bounce 0.5s;
+        }
+        .correct-answer {
+            background-color: #4ade80 !important; /* green-400 */
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+        }
+        .wrong-answer {
+            background-color: #f87171 !important; /* red-400 */
+            transform: scale(0.95);
+            transition: all 0.3s ease;
+        }
+        .correct-image {
+            border: 4px solid #4ade80 !important; /* green-400 */
+        }
+        .wrong-image {
+            border: 4px solid #f87171 !important; /* red-400 */
+        }
+        button, input, select, textarea {
+            font-size: 16px;
+        }
+        .dark .animal-image {
+            filter: brightness(0.9);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .progress-ring {
+            transition: stroke-dashoffset 0.5s ease;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .streak-flame {
+            animation: pulse-slow 2s infinite;
+        }
+        .game-card {
+            transition: all 0.3s ease;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Corrected Memory Card Styles */
+        .memory-card .card-inner {
+            transform-style: preserve-3d;
+        }
+        .memory-card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        .memory-card .card-face {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        .memory-card .card-front {
+            transform: rotateY(180deg);
+        }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition-colors duration-300">
+    <div class="min-h-screen flex flex-col">
+        <!-- Home Page -->
+        <div id="home-page" class="min-h-screen flex flex-col">
+            <header class="bg-primary dark:bg-primary/90 text-white py-4 px-4 shadow-lg sticky top-0 z-10 backdrop-blur-md bg-opacity-90">
+                <div class="flex justify-between items-center max-w-6xl mx-auto">
+                    <h1 class="text-2xl md:text-3xl font-bold">Animal Chores Platform</h1>
+                    <div class="flex items-center space-x-4">
+                        <button id="theme-toggle" class="p-2 rounded-full bg-white/20 hover:bg-white/30 transition-colors" aria-label="Toggle dark mode">
+                            <i class="fas fa-moon text-white"></i>
+                        </button>
+                        <button id="stats-btn" class="p-2 rounded-full bg-white/20 hover:bg-white/30 transition-colors" aria-label="View stats">
+                            <i class="fas fa-chart-bar text-white"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-grow flex flex-col items-center justify-center p-4 md:p-8">
+                <div class="w-full max-w-6xl mx-auto space-y-8">
+                    <!-- Welcome Section -->
+                    <div class="bg-gradient-to-r from-primary to-purple-600 dark:from-primary/80 dark:to-purple-700 rounded-2xl shadow-xl p-6 text-white text-center">
+                        <h2 class="text-2xl md:text-3xl font-bold mb-4">Welcome to Animal Chores!</h2>
+                        <p class="text-lg mb-6 opacity-90">An enhanced learning experience with progress tracking and new games!</p>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
+                            <div class="bg-white/20 rounded-lg p-3 backdrop-blur-sm">
+                                <div class="text-2xl font-bold" id="total-games">0</div>
+                                <div class="text-sm opacity-80">Games Played</div>
+                            </div>
+                            <div class="bg-white/20 rounded-lg p-3 backdrop-blur-sm">
+                                <div class="text-2xl font-bold" id="total-score">0</div>
+                                <div class="text-sm opacity-80">Total Score</div>
+                            </div>
+                            <div class="bg-white/20 rounded-lg p-3 backdrop-blur-sm">
+                                <div class="text-2xl font-bold flex items-center justify-center">
+                                    <span id="current-streak">0</span>
+                                    <i class="fas fa-fire streak-flame ml-1 text-warning"></i>
+                                </div>
+                                <div class="text-sm opacity-80">Current Streak</div>
+                            </div>
+                            <div class="bg-white/20 rounded-lg p-3 backdrop-blur-sm">
+                                <div class="text-2xl font-bold" id="mastery-level">Beginner</div>
+                                <div class="text-sm opacity-80">Mastery Level</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Game Selection -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 md:p-8">
+                        <h2 class="text-2xl md:text-3xl font-bold mb-6 text-primary text-center">
+                            <i class="fas fa-gamepad mr-3"></i>
+                            Learning Activities
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                            
+                            <!-- Interactive Story -->
+                             <div class="game-card bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl shadow-lg p-6 text-white flex flex-col justify-between">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-book-open text-4xl mb-3"></i>
+                                    <h3 class="text-xl font-bold mb-2">Interactive Story</h3>
+                                    <p class="text-orange-100 text-sm mb-4">Read along and listen</p>
+                                </div>
+                                <button id="start-ebook-btn" class="w-full bg-white/20 hover:bg-white/30 py-3 rounded-lg font-medium transition-colors mt-auto">
+                                    Start Story
+                                </button>
+                            </div>
+
+                            <!-- Game 1 -->
+                            <div class="game-card bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl shadow-lg p-6 text-white flex flex-col justify-between">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-bullseye text-4xl mb-3"></i>
+                                    <h3 class="text-xl font-bold mb-2">What is it doing?</h3>
+                                    <p class="text-blue-100 text-sm mb-4">Multiple choice questions</p>
+                                </div>
+                                <button id="start-game1-btn" class="w-full bg-white/20 hover:bg-white/30 py-3 rounded-lg font-medium transition-colors mt-auto">
+                                    Start Game
+                                </button>
+                            </div>
+
+                            <!-- Game 2 -->
+                            <div class="game-card bg-gradient-to-br from-green-500 to-green-600 rounded-xl shadow-lg p-6 text-white flex flex-col justify-between">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-headphones text-4xl mb-3"></i>
+                                    <h3 class="text-xl font-bold mb-2">Listening Challenge</h3>
+                                    <p class="text-green-100 text-sm mb-4">Audio comprehension</p>
+                                </div>
+                                <button id="start-game2-btn" class="w-full bg-white/20 hover:bg-white/30 py-3 rounded-lg font-medium transition-colors mt-auto">
+                                    Start Game
+                                </button>
+                            </div>
+
+                            <!-- Game 3 -->
+                            <div class="game-card bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl shadow-lg p-6 text-white flex flex-col justify-between">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-pencil-alt text-4xl mb-3"></i>
+                                    <h3 class="text-xl font-bold mb-2">Build the Sentence</h3>
+                                    <p class="text-purple-100 text-sm mb-4">Spelling & construction</p>
+                                </div>
+                                <button id="start-game3-btn" class="w-full bg-white/20 hover:bg-white/30 py-3 rounded-lg font-medium transition-colors mt-auto">
+                                    Start Game
+                                </button>
+                            </div>
+
+                            <!-- Game 4 -->
+                            <div class="game-card bg-gradient-to-br from-red-500 to-red-600 rounded-xl shadow-lg p-6 text-white flex flex-col justify-between">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-random text-4xl mb-3"></i>
+                                    <h3 class="text-xl font-bold mb-2">Word Scramble</h3>
+                                    <p class="text-red-100 text-sm mb-4">Unscramble vocabulary</p>
+                                </div>
+                                <button id="start-game4-btn" class="w-full bg-white/20 hover:bg-white/30 py-3 rounded-lg font-medium transition-colors mt-auto">
+                                    Start Game
+                                </button>
+                            </div>
+
+                            <!-- Game 5 (Original Memory) -->
+                            <div class="game-card bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-xl shadow-lg p-6 text-white flex flex-col justify-between">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-puzzle-piece text-4xl mb-3"></i>
+                                    <h3 class="text-xl font-bold mb-2">Memory Match</h3>
+                                    <p class="text-yellow-100 text-sm mb-4">Match animals with chores</p>
+                                </div>
+                                <button id="start-game5-btn" class="w-full bg-white/20 hover:bg-white/30 py-3 rounded-lg font-medium transition-colors mt-auto">
+                                    Start Game
+                                </button>
+                            </div>
+
+                            <!-- Game 7 (New Visual Memory 1) -->
+                            <div class="game-card bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl shadow-lg p-6 text-white flex flex-col justify-between">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-images text-4xl mb-3"></i>
+                                    <h3 class="text-xl font-bold mb-2">Visual Memory 1</h3>
+                                    <p class="text-cyan-100 text-sm mb-4">Match identical pictures (Set A)</p>
+                                </div>
+                                <button id="start-game7-btn" class="w-full bg-white/20 hover:bg-white/30 py-3 rounded-lg font-medium transition-colors mt-auto">
+                                    Start Game
+                                </button>
+                            </div>
+
+                            <!-- Game 8 (New Visual Memory 2) -->
+                            <div class="game-card bg-gradient-to-br from-pink-500 to-rose-500 rounded-xl shadow-lg p-6 text-white flex flex-col justify-between">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-images text-4xl mb-3"></i>
+                                    <h3 class="text-xl font-bold mb-2">Visual Memory 2</h3>
+                                    <p class="text-pink-100 text-sm mb-4">Match identical pictures (Set B)</p>
+                                </div>
+                                <button id="start-game8-btn" class="w-full bg-white/20 hover:bg-white/30 py-3 rounded-lg font-medium transition-colors mt-auto">
+                                    Start Game
+                                </button>
+                            </div>
+
+                            <!-- Game 6 -->
+                            <div class="game-card bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-xl shadow-lg p-6 text-white flex flex-col justify-between">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-edit text-4xl mb-3"></i>
+                                    <h3 class="text-xl font-bold mb-2">Fill in the Blanks</h3>
+                                    <p class="text-indigo-100 text-sm mb-4">Complete sentences</p>
+                                </div>
+                                <button id="start-game6-btn" class="w-full bg-white/20 hover:bg-white/30 py-3 rounded-lg font-medium transition-colors mt-auto">
+                                    Start Game
+                                </button>
+                            </div>
+                            
+                             <!-- Warmup Activities -->
+                            <div class="game-card bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl shadow-lg p-6 text-white flex flex-col justify-between">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-print text-4xl mb-3"></i>
+                                    <h3 class="text-xl font-bold mb-2">Warmup Activities</h3>
+                                    <p class="text-teal-100 text-sm mb-4">Printable reader & flashcards</p>
+                                </div>
+                                <a href="https://drive.google.com/file/d/1s8wGfi0chWUEgacrG8flMIIaS89y0J6l/preview" target="_blank" rel="noopener noreferrer" class="w-full bg-white/20 hover:bg-white/30 py-3 rounded-lg font-medium transition-colors mt-auto text-center">
+                                    Open Printables
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Game Page -->
+        <div id="game-page" class="min-h-screen flex-col hidden">
+            <header class="bg-primary dark:bg-primary/90 text-white py-4 px-4 shadow-lg">
+                <div class="flex justify-between items-center max-w-6xl mx-auto">
+                    <h1 id="game-title" class="text-xl md:text-2xl font-bold">Animal Chores Learning Game</h1>
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center bg-white/20 px-3 py-1 rounded-full">
+                            <i class="fas fa-star text-yellow-300 mr-1"></i>
+                            <span id="game-score" class="font-bold">0</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-grow flex flex-col items-center justify-center p-4 md:p-8">
+                <div id="game-container" class="w-full max-w-4xl mx-auto flex flex-col items-center gap-6 md:gap-8">
+                   
+                    <!-- Game 1: Multiple Choice Layout -->
+                    <div id="game1-layout" class="w-full hidden">
+                        <div id="image-area" class="w-full max-w-md mx-auto">
+                            <div class="relative pb-[75%] bg-gray-100 dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
+                                <img id="animal-image" src="" alt="Animal performing a chore" class="animal-image absolute inset-0 w-full h-full object-contain p-2 cursor-pointer transition-transform hover:scale-105" tabindex="0" role="button" aria-label="Click to hear the question">
+                            </div>
+                        </div>
+                        <p id="question-text-display" class="text-lg text-center hidden mt-4"></p>
+                        <div id="choices-area" class="w-full grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+                            <button class="chore-button bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 py-3 px-4 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm text-center font-medium transition-colors"></button>
+                            <button class="chore-button bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 py-3 px-4 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm text-center font-medium transition-colors"></button>
+                            <button class="chore-button bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 py-3 px-4 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm text-center font-medium transition-colors"></button>
+                        </div>
+                    </div>
+
+                    <!-- Game 2: Listening Challenge Layout -->
+                    <div id="game2-layout" class="w-full hidden">
+                        <div class="text-center mb-6">
+                            <button id="listen-button" class="bg-blue-600 hover:bg-blue-700 text-white py-4 px-8 rounded-lg shadow-md font-bold text-lg transition-colors">
+                                🔊 Listen
+                            </button>
+                        </div>
+                        <div id="images-area" class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-2xl mx-auto">
+                            <div class="image-option cursor-pointer transition-transform hover:scale-105" data-correct="true">
+                                <div class="relative pb-[75%] bg-gray-100 dark:bg-gray-800 rounded-lg shadow-md overflow-hidden border-2 border-transparent">
+                                    <img id="correct-image" src="" alt="Correct answer" class="absolute inset-0 w-full h-full object-contain p-2">
+                                </div>
+                            </div>
+                            <div class="image-option cursor-pointer transition-transform hover:scale-105" data-correct="false">
+                                <div class="relative pb-[75%] bg-gray-100 dark:bg-gray-800 rounded-lg shadow-md overflow-hidden border-2 border-transparent">
+                                    <img id="wrong-image" src="" alt="Wrong answer" class="absolute inset-0 w-full h-full object-contain p-2">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game 3: Build the Sentence Layout -->
+                    <div id="game3-layout" class="w-full hidden">
+                        <div id="game3-image-area" class="w-full max-w-md mx-auto mb-6">
+                            <div class="relative pb-[75%] bg-gray-100 dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
+                                <img id="game3-animal-image" src="" alt="Animal performing a chore" class="absolute inset-0 w-full h-full object-contain p-2">
+                            </div>
+                        </div>
+                        <div id="sentence-area" class="text-center mb-8">
+                            <div id="sentence-display" class="text-lg md:text-xl font-medium flex flex-wrap items-center justify-center gap-1"></div>
+                        </div>
+                        <div id="letter-bank-area" class="w-full">
+                            <h3 class="text-lg font-bold text-center mb-4 text-primary">Letter Bank</h3>
+                            <div id="letter-bank" class="flex flex-wrap gap-2 justify-center"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Game 4: Word Scramble -->
+                    <div id="game4-layout" class="w-full hidden text-center">
+                         <div class="w-full max-w-md mx-auto mb-6">
+                            <div class="relative pb-[75%] bg-gray-100 dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
+                                <img id="game4-image" src="" alt="Chore to unscramble" class="absolute inset-0 w-full h-full object-contain p-4">
+                            </div>
+                        </div>
+                        <p class="text-lg text-gray-600 dark:text-gray-400 mb-4">Unscramble the word!</p>
+                        <div id="scrambled-word" class="text-3xl font-bold tracking-widest bg-gray-100 dark:bg-gray-800 p-4 rounded-lg inline-block mb-6"></div>
+                        <input type="text" id="word-scramble-input" class="text-center w-full max-w-sm mx-auto p-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-lg" placeholder="Type your answer here">
+                        <button id="check-scramble-btn" class="mt-4 bg-secondary hover:bg-secondary/90 text-white py-3 px-8 rounded-lg shadow-md font-medium transition-colors">Check Answer</button>
+                    </div>
+
+                    <!-- Game 5, 7, 8: Memory Match -->
+                    <div id="game5-layout" class="w-full hidden text-center">
+                        <div class="flex justify-center items-center mt-4 space-x-6 mb-6">
+                            <div class="flex items-center text-lg">
+                                <i class="fas fa-redo-alt text-primary mr-2"></i>
+                                <span id="memory-moves">Moves: 0</span>
+                            </div>
+                        </div>
+                        <div id="memory-board" class="grid grid-cols-4 gap-4 max-w-2xl mx-auto"></div>
+                    </div>
+
+                    <!-- Game 6: Fill in the Blanks -->
+                    <div id="game6-layout" class="w-full hidden text-center">
+                        <div class="w-full max-w-md mx-auto mb-6">
+                            <div class="relative pb-[75%] bg-gray-100 dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
+                                <img id="game6-image" src="" alt="Animal performing chore" class="absolute inset-0 w-full h-full object-contain p-4">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <p class="text-lg text-gray-600 dark:text-gray-400 mb-4">Complete the sentence!</p>
+                            <div id="fill-sentence" class="text-xl md:text-2xl font-medium bg-gray-100 dark:bg-gray-800 p-4 rounded-lg inline-block"></div>
+                        </div>
+                        <div id="word-options" class="flex flex-wrap justify-center gap-3 mb-6"></div>
+                    </div>
+
+                </div>
+
+                <!-- Enhanced navigation -->
+                <div id="navigation-controls" class="w-full mt-6 flex flex-col items-center">
+                    <div class="relative w-20 h-20 mb-4">
+                        <svg class="w-20 h-20">
+                            <circle cx="40" cy="40" r="36" stroke="#e5e7eb" stroke-width="4" fill="transparent" class="dark:stroke-gray-700"></circle>
+                            <circle id="progress-ring" cx="40" cy="40" r="36" stroke="#5D5CDE" stroke-width="4" fill="transparent" 
+                                    stroke-dasharray="226" stroke-dashoffset="226" class="progress-ring"></circle>
+                        </svg>
+                        <div id="progress-text" class="absolute inset-0 flex items-center justify-center text-sm font-bold text-primary dark:text-gray-200">
+                            1/15
+                        </div>
+                    </div>
+                    
+                    <button id="next-button" class="bg-primary hover:bg-primary/90 text-white py-3 px-8 rounded-lg shadow-md font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                        Next Challenge
+                    </button>
+                </div>
+
+                <!-- Back to Home -->
+                <button id="back-home-btn" class="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors mt-6 underline">
+                    ← Back to Home
+                </button>
+            </main>
+        </div>
+
+        <!-- Ebook Page -->
+        <div id="ebook-page" class="min-h-screen flex-col hidden">
+            <header class="bg-orange-600 dark:bg-orange-700 text-white py-4 px-4 shadow-md">
+                <h1 class="text-xl md:text-2xl font-bold text-center">📖 What are the animals doing?</h1>
+            </header>
+
+            <main class="flex-grow flex flex-col items-center justify-center p-4 md:p-8">
+                <div class="w-full max-w-3xl mx-auto flex flex-col items-center gap-6">
+                    <div id="story-page" class="w-full">
+                        <div class="w-full max-w-lg mx-auto mb-6">
+                            <div class="relative pb-[75%] bg-gray-100 dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+                                <img id="story-animal-image" src="" alt="Animal doing chores" class="absolute inset-0 w-full h-full object-contain p-4 cursor-pointer transition-transform hover:scale-105 fade-in">
+                                <div class="absolute bottom-4 right-4 bg-white dark:bg-gray-800 rounded-full p-2 shadow-lg cursor-pointer" id="story-audio-btn">
+                                    <span class="text-2xl">🔊</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mb-8">
+                            <h2 id="story-animal-name" class="text-2xl md:text-3xl font-bold mb-4 text-primary"></h2>
+                            <p id="story-text" class="text-xl md:text-2xl text-gray-700 dark:text-gray-300 font-medium"></p>
+                        </div>
+                    </div>
+                    <div class="w-full flex justify-between items-center mt-6">
+                        <button id="prev-animal-btn" class="bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500 text-gray-700 dark:text-gray-100 py-3 px-6 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                            ← Previous
+                        </button>
+                        <span id="animal-progress" class="text-lg font-medium text-gray-600 dark:text-gray-400"></span>
+                        <button id="next-animal-btn" class="bg-orange-600 hover:bg-orange-700 dark:bg-orange-700 dark:hover:bg-orange-800 text-white py-3 px-6 rounded-lg font-medium transition-colors">
+                            Next →
+                        </button>
+                    </div>
+                    <div class="w-full mt-4">
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                            <div id="ebook-progress-bar" class="bg-orange-600 h-3 rounded-full transition-all duration-300" style="width: 8.33%"></div>
+                        </div>
+                    </div>
+                    <button id="ebook-back-home-btn" class="text-gray-600 dark:text-gray-400 hover:text-orange-600 underline mt-4">
+                        ← Back to Home
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Stats Modal -->
+        <div id="stats-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-xl max-w-md w-full mx-4">
+                <h2 class="text-2xl font-bold mb-6 text-center text-primary">Your Progress</h2>
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                            <div class="text-2xl font-bold text-primary" id="stats-total-games">0</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-300">Games Played</div>
+                        </div>
+                        <div class="text-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                            <div class="text-2xl font-bold text-success" id="stats-total-score">0</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-300">Total Score</div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button id="close-stats" class="bg-primary hover:bg-primary/90 text-white py-2 px-6 rounded-lg transition-colors">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Completion Modal -->
+        <div id="completion-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl max-w-md w-full mx-4 text-center">
+                <div class="text-6xl mb-4">🎉</div>
+                <h2 class="text-2xl font-bold mb-2 text-primary">Congratulations!</h2>
+                <p id="completion-message" class="mb-4 text-gray-600 dark:text-gray-300">You've completed the game!</p>
+                <div class="bg-gradient-to-r from-primary to-purple-600 rounded-xl p-4 text-white mb-6">
+                    <div class="text-3xl font-bold mb-1" id="final-score">0/0</div>
+                    <div class="text-sm opacity-90">Final Score</div>
+                </div>
+                <div class="flex justify-center space-x-3">
+                    <button id="restart-button" class="bg-primary hover:bg-primary/90 text-white py-3 px-6 rounded-lg font-medium transition-colors">
+                        Play Again
+                    </button>
+                    <button id="home-button" class="bg-gray-500 hover:bg-gray-600 text-white py-3 px-6 rounded-lg font-medium transition-colors">
+                        Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+// ================== DATA ==================
+const voices = {
+    'child-female-british': {
+        name: 'Child, Female, British',
+        questions: { 'Kangaroo': 'https://pfst.cf2.poecdn.net/base/audio/1508f76a50ffccdbfcf9ba106f938b11f5ed9e1a4e7e1e89c806f5dfc0e5d855', 'Hedgehog': 'https://pfst.cf2.poecdn.net/base/audio/e014397d8976d43fbdd1f79c0208ff3ad7c72858f2525912f77ab9e9464675b5', 'Giraffe': 'https://pfst.cf2.poecdn.net/base/audio/cdb00f6ede8b9e992e5281f68808bb25334f62c12daddf0dbcb0579d8f6e080b', 'Elephant': 'https://pfst.cf2.poecdn.net/base/audio/51dc7c4fd6d66f04fd1927ebe4b024d47bda08dfb9e2e6d4c66f99db68e3d0ec', 'Duck': 'https://pfst.cf2.poecdn.net/base/audio/ef6c9ea709dedb1473b53af1725c2a4a3b867090188453bfe1f6423d682af784', 'Cat': 'https://pfst.cf2.poecdn.net/base/audio/f3493a5f320ceb68e280e0e3f42d0b2883ef9f53fd73e673f87ad3c87cc495c4', 'Panda': 'https://pfst.cf2.poecdn.net/base/audio/fcfd0a040fd5e271a3fe803ef8c7b4555e549a231d6ebe8b1e45ea048cc6a3ef', 'Monkey': 'https://pfst.cf2.poecdn.net/base/audio/a9f3799a0278f8c7f83e2b9d8b84b492701ffe6c466b22b04a483c98eda18fa8', 'Parrot': 'https://pfst.cf2.poecdn.net/base/audio/8e8000d16e924608b5d22a773b83c90305a3e8b281fcec427aecbf57e90c5732', 'Rhino': 'https://pfst.cf2.poecdn.net/base/audio/033f5d2cd1d99f283c17087a97c53b897488e1cc21bc19080932400baa5bfc6f', 'Sloth': 'https://pfst.cf2.poecdn.net/base/audio/c0c3fa63ab0a0975d9ea8e25e25d131fe800131d61ef7e3eb0322c0637a733ee', 'Lion': 'https://pfst.cf2.poecdn.net/base/audio/c7d5c1e9b2ec3de14c0e2157dce3b415899ab1a298d07d1c687c51f226dd390d', 'Hamster': 'https://pfst.cf2.poecdn.net/base/audio/f418a60d3e6892c27b63c0ef6297f36fcf58b9e14f61b8b084571d1fd18f7bb5', 'Turtle': 'https://pfst.cf2.poecdn.net/base/audio/60fed15a0a55c05ff9b5a38103dffcd192e4a1997204e8eefa5961e290f000d4', 'Tiger': 'https://pfst.cf2.poecdn.net/base/audio/acfedde8a5f508191fde8e2dc346a815a9d4bfcad56346fb6954a610c6842fc2', 'Dog': 'https://pfst.cf2.poecdn.net/base/audio/149d4fcabbfb608f32bb8b4c54e4d789371bd099ffef30ffdce00545650a92ac', 'Crocodile': 'https://pfst.cf2.poecdn.net/base/audio/8f011f5f543e7e2976e517344ee443026cf49cf077157954b8ed203611125145' },
+        answers: { 'cleaning the windows': 'https://pfst.cf2.poecdn.net/base/audio/873dd58d6e3bbd7cdca5d0cbba8799ff923326a522ae285731d916b0fc0a0d85', 'mowing the lawn': 'https://pfst.cf2.poecdn.net/base/audio/21a329bbdd8312cb8e29eaac1e5438af8fdbe3a8f99104228150a55a7eedbaaf', 'ironing the clothes': 'https://pfst.cf2.poecdn.net/base/audio/c7117f2ddbdf6bf06822184b63ec30e06f3592106513cb3bf4d1b9f0edde909b', 'vacuuming the carpet': 'https://pfst.cf2.poecdn.net/base/audio/d740858fe0286c1396d362ddf69d89bdcc9a184abe1fdd29e2f91aa6b243b6d0', 'cooking dinner': 'https://pfst.cf2.poecdn.net/base/audio/b0ccda65b126aa1b5556c4f71f33388534119f26ed18e3b1b061d56756c5dd96', 'making the bed': 'https://pfst.cf2.poecdn.net/base/audio/ebe6c85f0e899861acd86f9376fce07df31965484394e3098c9e0da15af47d9e', 'sweeping the floor': 'https://pfst.cf2.poecdn.net/base/audio/4b87f1ab118410165c37581befe8a0cb7ac29b9aaaff95b3c08fc3231432c91b', 'washing the dishes': 'https://pfst.cf2.poecdn.net/base/audio/eecd6d9f0e2ec35b7b3425c65bf4c76f4bfb8138318f3076ac2334aa842e0941', 'setting the table': 'https://pfst.cf2.poecdn.net/base/audio/e765b0b52f30079d89dd69e23d5c6c67c013782b281dd1a4b44d351390b00258', 'washing the bicycle': 'https://pfst.cf2.poecdn.net/base/audio/ff8249603d1c9981f706d4811d8a5fa9d86d273b2d71bc27bd95909d89b54780', 'hanging the laundry': 'https://pfst.cf2.poecdn.net/base/audio/4ad7853cd8a61aed1253a3a552128673a4d9a8e3ce738c4438ed157cc78e6d1b', 'hammering a nail': 'https://pfst.cf2.poecdn.net/base/audio/e90e32b18f1136a17f6f588538bc6c51a69108bd3037bbe39dcfcc4e9be20c87', 'drying the plates': 'https://pfst.cf2.poecdn.net/base/audio/7f7ff25e270eba713b0fd2bd9c809d7c3ac0b12de2f683a21f946900d000675b', 'washing the car': 'https://pfst.cf2.poecdn.net/base/audio/5617892c934c1a073cfde412c4b3b079b03e8340d03194a3bcfd4c050c37f597', 'watering the plants': 'https://pfst.cf2.poecdn.net/base/audio/6a758d8516807d32fd37d9070b7cc39ef5e5d8d7810cf0aeb645bde686e713d4', 'loading the dishwasher': 'https://pfst.cf2.poecdn.net/base/audio/a690a85ae3d1d6d6c0f2bdf991ebb7345a14be757418a18577f6200453c5c860', 'folding the clothes': 'https://pfst.cf2.poecdn.net/base/audio/96b551d54711f443d882f6ca2e82f560f66f8a49dc6e67a1e088643050f5f775', 'dusting the furniture': 'https://pfst.cf2.poecdn.net/base/audio/b0deca2c0cc94ddc29b6be34c6cfc33b1546c07ed8ff162883b1bc7330166371', 'mopping the floor': 'https://pfst.cf2.poecdn.net/base/audio/d5ce2ef1afccda29be41eabebe6b1f6952607fe1c932005c59131b3b503cd73d', 'fixing the bicycle': 'https://pfst.cf2.poecdn.net/base/audio/3b8da3b4dc32d0c18e4f6cbba553e30b0696d131c33d9c5a71c505a29a5d004c', 'cleaning the floor': 'https://pfst.cf2.poecdn.net/base/audio/bb22ab3eb294da66b7d3e60987719858a03a726dc6e03ce69d9b7336957a73b0', 'washing the clothes': 'https://pfst.cf2.poecdn.net/base/audio/1aed1f4b2f51c439251f1ae32880abd9146231f74d6d3b14e791b9a82a558147', 'reading a book': 'https://pfst.cf2.poecdn.net/base/audio/496d875dca0661b00739ccffdcd67b48de608d33234ba8d762d6dfae81a116d4', 'washing the fruit': 'https://pfst.cf2.poecdn.net/base/audio/3f7df17080d948131b050c6a5b3cda2ac1ad50096a8e7ed0fa9604fbc2b0f0cc' },
+        ebook_narration: { 'Elephant': 'https://pfst.cf2.poecdn.net/base/audio/4a973b77aca2084090837c5b1ee81d3f55d7664ede224861bba1bb7c2027cc7a', 'Kangaroo': 'https://pfst.cf2.poecdn.net/base/audio/3fcfcb07355b87b5026fbb1da14aa33c9f0c2d408f06847c0e75a04a2e80b905', 'Giraffe': 'https://pfst.cf2.poecdn.net/base/audio/34b1b13637bfcdd5c209a5c060e660586b14d69bba7b4ff27d9ce5d43d45c8db', 'Duck': 'https://pfst.cf2.poecdn.net/base/audio/c86be83c68e7a72e402e75b0f9a2ff1c0647659388ffd9726ac834b897cb8c77', 'Cat': 'https://pfst.cf2.poecdn.net/base/audio/ab2c63c3bfed0879fe3d0e400581a72397edefba42e19122eebc54d88afb923c', 'Hedgehog': 'https://pfst.cf2.poecdn.net/base/audio/93f449560185a139adcbe95662e54a22ce8e2a8d364251e9080108d69626a85a', 'Monkey': 'https://pfst.cf2.poecdn.net/base/audio/71664e1039bfa9862b962793658a4f52542321e870da31c38f9649cc92ec6b8e', 'Parrot': 'https://pfst.cf2.poecdn.net/base/audio/27add79146e55847116a9024def5d75f862e34e513e0bbef2b90cada89743dcd', 'Panda': 'https://pfst.cf2.poecdn.net/base/audio/a6e34445540e10357d0c2353dcef194c4981914dbd63cf0e03c8ba238ecf6b0c', 'Dog': 'https://pfst.cf2.poecdn.net/base/audio/67aa2b070884016d80a97bb082a27c7e1d91540893fb873739e33b539fcb91f7', 'Crocodile': 'https://pfst.cf2.poecdn.net/base/audio/a63441537bb4857a8332a14f67d64cabc5410885957d320d567cd74fe3f26a7d', 'Hamster': 'https://pfst.cf2.poecdn.net/base/audio/2cbefe7cef7372e537034feb6d0058dba1e947735ffcdf7638a6bd032da17ce7', 'Lion': 'https://pfst.cf2.poecdn.net/base/audio/e063c8c5f5d59b1ed2cdb18b9b7ed9ca6c283f5669f2c9d98bfb6c9ce9519cb0', 'Sloth': 'https://pfst.cf2.poecdn.net/base/audio/e5acaebac04985f40b4752dd47932a275343e4df86e91b0e4c5c980a2e27924a', 'Tiger': 'https://pfst.cf2.poecdn.net/base/audio/52b18043a76ad37cbd99af9c73c3b05b2056ea34652730c98db0174a4c43a85f', 'Turtle': 'https://pfst.cf2.poecdn.net/base/audio/5d37cad54bd561637a1df5ec3cae5a130a06c5be6ce4808e84e8d83792cecf5a' }
+    }
+};
+
+const game1_data = [ { type: 'multiple_choice', animalName: "Cat", imageBase64: "https://pfst.cf2.poecdn.net/base/image/0f0c8322f2b13acb357284fcba1f5b846f11b24ec3d90098112a29d6654277ee?w=1024&h=1024", correctChore: "making the bed", options: ["making the bed", "folding the clothes", "dusting the furniture"] }, { type: 'multiple_choice', animalName: "Crocodile", imageBase64: "https://pfst.cf2.poecdn.net/base/image/081dd5d68b94bdfd0d9b50b7b4583dfaff21e0ebb874f68be3a87c3daa29503a?w=1024&h=1024", correctChore: "washing the fruit", options: ["washing the fruit", "cooking dinner", "washing the dishes"] }, { type: 'multiple_choice', animalName: "Dog", imageBase64: "https://pfst.cf2.poecdn.net/base/image/2d84ba356fcacdbc899ab3f7df6cd37e73b393f94e7d833bd042da6da2a199cb?w=480&h=270", correctChore: "watering the plants", options: ["watering the plants", "mowing the lawn", "washing the car"] }, { type: 'multiple_choice', animalName: "Duck", imageBase64: "https://pfst.cf2.poecdn.net/base/image/b22bfeeda0bdad54885f5e108bd87335dfc2b047bb5aad6f341c789a1a4ac4b9?w=1024&h=1536", correctChore: "cooking dinner", options: ["cooking dinner", "washing the dishes", "setting the table"] }, { type: 'multiple_choice', animalName: "Elephant", imageBase64: "https://pfst.cf2.poecdn.net/base/image/7a8c9576707a627770a175daee04858d071aa6be4775a1ddad408af3e741a4c5?w=1024&h=1024", correctChore: "vacuuming the carpet", options: ["vacuuming the carpet", "cleaning the windows", "sweeping the floor"] }, { type: 'multiple_choice', animalName: "Giraffe", imageBase64: "https://pfst.cf2.poecdn.net/base/image/082fac9b8caf80772a40c8b3d1437c12580291e677889e42dcda08bcaf7cc38d?w=1024&h=1024", correctChore: "ironing the clothes", options: ["ironing the clothes", "folding the clothes", "washing the clothes"] }, { type: 'multiple_choice', animalName: "Hamster", imageBase64: "https://pfst.cf2.poecdn.net/base/image/663625ecf257858f6e7c9f51b70d9a564d685eb42e825576a5506a31a394c5d9?w=1024&h=1024", correctChore: "washing the dishes", options: ["washing the dishes", "drying the plates", "loading the dishwasher"] }, { type: 'multiple_choice', animalName: "Hedgehog", imageBase64: "https://pfst.cf2.poecdn.net/base/image/7280de1a42a0c3d0ec6a8de713f4877df78d92b591096e176949656eb49345c7?w=1024&h=1536", correctChore: "mowing the lawn", options: ["mowing the lawn", "watering the plants", "sweeping the floor"] }, { type: 'multiple_choice', animalName: "Kangaroo", imageBase64: "https://pfst.cf2.poecdn.net/base/image/ffd0a1c3dc25fcd18976dc96e2a619a09f378dc68f49a84f34c9a89d62218ff6?w=1024&h=1024", correctChore: "cleaning the windows", options: ["cleaning the windows", "dusting the furniture", "vacuuming the carpet"] }, { type: 'multiple_choice', animalName: "Lion", imageBase64: "https://pfst.cf2.poecdn.net/base/image/60765ce2bc314ecc2296b82c9a00a68e425b98c04268605ad49f0a3f255dd36b?w=1024&h=1024", correctChore: "hammering a nail", options: ["hammering a nail", "fixing the bicycle", "building furniture"] }, { type: 'multiple_choice', animalName: "Monkey", imageBase64: "https://pfst.cf2.poecdn.net/base/image/8ed0da3023c96abc427ddb256b8c799eb93d4501823fe9624cc2431393394032?w=1024&h=1024", correctChore: "washing the dishes", options: ["washing the dishes", "drying the plates", "cleaning the kitchen"] }, { type: 'multiple_choice', animalName: "Panda", imageBase64: "https://pfst.cf2.poecdn.net/base/image/213230326bb2439e41189c3986db05d5277c0f8bf087286743a679134633ef7f?w=1024&h=1024", correctChore: "sweeping the floor", options: ["sweeping the floor", "mopping the floor", "vacuuming the carpet"] }, { type: 'multiple_choice', animalName: "Sloth", imageBase64: "https://pfst.cf2.poecdn.net/base/image/e22e9c70ca93afeeb081c40d266bac5d6dcf5d4e3dcd6b78ee22271c851b525e?w=1024&h=1024", correctChore: "hanging the laundry", options: ["hanging the laundry", "folding the clothes", "washing the clothes"] }, { type: 'multiple_choice', animalName: "Tiger", imageBase64: "https://pfst.cf2.poecdn.net/base/image/5c4147f8b2dc5ba50565f413b2a16ac548b3baa6f61dfd94bb51163632551030?w=1024&h=1024", correctChore: "loading the dishwasher", options: ["loading the dishwasher", "washing the dishes", "drying the plates"] }, { type: 'multiple_choice', animalName: "Turtle", imageBase64: "https://pfst.cf2.poecdn.net/base/image/0b5d07df3f6e2acd561e659af0e2b8ff2c5a5b70743d0da0c2b6a3612a3865e8?w=1024&h=1024", correctChore: "mopping the floor", options: ["mopping the floor", "sweeping the floor", "cleaning the floor"] } ];
+const game2_data = [ { type: 'listening_challenge', audioURL: 'https://pfst.cf2.poecdn.net/base/audio/ebe6c85f0e899861acd86f9376fce07df31965484394e3098c9e0da15af47d9e', correctImageURL: 'https://pfst.cf2.poecdn.net/base/image/34999de64c0801f4ef4b452967141c733a77c9ee874fdf10df04a51c18182e94?w=512&h=512', wrongImageURL: 'https://pfst.cf2.poecdn.net/base/image/dc37eaa64728e3832af6287f3313bdd7fa16e25a00e0fd601df65ea11adc5505?w=1024&h=1024', chore: 'making the bed' }, { type: 'listening_challenge', audioURL: 'https://pfst.cf2.poecdn.net/base/audio/d740858fe0286c1396d362ddf69d89bdcc9a184abe1fdd29e2f91aa6b243b6d0', correctImageURL: 'https://pfst.cf2.poecdn.net/base/image/dc37eaa64728e3832af6287f3313bdd7fa16e25a00e0fd601df65ea11adc5505?w=1024&h=1024', wrongImageURL: 'https://pfst.cf2.poecdn.net/base/image/34999de64c0801f4ef4b452967141c733a77c9ee874fdf10df04a51c18182e94?w=512&h=512', chore: 'vacuuming the carpet' }, { type: 'listening_challenge', audioURL: 'https://pfst.cf2.poecdn.net/base/audio/873dd58d6e3bbd7cdca5d0cbba8799ff923326a522ae285731d916b0fc0a0d85', correctImageURL: 'https://pfst.cf2.poecdn.net/base/image/46b85baba984472002ae7f443a1755bb49b92da8a55264b25107606ef5bd2aef?w=512&h=512', wrongImageURL: 'https://pfst.cf2.poecdn.net/base/image/5893a68bf1b90897511dab14d5271c1157b77e3455e84039583a5a2008d4fdf0?w=512&h=768', chore: 'cleaning the windows' }, { type: 'listening_challenge', audioURL: 'https://pfst.cf2.poecdn.net/base/audio/21a329bbdd8312cb8e29eaac1e5438af8fdbe3a8f99104228150a55a7eedbaaf', correctImageURL: 'https://pfst.cf2.poecdn.net/base/image/5893a68bf1b90897511dab14d5271c1157b77e3455e84039583a5a2008d4fdf0?w=512&h=768', wrongImageURL: 'https://pfst.cf2.poecdn.net/base/image/46b85baba984472002ae7f443a1755bb49b92da8a55264b25107606ef5bd2aef?w=512&h=512', chore: 'mowing the lawn' }, { type: 'listening_challenge', audioURL: 'https://pfst.cf2.poecdn.net/base/audio/c7117f2ddbdf6bf06822184b63ec30e06f3592106513cb3bf4d1b9f0edde909b', correctImageURL: 'https://pfst.cf2.poecdn.net/base/image/a78b7c277bf5182589f090fba98aff2af4e1e661d1b9cc5e0ef0977d07dd8f20?w=512&h=512', wrongImageURL: 'https://pfst.cf2.poecdn.net/base/image/675a1369a08edf37386896348d9338afe12c342c686d9ac74cfcf80e067d71ad?w=512&h=512', chore: 'ironing the clothes' }, { type: 'listening_challenge', audioURL: 'https://pfst.cf2.poecdn.net/base/audio/b0ccda65b126aa1b5556c4f71f33388534119f26ed18e3b1b061d56756c5dd96', correctImageURL: 'https://pfst.cf2.poecdn.net/base/image/675a1369a08edf37386896348d9338afe12c342c686d9ac74cfcf80e067d71ad?w=512&h=512', wrongImageURL: 'https://pfst.cf2.poecdn.net/base/image/a78b7c277bf5182589f090fba98aff2af4e1e661d1b9cc5e0ef0977d07dd8f20?w=512&h=512', chore: 'cooking dinner' }, { type: 'listening_challenge', audioURL: 'https://pfst.cf2.poecdn.net/base/audio/ebe6c85f0e899861acd86f9376fce07df31965484394e3098c9e0da15af47d9e', correctImageURL: 'https://pfst.cf2.poecdn.net/base/image/a7d3f0de1692ea3508b53e573d9d1e27fa01efe5c5814ce832caf259df20262b?w=512&h=512', wrongImageURL: 'https://pfst.cf2.poecdn.net/base/image/a5f5c73387f7a275c96fabae15a4645fbf42c7933d22ebae27b06f845ae8955d?w=512&h=512', chore: 'making the bed' }, { type: 'listening_challenge', audioURL: 'https://pfst.cf2.poecdn.net/base/audio/21a329bbdd8312cb8e29eaac1e5438af8fdbe3a8f99104228150a55a7eedbaaf', correctImageURL: 'https://pfst.cf2.poecdn.net/base/image/5893a68bf1b90897511dab14d5271c1157b77e3455e84039583a5a2008d4fdf0?w=512&h=768', wrongImageURL: 'https://pfst.cf2.poecdn.net/base/image/46b85baba984472002ae7f443a1755bb49b92da8a55264b25107606ef5bd2aef?w=512&h=512', chore: 'mowing the lawn' } ];
+const game3_data = [ { type: 'letter_bank', imageBase64: 'https://pfst.cf2.poecdn.net/base/image/a5f5c73387f7a275c96fabae15a4645fbf42c7933d22ebae27b06f845ae8955d?w=512&h=512', sentence_start: 'The elephant ', correct_answer: 'is vacuuming', sentence_end: ' the carpet.', distractor_letters: ['x', 'q', 'p', 'b', 'w'], audio_reward: 'https://pfst.cf2.poecdn.net/base/audio/d740858fe0286c1396d362ddf69d89bdcc9a184abe1fdd29e2f91aa6b243b6d0' }, { type: 'letter_bank', imageBase64: 'https://pfst.cf2.poecdn.net/base/image/46b85baba984472002ae7f443a1755bb49b92da8a55264b25107606ef5bd2aef?w=512&h=512', sentence_start: 'The kangaroo ', correct_answer: 'is cleaning', sentence_end: ' the windows.', distractor_letters: ['x', 'z', 'q', 'p', 'w'], audio_reward: 'https://pfst.cf2.poecdn.net/base/audio/873dd58d6e3bbd7cdca5d0cbba8799ff923326a522ae285731d916b0fc0a0d85' }, { type: 'letter_bank', imageBase64: 'https://pfst.cf2.poecdn.net/base/image/a78b7c277bf5182589f090fba98aff2af4e1e661d1b9cc5e0ef0977d07dd8f20?w=512&h=512', sentence_start: 'The giraffe ', correct_answer: 'is ironing', sentence_end: ' the clothes.', distractor_letters: ['x', 'q', 'p', 'z', 'w'], audio_reward: 'https://pfst.cf2.poecdn.net/base/audio/c7117f2ddbdf6bf06822184b63ec30e06f3592106513cb3bf4d1b9f0edde909b' }, { type: 'letter_bank', imageBase64: 'https://pfst.cf2.poecdn.net/base/image/675a1369a08edf37386896348d9338afe12c342c686d9ac74cfcf80e067d71ad?w=512&h=512', sentence_start: 'The duck ', correct_answer: 'is cooking', sentence_end: ' dinner.', distractor_letters: ['x', 'z', 'q', 'p', 'w'], audio_reward: 'https://pfst.cf2.poecdn.net/base/audio/b0ccda65b126aa1b5556c4f71f33388534119f26ed18e3b1b061d56756c5dd96' }, { type: 'letter_bank', imageBase64: 'https://pfst.cf2.poecdn.net/base/image/a7d3f0de1692ea3508b53e573d9d1e27fa01efe5c5814ce832caf259df20262b?w=512&h=512', sentence_start: 'The cat ', correct_answer: 'is making', sentence_end: ' the bed.', distractor_letters: ['x', 'z', 'q', 'p', 'w'], audio_reward: 'https://pfst.cf2.poecdn.net/base/audio/ebe6c85f0e899861acd86f9376fce07df31965484394e3098c9e0da15af47d9e' }, { type: 'letter_bank', imageBase64: 'https://pfst.cf2.poecdn.net/base/image/5893a68bf1b90897511dab14d5271c1157b77e3455e84039583a5a2008d4fdf0?w=512&h=768', sentence_start: 'The hedgehog ', correct_answer: 'is mowing', sentence_end: ' the lawn.', distractor_letters: ['x', 'z', 'q', 'p', 'b'], audio_reward: 'https://pfst.cf2.poecdn.net/base/audio/21a329bbdd8312cb8e29eaac1e5438af8fdbe3a8f99104228150a55a7eedbaaf' }, { type: 'letter_bank', imageBase64: 'https://pfst.cf2.poecdn.net/base/image/ddb29c5ef90e4c7ad208bb311791ec89b09cd580010a86832e1918a5cc458e35?w=512&h=512', sentence_start: 'The monkey ', correct_answer: 'is washing', sentence_end: ' the dishes.', distractor_letters: ['x', 'z', 'q', 'p', 'b'], audio_reward: 'https://pfst.cf2.poecdn.net/base/audio/eecd6d9f0e2ec35b7b3425c65bf4c76f4bfb8138318f3076ac2334aa842e0941' }, { type: 'letter_bank', imageBase64: 'https://pfst.cf2.poecdn.net/base/image/211db7b19048bdd7202d4e6fde7aaea8cab25999ec2536a6c00f63a507ad57c7?w=512&h=512', sentence_start: 'The parrot ', correct_answer: 'is setting', sentence_end: ' the table.', distractor_letters: ['x', 'z', 'q', 'p', 'b'], audio_reward: 'https://pfst.cf2.poecdn.net/base/audio/e765b0b52f30079d89dd69e23d5c6c67c013782b281dd1a4b44d351390b00258' }, { type: 'letter_bank', imageBase64: 'https://pfst.cf2.poecdn.net/base/image/aed96b699c90cbaa1ede5fbd2d05b6b6ffb0e5be1e3e46547968917785c6d1d2?w=512&h=512', sentence_start: 'The panda ', correct_answer: 'is sweeping', sentence_end: ' the floor.', distractor_letters: ['x', 'z', 'q', 'b', 'w'], audio_reward: 'https://pfst.cf2.poecdn.net/base/audio/4b87f1ab118410165c37581befe8a0cb7ac29b9aaaff95b3c08fc3231432c91b' }, { type: 'letter_bank', imageBase64: 'https://pfst.cf2.poecdn.net/base/image/2d84ba356fcacdbc899ab3f7df6cd37e73b393f94e7d833bd042da6da2a199cb?w=480&h=270', sentence_start: 'The dog ', correct_answer: 'is watering', sentence_end: ' the plants.', distractor_letters: ['x', 'z', 'q', 'b', 'p'], audio_reward: 'https://pfst.cf2.poecdn.net/base/audio/6a758d8516807d32fd37d9070b7cc39ef5e5d8d7810cf0aeb645bde686e713d4' } ];
+const game4_data = [ { type: 'word_scramble', image: 'https://pfst.cf2.poecdn.net/base/image/aed96b699c90cbaa1ede5fbd2d05b6b6ffb0e5be1e3e46547968917785c6d1d2?w=512&h=512', correctWord: 'sweeping' }, { type: 'word_scramble', image: 'https://pfst.cf2.poecdn.net/base/image/675a1369a08edf37386896348d9338afe12c342c686d9ac74cfcf80e067d71ad?w=512&h=512', correctWord: 'cooking' }, { type: 'word_scramble', image: 'https://pfst.cf2.poecdn.net/base/image/a78b7c277bf5182589f090fba98aff2af4e1e661d1b9cc5e0ef0977d07dd8f20?w=512&h=512', correctWord: 'ironing' }, { type: 'word_scramble', image: 'https://pfst.cf2.poecdn.net/base/image/5893a68bf1b90897511dab14d5271c1157b77e3455e84039583a5a2008d4fdf0?w=512&h=768', correctWord: 'mowing' }, { type: 'word_scramble', image: 'https://pfst.cf2.poecdn.net/base/image/a7d3f0de1692ea3508b53e573d9d1e27fa01efe5c5814ce832caf259df20262b?w=512&h=512', correctWord: 'making' } ];
+const game5_data = [ { type: 'memory_match', animal: "Cat", chore: "making the bed", image: "https://pfst.cf2.poecdn.net/base/image/0f0c8322f2b13acb357284fcba1f5b846f11b24ec3d90098112a29d6654277ee?w=512&h=512" }, { type: 'memory_match', animal: "Elephant", chore: "vacuuming the carpet", image: "https://pfst.cf2.poecdn.net/base/image/a5f5c73387f7a275c96fabae15a4645fbf42c7933d22ebae27b06f845ae8955d?w=512&h=512" }, { type: 'memory_match', animal: "Kangaroo", chore: "cleaning the windows", image: "https://pfst.cf2.poecdn.net/base/image/46b85baba984472002ae7f443a1755bb49b92da8a55264b25107606ef5bd2aef?w=512&h=512" }, { type: 'memory_match', animal: "Giraffe", chore: "ironing the clothes", image: "https://pfst.cf2.poecdn.net/base/image/a78b7c277bf5182589f090fba98aff2af4e1e661d1b9cc5e0ef0977d07dd8f20?w=512&h=512" }, { type: 'memory_match', animal: "Duck", chore: "cooking dinner", image: "https://pfst.cf2.poecdn.net/base/image/675a1369a08edf37386896348d9338afe12c342c686d9ac74cfcf80e067d71ad?w=512&h=512" }, { type: 'memory_match', animal: "Hedgehog", chore: "mowing the lawn", image: "https://pfst.cf2.poecdn.net/base/image/5893a68bf1b90897511dab14d5271c1157b77e3455e84039583a5a2008d4fdf0?w=512&h=768" } ];
+const game6_data = [ { type: 'fill_blanks', image: "https://pfst.cf2.poecdn.net/base/image/a5f5c73387f7a275c96fabae15a4645fbf42c7933d22ebae27b06f845ae8955d?w=512&h=512", sentence: "The elephant is __________ the carpet.", correct: "vacuuming", options: ["vacuuming", "cleaning", "washing", "sweeping"] }, { type: 'fill_blanks', image: "https://pfst.cf2.poecdn.net/base/image/46b85baba984472002ae7f443a1755bb49b92da8a55264b25107606ef5bd2aef?w=512&h=512", sentence: "The kangaroo is __________ the windows.", correct: "cleaning", options: ["cleaning", "washing", "drying", "polishing"] }, { type: 'fill_blanks', image: "https://pfst.cf2.poecdn.net/base/image/a78b7c277bf5182589f090fba98aff2af4e1e661d1b9cc5e0ef0977d07dd8f20?w=512&h=512", sentence: "The giraffe is __________ the clothes.", correct: "ironing", options: ["ironing", "folding", "washing", "hanging"] }, { type: 'fill_blanks', image: "https://pfst.cf2.poecdn.net/base/image/675a1369a08edf37386896348d9338afe12c342c686d9ac74cfcf80e067d71ad?w=512&h=512", sentence: "The duck is __________ dinner.", correct: "cooking", options: ["cooking", "preparing", "making", "eating"] }, { type: 'fill_blanks', image: "https://pfst.cf2.poecdn.net/base/image/a7d3f0de1692ea3508b53e573d9d1e27fa01efe5c5814ce832caf259df20262b?w=512&h=512", sentence: "The cat is __________ the bed.", correct: "making", options: ["making", "fixing", "cleaning", "preparing"] } ];
+const game7_data = game1_data.slice(0, 8).map(item => ({ type: 'visual_match', animal: item.animalName, chore: item.correctChore, image: item.imageBase64 }));
+const game8_data = game1_data.slice(7, 15).map(item => ({ type: 'visual_match', animal: item.animalName, chore: item.correctChore, image: item.imageBase64 }));
+const ebookData = game1_data;
+
+// ================== PROGRESS & STATE ==================
+const userProgress = { totalGames: 0, totalScore: 0, currentStreak: 0, bestStreak: 0, gameStats: { game1: { played: 0, bestScore: 0 }, game2: { played: 0, bestScore: 0 }, game3: { played: 0, bestScore: 0 }, game4: { played: 0, bestScore: 0 }, game5: { played: 0, bestScore: 0 }, game6: { played: 0, bestScore: 0 }, game7: { played: 0, bestScore: 0 }, game8: { played: 0, bestScore: 0 } } };
+let currentGameType = null, currentGameData = null, currentPageIndex = 0, score = 0, hasAnsweredCorrectly = false, shuffledGameData = [];
+let currentAnimalIndex = 0;
+let currentAudio = null;
+const selectedVoiceKey = 'child-female-british';
+
+// ================== DOM ELEMENTS ==================
+const homePage = document.getElementById('home-page');
+const gamePage = document.getElementById('game-page');
+const ebookPage = document.getElementById('ebook-page');
+const completionModal = document.getElementById('completion-modal');
+const nextButton = document.getElementById('next-button');
+const allGameLayouts = [ document.getElementById('game1-layout'), document.getElementById('game2-layout'), document.getElementById('game3-layout'), document.getElementById('game4-layout'), document.getElementById('game5-layout'), document.getElementById('game6-layout') ];
+
+// ================== UTILITY & CORE FUNCTIONS ==================
+function shuffleArray(array) { const newArray = [...array]; for (let i = newArray.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [newArray[i], newArray[j]] = [newArray[j], newArray[i]]; } return newArray; }
+function stopCurrentAudio() { if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; currentAudio = null; } }
+function playAudio(url) { stopCurrentAudio(); if (url) { currentAudio = new Audio(url); currentAudio.play().catch(e => console.error("Audio playback failed:", e)); } }
+function showPage(page) { [homePage, gamePage, ebookPage].forEach(p => p.classList.add('hidden')); page.classList.remove('hidden'); page.classList.add('flex'); }
+function loadProgress() { const saved = localStorage.getItem('animalChoresProgress'); if (saved) Object.assign(userProgress, JSON.parse(saved)); updateProgressDisplay(); }
+function saveProgress() { localStorage.setItem('animalChoresProgress', JSON.stringify(userProgress)); }
+function updateProgressDisplay() { document.getElementById('total-games').textContent = userProgress.totalGames; document.getElementById('total-score').textContent = userProgress.totalScore; document.getElementById('current-streak').textContent = userProgress.currentStreak; let mastery = 'Beginner'; if (userProgress.totalScore >= 100) mastery = 'Intermediate'; if (userProgress.totalScore >= 250) mastery = 'Advanced'; if (userProgress.totalScore >= 500) mastery = 'Expert'; document.getElementById('mastery-level').textContent = mastery; }
+function updateGameProgress() { const progress = ((currentPageIndex + 1) / shuffledGameData.length); document.getElementById('progress-text').textContent = `${currentPageIndex + 1}/${shuffledGameData.length}`; document.getElementById('game-score').textContent = score; const ring = document.getElementById('progress-ring'); const circumference = 2 * Math.PI * 36; ring.style.strokeDashoffset = circumference * (1 - progress); }
+function showCompletionModal() { document.getElementById('completion-message').textContent = `You've completed ${document.getElementById('game-title').textContent}!`; document.getElementById('final-score').textContent = `${score}/${shuffledGameData.length}`; userProgress.totalGames++; userProgress.totalScore += score; userProgress.currentStreak++; if (userProgress.currentStreak > userProgress.bestStreak) userProgress.bestStreak = userProgress.currentStreak; if (currentGameType && userProgress.gameStats[currentGameType]) { userProgress.gameStats[currentGameType].played++; if (score > userProgress.gameStats[currentGameType].bestScore) userProgress.gameStats[currentGameType].bestScore = score; } saveProgress(); completionModal.classList.remove('hidden'); }
+function startGame(type, data, title) { currentGameType = type; currentGameData = data; document.getElementById('game-title').textContent = title; showPage(gamePage); shuffledGameData = shuffleArray(currentGameData); currentPageIndex = 0; score = 0; hasAnsweredCorrectly = false; loadPage(0); }
+function loadPage(pageIndex) { hasAnsweredCorrectly = false; allGameLayouts.forEach(l => l.classList.add('hidden')); nextButton.disabled = true; const currentPage = shuffledGameData[pageIndex]; const layoutMap = { game1: loadGame1Page, game2: loadGame2Page, game3: loadGame3Page, game4: loadGame4Page, game5: setupMemoryGame, game6: loadGame6Page, game7: setupMemoryGame, game8: setupMemoryGame }; if (layoutMap[currentGameType]) layoutMap[currentGameType](currentPage); updateGameProgress(); }
+function handleNextButtonClick() { currentPageIndex++; if (currentPageIndex < shuffledGameData.length) loadPage(currentPageIndex); else showCompletionModal(); }
+function restartGame() { completionModal.classList.add('hidden'); startGame(currentGameType, currentGameData, document.getElementById('game-title').textContent); }
+
+// ================== GAME 1: MULTIPLE CHOICE ==================
+function loadGame1Page(pageData) { document.getElementById('game1-layout').classList.remove('hidden'); const animalImage = document.getElementById('animal-image'); animalImage.src = pageData.imageBase64; animalImage.alt = `${pageData.animalName} ${pageData.correctChore}`; document.getElementById('question-text-display').textContent = ''; document.getElementById('question-text-display').classList.add('hidden'); const shuffledOptions = shuffleArray([...pageData.options]); document.querySelectorAll('.chore-button').forEach((button, index) => { button.textContent = `It's ${shuffledOptions[index]}.`; button.dataset.chore = shuffledOptions[index]; button.className = 'chore-button bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 py-3 px-4 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm text-center font-medium transition-colors'; button.disabled = false; }); }
+function handleGame1ImageClick() { const currentPage = shuffledGameData[currentPageIndex]; const questionText = `What is the ${currentPage.animalName} doing?`; document.getElementById('question-text-display').textContent = questionText; document.getElementById('question-text-display').classList.remove('hidden'); playAudio(voices[selectedVoiceKey].questions[currentPage.animalName]); }
+function handleGame1ChoreButtonClick(event) { if (hasAnsweredCorrectly) return; const clickedButton = event.target; const currentPage = shuffledGameData[currentPageIndex]; if (clickedButton.dataset.chore === currentPage.correctChore) { score++; hasAnsweredCorrectly = true; clickedButton.classList.add('correct-answer'); document.querySelectorAll('.chore-button').forEach(b => b.disabled = true); nextButton.disabled = false; } else { clickedButton.classList.add('wrong-answer'); setTimeout(() => clickedButton.classList.remove('wrong-answer'), 1000); } updateGameProgress(); }
+
+// ================== GAME 2: LISTENING CHALLENGE ==================
+function loadGame2Page(pageData) { document.getElementById('game2-layout').classList.remove('hidden'); document.getElementById('correct-image').src = pageData.correctImageURL; document.getElementById('wrong-image').src = pageData.wrongImageURL; document.getElementById('listen-button').dataset.audioUrl = pageData.audioURL; document.querySelectorAll('.image-option div').forEach(div => div.className = 'relative pb-[75%] bg-gray-100 dark:bg-gray-800 rounded-lg shadow-md overflow-hidden border-2 border-transparent'); }
+function handleListenButtonClick() { playAudio(document.getElementById('listen-button').dataset.audioUrl); }
+function handleGame2ImageClick(event) { if (hasAnsweredCorrectly) return; const isCorrect = event.currentTarget.dataset.correct === 'true'; if (isCorrect) { score++; hasAnsweredCorrectly = true; event.currentTarget.querySelector('div').classList.add('correct-image'); nextButton.disabled = false; } else { event.currentTarget.querySelector('div').classList.add('wrong-answer'); setTimeout(() => event.currentTarget.querySelector('div').classList.remove('wrong-image'), 1000); } updateGameProgress(); }
+
+// ================== GAME 3: BUILD THE SENTENCE ==================
+let game3State = { currentAnswer: [], letterButtons: [] };
+function loadGame3Page(pageData) { document.getElementById('game3-layout').classList.remove('hidden'); document.getElementById('game3-animal-image').src = pageData.imageBase64; const sentenceDisplay = document.getElementById('sentence-display'); sentenceDisplay.innerHTML = `<span>${pageData.sentence_start}</span>`; const answerLength = pageData.correct_answer.length; game3State.currentAnswer = new Array(answerLength).fill(null); for (let i = 0; i < answerLength; i++) { const box = document.createElement('div'); box.className = 'letter-box w-8 h-8 md:w-10 md:h-10 border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 rounded flex items-center justify-center text-lg font-bold'; box.dataset.index = i; sentenceDisplay.appendChild(box); } sentenceDisplay.innerHTML += `<span>${pageData.sentence_end}</span>`; const letterBank = document.getElementById('letter-bank'); letterBank.innerHTML = ''; game3State.letterButtons = []; const allLetters = shuffleArray([...pageData.correct_answer.split(''), ...pageData.distractor_letters]); allLetters.forEach((letter, index) => { const btn = document.createElement('button'); btn.textContent = letter === ' ' ? '␣' : letter; btn.className = 'letter-btn w-10 h-10 md:w-12 md:h-12 bg-blue-100 dark:bg-blue-900 hover:bg-blue-200 dark:hover:bg-blue-800 border-2 border-blue-300 dark:border-blue-700 rounded-lg font-bold text-lg transition-colors'; btn.dataset.letter = letter; btn.addEventListener('click', () => handleLetterBankClick(btn)); letterBank.appendChild(btn); game3State.letterButtons.push(btn); }); }
+function handleLetterBankClick(btn) { if (hasAnsweredCorrectly) return; const emptyIndex = game3State.currentAnswer.findIndex(l => l === null); if (emptyIndex !== -1) { game3State.currentAnswer[emptyIndex] = { letter: btn.dataset.letter, button: btn }; btn.disabled = true; btn.classList.add('opacity-30'); updateGame3Sentence(); if (!game3State.currentAnswer.includes(null)) checkGame3Answer(); } }
+function updateGame3Sentence() { document.querySelectorAll('.letter-box').forEach((box, i) => { const entry = game3State.currentAnswer[i]; box.textContent = entry ? (entry.letter === ' ' ? '␣' : entry.letter) : ''; box.onclick = () => { if (entry) { entry.button.disabled = false; entry.button.classList.remove('opacity-30'); game3State.currentAnswer[i] = null; updateGame3Sentence(); } }; }); }
+function checkGame3Answer() { const userAnswer = game3State.currentAnswer.map(e => e.letter).join(''); const correctAnswer = shuffledGameData[currentPageIndex].correct_answer; const letterBoxes = document.querySelectorAll('.letter-box'); if (userAnswer === correctAnswer) { score++; hasAnsweredCorrectly = true; letterBoxes.forEach(box => box.classList.add('bg-green-300', 'border-green-500')); nextButton.disabled = false; } else { letterBoxes.forEach(box => box.classList.add('bg-red-300', 'border-red-500')); setTimeout(() => { letterBoxes.forEach(box => box.classList.remove('bg-red-300', 'border-red-500')); game3State.currentAnswer.forEach(entry => { if (entry) { entry.button.disabled = false; entry.button.classList.remove('opacity-30'); } }); game3State.currentAnswer.fill(null); updateGame3Sentence(); }, 1500); } updateGameProgress(); }
+
+// ================== GAME 4: WORD SCRAMBLE ==================
+function loadGame4Page(pageData) { document.getElementById('game4-layout').classList.remove('hidden'); document.getElementById('game4-image').src = pageData.image; document.getElementById('scrambled-word').textContent = shuffleArray(pageData.correctWord.split('')).join(''); const input = document.getElementById('word-scramble-input'); input.value = ''; input.disabled = false; input.classList.remove('correct-answer', 'wrong-answer'); document.getElementById('check-scramble-btn').disabled = false; }
+function checkGame4Answer() { const input = document.getElementById('word-scramble-input'); const answer = input.value.trim().toLowerCase(); const correct = shuffledGameData[currentPageIndex].correctWord; if (answer === correct) { score++; hasAnsweredCorrectly = true; input.classList.add('correct-answer'); input.disabled = true; document.getElementById('check-scramble-btn').disabled = true; nextButton.disabled = false; } else { input.classList.add('wrong-answer'); setTimeout(() => input.classList.remove('wrong-answer'), 1000); } updateGameProgress(); }
+
+// ================== GAME 5, 7, 8: MEMORY MATCH ==================
+let game5State = { flippedCards: [], matchedPairs: 0, moves: 0, lockBoard: false };
+function setupMemoryGame() { 
+    document.getElementById('game5-layout').classList.remove('hidden'); 
+    const memoryBoard = document.getElementById('memory-board'); 
+    memoryBoard.innerHTML = ''; 
+    document.getElementById('memory-moves').textContent = 'Moves: 0'; 
+    game5State = { flippedCards: [], matchedPairs: 0, moves: 0, lockBoard: false }; 
+    
+    // Prepare card items based on game type
+    let items = [];
+    if (currentGameType === 'game5') {
+        // Original: Picture + Text
+        items = shuffleArray([...currentGameData, ...currentGameData.map(d => ({...d, isChore: true}))]);
+    } else {
+        // New Games 7 & 8: Picture + Picture
+        items = shuffleArray([...currentGameData, ...currentGameData]);
+    }
+    
+    items.forEach((item, index) => { 
+        const card = document.createElement('div'); 
+        card.className = 'memory-card relative cursor-pointer h-24 md:h-32'; 
+        card.dataset.matchId = item.animal; 
+        card.dataset.chore = item.chore; // Store chore for audio
+        card.innerHTML = `<div class="card-inner w-full h-full relative text-center transition-transform duration-500"> 
+            <div class="card-face card-back absolute w-full h-full bg-primary rounded-lg flex items-center justify-center"> 
+                <i class="fas ${item.isChore ? 'fa-question' : 'fa-paw'} text-white text-3xl"></i> 
+            </div> 
+            <div class="card-face card-front absolute w-full h-full bg-white dark:bg-gray-700 rounded-lg flex items-center justify-center p-2"> 
+                ${item.isChore ? `<span class="font-semibold text-sm">${item.chore}</span>` : `<img src="${item.image}" class="max-h-full max-w-full object-contain">`} 
+            </div> 
+        </div>`; 
+        card.addEventListener('click', () => handleMemoryCardClick(card)); 
+        memoryBoard.appendChild(card); 
+    }); 
+}
+
+function handleMemoryCardClick(card) { 
+    if (game5State.lockBoard || card.classList.contains('flipped') || card.classList.contains('matched') || game5State.flippedCards.length >= 2) return; 
+    
+    // Play audio when flipped
+    const choreName = card.dataset.chore;
+    if (choreName && voices[selectedVoiceKey].answers[choreName]) {
+        playAudio(voices[selectedVoiceKey].answers[choreName]);
+    }
+
+    card.classList.add('flipped'); 
+    game5State.flippedCards.push(card); 
+    
+    if (game5State.flippedCards.length === 2) { 
+        game5State.moves++; 
+        document.getElementById('memory-moves').textContent = `Moves: ${game5State.moves}`; 
+        game5State.lockBoard = true; 
+        const [c1, c2] = game5State.flippedCards; 
+        if (c1.dataset.matchId === c2.dataset.matchId) { 
+            setTimeout(() => { 
+                c1.classList.add('matched'); 
+                c2.classList.add('matched'); 
+                game5State.matchedPairs++; 
+                if (game5State.matchedPairs === currentGameData.length) { 
+                    score = currentGameData.length; 
+                    hasAnsweredCorrectly = true; 
+                    nextButton.disabled = false; 
+                    updateGameProgress(); 
+                } 
+                game5State.flippedCards = []; 
+                game5State.lockBoard = false; 
+            }, 800); 
+        } else { 
+            setTimeout(() => { 
+                c1.classList.remove('flipped'); 
+                c2.classList.remove('flipped'); 
+                game5State.flippedCards = []; 
+                game5State.lockBoard = false; 
+            }, 1200); 
+        } 
+    } 
+}
+
+// ================== GAME 6: FILL IN THE BLANKS ==================
+function loadGame6Page(pageData) { document.getElementById('game6-layout').classList.remove('hidden'); document.getElementById('game6-image').src = pageData.image; document.getElementById('fill-sentence').innerHTML = pageData.sentence.replace('__________', '<span class="blank-word bg-yellow-200 dark:bg-yellow-800 px-2 py-1 rounded mx-1">__________</span>'); const optionsContainer = document.getElementById('word-options'); optionsContainer.innerHTML = ''; shuffleArray(pageData.options).forEach(option => { const button = document.createElement('button'); button.className = 'word-option bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 border-2 border-gray-200 dark:border-gray-600 py-2 px-4 rounded-lg font-medium transition-colors'; button.textContent = option; button.onclick = () => checkFillAnswer(button, pageData.correct); optionsContainer.appendChild(button); }); }
+function checkFillAnswer(button, correct) { if (hasAnsweredCorrectly) return; document.querySelectorAll('.word-option').forEach(b => b.disabled = true); const blank = document.querySelector('.blank-word'); if (button.textContent === correct) { score++; hasAnsweredCorrectly = true; button.classList.add('correct-answer'); blank.textContent = correct; blank.className = 'blank-word bg-green-200 dark:bg-green-800 text-green-800 dark:text-green-200 px-2 py-1 rounded mx-1'; nextButton.disabled = false; } else { button.classList.add('wrong-answer'); blank.textContent = button.textContent; blank.className = 'blank-word bg-red-200 dark:bg-red-800 text-red-800 dark:text-red-200 px-2 py-1 rounded mx-1'; setTimeout(() => { const correctBtn = Array.from(document.querySelectorAll('.word-option')).find(b => b.textContent === correct); correctBtn.classList.add('correct-answer'); blank.textContent = correct; blank.className = 'blank-word bg-green-200 dark:bg-green-800 text-green-800 dark:text-green-200 px-2 py-1 rounded mx-1'; hasAnsweredCorrectly = true; nextButton.disabled = false; }, 1500); } updateGameProgress(); }
+
+// ================== EBOOK FUNCTIONS ==================
+function startEbook() { currentAnimalIndex = 0; showPage(ebookPage); loadAnimalPage(0); }
+function loadAnimalPage(index) { const animal = ebookData[index]; document.getElementById('story-animal-image').src = animal.imageBase64; document.getElementById('story-animal-name').textContent = `The ${animal.animalName}`; document.getElementById('story-text').textContent = `The ${animal.animalName.toLowerCase()} is ${animal.correctChore}.`; document.getElementById('animal-progress').textContent = `${index + 1} of ${ebookData.length}`; document.getElementById('ebook-progress-bar').style.width = `${((index + 1) / ebookData.length) * 100}%`; document.getElementById('prev-animal-btn').disabled = index === 0; document.getElementById('next-animal-btn').disabled = index === ebookData.length - 1; setTimeout(playStoryAudio, 500); }
+function playStoryAudio() { playAudio(voices[selectedVoiceKey].ebook_narration[ebookData[currentAnimalIndex].animalName]); }
+
+// ================== EVENT LISTENERS ==================
+document.addEventListener('DOMContentLoaded', () => {
+    loadProgress();
+    document.getElementById('theme-toggle').addEventListener('click', () => { document.documentElement.classList.toggle('dark'); const icon = document.querySelector('#theme-toggle i'); icon.classList.toggle('fa-moon'); icon.classList.toggle('fa-sun'); });
+    document.getElementById('stats-btn').addEventListener('click', () => { document.getElementById('stats-total-games').textContent = userProgress.totalGames; document.getElementById('stats-total-score').textContent = userProgress.totalScore; document.getElementById('stats-modal').classList.remove('hidden'); });
+    document.getElementById('close-stats').addEventListener('click', () => document.getElementById('stats-modal').classList.add('hidden'));
+    document.getElementById('start-game1-btn').addEventListener('click', () => startGame('game1', game1_data, 'Game 1: What is it doing?'));
+    document.getElementById('start-game2-btn').addEventListener('click', () => startGame('game2', game2_data, 'Game 2: Listening Challenge'));
+    document.getElementById('start-game3-btn').addEventListener('click', () => startGame('game3', game3_data, 'Game 3: Build the Sentence'));
+    document.getElementById('start-game4-btn').addEventListener('click', () => startGame('game4', game4_data, 'Game 4: Word Scramble'));
+    document.getElementById('start-game5-btn').addEventListener('click', () => startGame('game5', game5_data, 'Game 5: Memory Match'));
+    document.getElementById('start-game6-btn').addEventListener('click', () => startGame('game6', game6_data, 'Game 6: Fill in the Blanks'));
+    document.getElementById('start-game7-btn').addEventListener('click', () => startGame('game7', game7_data, 'Game 7: Visual Memory 1'));
+    document.getElementById('start-game8-btn').addEventListener('click', () => startGame('game8', game8_data, 'Game 8: Visual Memory 2'));
+    document.getElementById('start-ebook-btn').addEventListener('click', startEbook);
+    document.getElementById('back-home-btn').addEventListener('click', () => showPage(homePage));
+    document.getElementById('next-button').addEventListener('click', handleNextButtonClick);
+    document.getElementById('restart-button').addEventListener('click', restartGame);
+    document.getElementById('home-button').addEventListener('click', () => { completionModal.classList.add('hidden'); showPage(homePage); });
+    document.getElementById('animal-image').addEventListener('click', handleGame1ImageClick);
+    document.querySelectorAll('.chore-button').forEach(b => b.addEventListener('click', handleGame1ChoreButtonClick));
+    document.getElementById('listen-button').addEventListener('click', handleListenButtonClick);
+    document.querySelectorAll('.image-option').forEach(o => o.addEventListener('click', handleGame2ImageClick));
+    document.getElementById('check-scramble-btn').addEventListener('click', checkGame4Answer);
+    document.getElementById('prev-animal-btn').addEventListener('click', () => loadAnimalPage(--currentAnimalIndex));
+    document.getElementById('next-animal-btn').addEventListener('click', () => loadAnimalPage(++currentAnimalIndex));
+    document.getElementById('ebook-back-home-btn').addEventListener('click', () => showPage(homePage));
+    document.getElementById('story-animal-image').addEventListener('click', playStoryAudio);
+    document.getElementById('story-audio-btn').addEventListener('click', playStoryAudio);
+    
+    // Auto-detect dark mode
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches && !document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.add('dark');
+        const icon = document.querySelector('#theme-toggle i'); icon.classList.remove('fa-moon'); icon.classList.add('fa-sun');
+    }
+});
+</script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

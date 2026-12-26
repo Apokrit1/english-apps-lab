@@ -1,0 +1,23 @@
+/* Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com
+ * License: https://fontawesome.com/license/free (Icons CC BY 4.0; Fonts SIL OFL 1.1; Code MIT)
+ * Copyright 2023 Fonticons, Inc. Minimal rules preserved for the original app icons. */
+@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:block;src:url("./fa-solid-900.woff2") format("woff2")}
+.fas{font-family:"Font Awesome 6 Free";font-weight:900;font-style:normal;font-variant:normal;line-height:1;text-rendering:auto;display:inline-block;-webkit-font-smoothing:antialiased}
+.fa-moon:before{content:"\f186"}
+.fa-chart-bar:before{content:"\f080"}
+.fa-fire:before{content:"\f06d"}
+.fa-gamepad:before{content:"\f11b"}
+.fa-book-open:before{content:"\f518"}
+.fa-bullseye:before{content:"\f140"}
+.fa-headphones:before{content:"\f025"}
+.fa-pencil-alt:before{content:"\f303"}
+.fa-random:before{content:"\f074"}
+.fa-puzzle-piece:before{content:"\f12e"}
+.fa-images:before{content:"\f302"}
+.fa-edit:before{content:"\f044"}
+.fa-print:before{content:"\f02f"}
+.fa-star:before{content:"\f005"}
+.fa-redo-alt:before{content:"\f2f9"}
+.fa-question:before{content:"\3f"}
+.fa-paw:before{content:"\f1b0"}
+.fa-sun:before{content:"\f185"}
