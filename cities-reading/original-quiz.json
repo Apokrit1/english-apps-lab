@@ -1,0 +1,127 @@
+{
+  "title": "Reading Comprehension: Life in the City",
+  "source": "https://gemini.google.com/share/d22b56903316",
+  "note": "All 10 questions, four options per question, hints, correct keys and exact correct-answer explanations were recovered via the original UI. Test completed 5/10 correct and 5 incorrect. Native quiz's questions refer to an external passage not present in the shared quiz; do not invent or attach a new reading passage. Use note to learners to read the teacher's original passage first. Frontend needs static replacement; not original source migration. Wrong-choice-specific feedback was not completely recovered.",
+  "items": [
+    {
+      "q": "According to the text, what is the main difference between a city and a town or village?",
+      "options": [
+        "Cities are the only places where people can find jobs.",
+        "Cities are much larger and more important.",
+        "Only cities have public transportation systems.",
+        "Cities have more parks and art exhibitions."
+      ],
+      "key": 1,
+      "hint": "Look at the very first paragraph for how the text compares different types of settlements.",
+      "explanation": "The text explicitly states that cities are much larger and hold more importance than smaller settlements."
+    },
+    {
+      "q": "What proportion of the world's population currently lives in cities?",
+      "options": [
+        "About fifty percent",
+        "Approximately one-quarter",
+        "Less than ten percent",
+        "Nearly all of the population"
+      ],
+      "key": 0,
+      "hint": "The text mentions a specific fraction related to 'half' of the global population.",
+      "explanation": "The text states that about half of the world's population lives in cities today."
+    },
+    {
+      "q": "Which of these is NOT mentioned as a leisure activity available in cities?",
+      "options": [
+        "Visiting art exhibitions",
+        "Listening to music at concerts",
+        "Eating at expensive restaurants",
+        "Going hiking in the mountains"
+      ],
+      "key": 3,
+      "hint": "Re-read the list of free-time activities in the first paragraph to see which one is missing.",
+      "explanation": "While common in some areas, the text specifically lists urban activities like museums, parks, and restaurants instead."
+    },
+    {
+      "q": "What is often described as the fastest way to travel within a crowded city?",
+      "options": [
+        "Walking or riding a bike",
+        "Taking the bus",
+        "Taking a taxi",
+        "Using the subway system"
+      ],
+      "key": 0,
+      "hint": "Check the section discussing how people choose to move through 'crowded' areas.",
+      "explanation": "The passage notes that these methods are often the quickest way to move through dense traffic."
+    },
+    {
+      "q": "Based on the text, what defines a 'resident'?",
+      "options": [
+        "A person who works in a factory",
+        "A tourist visiting for a short time",
+        "A driver during rush hour",
+        "Someone who lives in the city"
+      ],
+      "key": 3,
+      "hint": "Think about the root word 'reside,' which means to live in a specific place.",
+      "explanation": "This matches the definition provided in the vocabulary section of the text."
+    },
+    {
+      "q": "What is a major housing problem mentioned in the text?",
+      "options": [
+        "Houses are too modern and expensive.",
+        "Lack of electricity and running water",
+        "Too many public parks near homes",
+        "Houses being too far from department stores"
+      ],
+      "key": 1,
+      "hint": "Focus on the paragraph that discusses the 'same problems' faced by modern cities worldwide.",
+      "explanation": "The text highlights that many people live in homes that lack these essential utilities."
+    },
+    {
+      "q": "Where does most city rubbish eventually go if it isn't burned?",
+      "options": [
+        "Into landfills",
+        "To large department stores",
+        "Into the city rivers",
+        "Recycling centers"
+      ],
+      "key": 0,
+      "hint": "Look for the vocabulary term that describes a place where waste is buried.",
+      "explanation": "The text defines a landfill as a place where waste is buried under the ground."
+    },
+    {
+      "q": "Why do people often fail to get to work on time in cities?",
+      "options": [
+        "Because subways only travel underground.",
+        "Due to daily traffic jams",
+        "Because they wake up too late.",
+        "Because they spend too much time in museums."
+      ],
+      "key": 1,
+      "hint": "Consider what happens to the roads during the 'rush hour' mentioned in the text.",
+      "explanation": "The passage states that traffic jams make it impossible for people to arrive at work on schedule."
+    },
+    {
+      "q": "What does 'rush hour' specifically refer to?",
+      "options": [
+        "A time when everyone goes to expensive restaurants.",
+        "The fastest time a bike can travel.",
+        "An hour dedicated to cleaning the city air.",
+        "The time when people travel to and from work."
+      ],
+      "key": 3,
+      "hint": "The term describes the morning and evening periods when the streets are busiest.",
+      "explanation": "This matches the definition of the busy travel times during the morning and evening."
+    },
+    {
+      "q": "According to the final paragraph, how will cities need to change in the future?",
+      "options": [
+        "They must become greener and use new forms of energy.",
+        "They should move all people back to villages.",
+        "Traffic should stay exactly the same.",
+        "They will need to build more department stores."
+      ],
+      "key": 0,
+      "hint": "Check the very last few sentences of the passage for the author's vision of the future.",
+      "explanation": "The text explicitly states that cities will have to adopt greener practices and new energy sources."
+    }
+  ]
+}
