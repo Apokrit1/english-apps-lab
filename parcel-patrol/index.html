@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Parcel Patrol • Willow Town</title>
+<style>
+*{box-sizing:border-box}body{background:#fffaee;color:#153e41;font:clamp(16px,1.4vw,24px)/1.3 system-ui,sans-serif;margin:0}main{width:min(97%,151vh,1650px);margin:auto;padding:1vh 0}header,section,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}h1{font-size:1.55em;letter-spacing:-.05em;margin:0}h1 span{color:#bb4826}button{font:inherit;font-weight:700;color:inherit;cursor:pointer;background:white;border:1px solid #9db8b1;border-radius:12px;padding:.48em .8em;min-height:44px;touch-action:manipulation}button:hover{background:#e2f2ef}button:focus-visible,summary:focus-visible{outline:4px solid #c3491c}button[aria-pressed=true],#next{background:#164c4c;color:white;border-color:#164c4c}section{margin:1vh 0;background:#163f42;color:white;padding:.75em 1em;border-radius:16px;flex-wrap:nowrap}#count{flex:none;color:#ffda82;font-weight:800;border-right:1px solid #72938e;padding-right:1em}#clue{font-size:1.25em;font-weight:650}#clue b{color:#ffe091}#map{display:block;width:100%;border-radius:18px;background:#a9d887}svg text{font-family:system-ui,sans-serif;font-weight:750;pointer-events:none}.shop{cursor:pointer;outline:none}.hit{fill:transparent;stroke-width:5}.shop:hover .hit,.shop:focus-visible .hit{stroke:#173f52;stroke-dasharray:10 5}.shop.wrong .hit{stroke:#b83224}.shop.right .hit{stroke:#00623f;fill:#fff5a428}.shop.help .hit{stroke:#2959ac;stroke-dasharray:7 4}footer{margin-top:1vh;min-height:48px}#msg{flex:1;font-weight:650}#msg.bad{color:#a53420}details{font-size:.87em;margin:8px 0}summary{cursor:pointer;width:fit-content}#end{text-align:center;background:#e4f1d8;border-radius:16px;padding:24px}#end h2{margin:0} [hidden]{display:none!important}
+@media(max-width:750px){main{width:98%}header{gap:4px}nav{gap:4px}button{font-size:14px;padding:.4em .6em}#clue{font-size:1.04em}section{padding:.65em}#count{padding-right:.5em}h1{font-size:1.3em}footer{font-size:15px}#frame{overflow:auto}#map{min-width:730px}#small{display:block!important;font-size:13px;margin:4px 0}}
+</style>
+<main><header><h1>Parcel <span>Patrol</span></h1><nav><button id="a1">A1 · Places</button><button id="a2">A2 · Street clues</button><button id="reset">Restart</button></nav></header>
+<section aria-live="polite"><div id="count"></div><div id="clue"></div></section>
+<div id="small" style="display:none">Swipe to see the whole town or turn your screen sideways.</div>
+<div id="frame"><svg id="map" viewBox="0 0 1200 560" aria-label="Willow Town street map" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<footer><div role="status" id="msg"></div><button id="hint">Hint</button><button id="next" hidden>Next parcel →</button></footer>
+<div id="end" hidden><h2>All eight parcels delivered!</h2><p id="result"></p><button id="again">Play again</button></div>
+<details><summary>How to play · Οδηγίες</summary><p>Read the delivery note. Select a place on the map by tapping it or using Tab and Enter. Look across High Street for “opposite”. Neighbours share a pavement. A blue outline marks a landmark when you ask for a hint.</p><p lang="el">Διάβασε το σημείωμα και πάτησε στο μέρος όπου πρέπει να παραδώσεις το δέμα. Για βοήθεια πάτησε Hint. Το μπλε περίγραμμα δείχνει ένα σημείο αναφοράς. Δίπλα = next to, ανάμεσα = between, απέναντι = opposite, στη γωνία = on the corner.</p></details></main>
+<script>
+const $=id=>document.getElementById(id), places=['Bank','Park','School','Bakery','Café','Library','Cinema','Florist','Museum','Hospital','Toy shop','Post office'], X=[158,326,494,706,874,1042], ink='#183f47',white='#fff9e6';
+const r=(x,y,w,h,f,a=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+a+'" fill="'+f+'"/>',c=(x,y,z,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+z+'" fill="'+f+'"/>',p=(d,f)=>'<path d="'+d+'" fill="'+f+'"/>',g=(x,y,s,t='')=>'<g transform="translate('+x+' '+y+') '+t+'">'+s+'</g>',txt=(x,y,s,z=21,f=ink)=>'<text x="'+x+'" y="'+y+'" font-size="'+z+'" text-anchor="middle" fill="'+f+'">'+s+'</text>',rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+function tree(x,y,k=1){return g(x,y,c(5,0,15,'#648f5570')+r(-3,-8,6,17,'#825238')+c(0,-11,15,'#327e51')+c(-4,-16,12,'#58a953')+c(-7,-20,6,'#93c956'),'scale('+k+')')}
+let art=r(0,0,1200,560,'#99cb78');
+for(let x of [88,636])for(let y of [-12,322]){
+art+=r(x,y,476,250,'#f7e7c7',20)+r(x+6,y+6,464,238,'#bada8a',16);
+for(let i=0;i<15;i++)art+=tree(x+15+i*31,y+(y<0?34:221),.7+(i%3)*.17)
+}
+const asphalt='#536b76';
+for(let x of [48,600,1152])art+=r(x-32,0,64,560,asphalt)+rep(22,i=>r(x-1,25*i,2,12,'#e1e4ce'));
+art+=r(0,246,1200,68,asphalt)+rep(48,i=>r(25*i,279,13,2,'#eee8cd'));
+for(let x of [48,600,1152]){
+art+=r(x-32,246,64,68,asphalt);
+for(let y of [216,328])art+=rep(7,i=>r(x-25+8*i,y,4,16,'#fffae5'));
+for(let y of [112,421])art+=g(x,y,r(-78,-16,156,32,'#354f5c',8)+txt(0,7,x===48?'Oak Road':x===600?'King Street':'River Road',20,'white'),'rotate(-90)')
+}
+for(let x of [326,874])art+=r(x-90,264,180,32,'#354f5c',8)+txt(x,288,'High Street',22,'white');
+function house(i){
+let wall=['#f1cf87','','#ec9862','#eaa060','#88c9bb','#b6a2d9','#d96350','#f4bd9b','#acbdd2','#f8f2dc','#f8cb58','#d8654e'][i],roof=['#438782','','#bf4f36','#994935','#237b72','#6d598c','#773d4b','#488857','#4b6786','#4598ac','#368da2','#96384a'][i];
+let s=r(-62,20,133,109,'#5d735447',9);
+if(i===1)return r(-68,5,136,120,'#78bb62',22)+p('M-65 90Q-15 58 13 68T65 39L65 56Q28 93 9 83T-65 107Z','#fbe1aa')+tree(-43,47,1.45)+tree(35,38,1.3)+tree(54,91,.76)+c(0,70,26,'#eee7c5')+c(0,70,21,'#50b5ca')+c(0,67,13,'#98e2e4')+c(0,65,6,white)+r(-37,102,34,8,'#9b5737',2)+r(-37,98,34,3,'#793d21')+rep(6,j=>c(8+j*6,110-j%2*4,3,j%2?'#fff':'#ff7163'));
+s+=r(-62,32,124,89,wall,3)+r(-62,111,124,10,roof)+r(-13,82,26,39,ink,2)+r(-9,86,18,21,'#8dcad1')+c(8,112,2,white);
+for(let x of [-43,43])s+=r(x-13,70,26,33,white,2)+r(x-10,73,20,26,'#498195')+r(x-8,75,16,9,'#a5e0e2')+r(x-1,73,2,27,white)+r(x-15,101,30,4,roof);
+if(i===0||i===8){
+s+=rep(4,j=>g(-53+j*35,0,r(-5,56,10,60,white)+r(-8,55,16,6,'#eddbb6')+r(-8,112,16,6,'#eddbb6')))+p('M-72 50L0 4L72 50V57H-72Z',roof)+p('M-56 46L0 12L56 46Z',white)+c(0,33,11,roof)+r(-68,118,136,6,white)
+}else if(i===2||i===5){
+s+=p('M-70 47L-50 13H50L70 47Z',roof)+r(-70,44,140,6,'#773d3b')+r(-18,20,36,47,wall)+p('M-25 23L0 0L25 23Z',roof)+c(0,42,14,ink)+c(0,42,11,white)+p('M-1 34H1V42L8 45L7 47L-1 43Z',ink);
+if(i===2)s+=r(36,-1,3,22,ink)+p('M39 0H63L57 6L63 12H39Z','#ffdf68')
+}else{
+s+=r(-66,22,132,34,roof,5)+r(-67,20,134,6,white,2);
+if(i===9)s+=r(-21,4,42,55,white,4)+r(-15,25,30,10,'#d94a3d')+r(-5,15,10,30,'#d94a3d');
+else if(i===11)s+=r(-23,27,46,26,white,3)+p('M-23 27L0 44L23 27L0 39Z',roof)+r(30,105,14,19,'#174965',3);
+else if(i===6)s+=r(-68,30,136,35,'#ffd56b',6)+txt(0,55,'★ ★ ★',22,'#873240')+rep(9,j=>c(-56+j*14,34,2,white)+c(-56+j*14,61,2,white));
+else{s+=rep(9,j=>r(-67.5+j*15,49,15,20,j%2?white:roof,4))+txt(0,43,['','','','BREAD','COFFEE','','','FLOWERS','','','TOYS'][i],14,white)}
+}
+if(i===7)s+=rep(7,j=>c(-54+j*5,99-j%3*5,5,j%2?'#eb4c76':'#ffdc62'));
+if(i===10)s+=rep(3,j=>c(32+j*10,86-j%2*8,6,['#f48764','#ffdf68','#85d090'][j]));
+return s+tree(-66,119,.68)+tree(65,118,.77)
+}
+places.forEach((name,i)=>{const x=X[i%6],y=i<6?38:353;art+='<g class="shop" role="button" tabindex="0" aria-label="'+name+'" transform="translate('+x+' '+y+')">'+house(i)+r(-76,136,152,36,'#fffdf2',11)+txt(0,162,name,22)+'<rect class="hit" x="-77" y="-8" width="154" height="184" rx="15"/></g>'});
+$('map').innerHTML=art+'<g id="van" pointer-events="none">'+r(-29,-13,61,34,'#16374477',9)+r(-26,-15,51,30,'#ffba30',6)+r(8,-13,20,26,'#ff9234',5)+r(10,-11,7,22,ink,3)+r(-21,-11,25,22,'#ffdf84',3)+r(-10,-11,3,22,'#df832c')+r(-21,-2,25,4,'#df832c')+r(24,-11,4,6,white)+r(24,5,4,6,white)+'</g>';
+const shops=[...document.querySelectorAll('.shop')],low=i=>places[i].toLowerCase(),across=i=>(i+6)%12,road=i=>[0,6].includes(i)?'Oak Road':[5,11].includes(i)?'River Road':'King Street';
+let pool=[];
+for(let i=0;i<12;i++){
+let j=across(i),middle=i%3===1,n=middle?i-1:i%3===0?i+1:i-1;
+if(middle)pool.push([i,'between','<b>between</b> the '+low(i-1)+' and the '+low(i+1),[i-1,i+1]]);
+pool.push([i,'opposite','<b>opposite</b> the '+low(j),[j]]);
+if(middle)pool.push([i,'next','<b>next to</b> the '+low(n)+' on the same pavement',[n]]);
+else{
+pool.push([i,'next','<b>next to</b> the '+low(n)+', on its '+(i<n?'left':'right')+' as you look at the map',[n]]);
+pool.push([i,'corner','<b>on the corner of</b> High Street and '+road(i)+', <b>next to</b> the '+low(n),[n]]);
+pool.push([i,'double','<b>opposite</b> the place just to the '+(i<n?'left':'right')+' of the '+low(across(n))+' on the map',[across(n)]]);
+}}
+const hints={between:'Look for the place in the middle of the two blue landmarks.',next:'Look along the same pavement. Check the buildings beside the blue landmark.',opposite:'Look straight across High Street from the blue landmark.',corner:'Find the two streets. Which corner shares a pavement with the blue landmark?',double:'Find the neighbour of the blue landmark first. Then look across High Street.'};
+let firstVisit=true;let level,rounds,index,points,clean,locked,position,animation;
+function shuffle(list){let a=list.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function plan(mode){
+let kinds=mode===1?['between','next','opposite','next','between','opposite','next','opposite']:['corner','double','between','next','corner','double','opposite','corner'];
+function build(a){if(a.length===8)return a;for(let q of shuffle(pool.filter(q=>q[1]===kinds[a.length]&&!a.some(m=>m[0]===q[0])))){let out=build([...a,q]);if(out)return out}}
+return build([])}
+function van(x,y,angle){$('van').setAttribute('transform','translate('+x+' '+y+') rotate('+angle+')');position=[x,y]}
+function drive(i){
+const [x,y]=position,tx=X[i%6],ty=i<6?261:299,dx=tx-x,dist=Math.abs(dx),start=performance.now(),length=Math.abs(y-280)+dist+19;
+function frame(now){let d=Math.min(length,(now-start)*.78),a=Math.abs(y-280);if(d<a)van(x,y+Math.sign(280-y)*d,y>280?-90:90);else if(d<a+dist)van(x+Math.sign(dx)*(d-a),280,dx<0?180:0);else van(tx,ty,dx<0?180:0);if(d<length)animation=requestAnimationFrame(frame);else finish()}
+function finish(){van(tx,ty,dx<0?180:0);$('next').hidden=false;$('next').focus({preventScroll:true})}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();else animation=requestAnimationFrame(frame)}
+function start(mode){cancelAnimationFrame(animation);level=mode;rounds=plan(mode);if(firstVisit){while(rounds[0][0]!==1)rounds=plan(mode);firstVisit=false}index=points=0;$('a1').setAttribute('aria-pressed',mode===1);$('a2').setAttribute('aria-pressed',mode===2);$('end').hidden=true;$('frame').hidden=false;van(600,528,-90);show()}
+function show(){locked=false;clean=true;$('count').textContent=(index+1)+' / 8';$('clue').innerHTML='Deliver the parcel to the place '+rounds[index][2]+'.';$('msg').className='';$('msg').textContent='Select a place on the map.';$('next').hidden=true;$('hint').hidden=false;$('next').textContent=index===7?'Finish':'Next parcel →';shops.forEach(s=>s.setAttribute('class','shop'));$('frame').scrollLeft=0}
+function help(){if(locked)return;clean=false;let q=rounds[index];q[3].forEach(i=>shops[i].classList.add('help'));$('msg').className='';$('msg').textContent=hints[q[1]]}
+function answer(i){if(locked)return;let q=rounds[index];shops.forEach(s=>s.classList.remove('wrong'));if(i!==q[0]){clean=false;shops[i].classList.add('wrong');$('msg').className='bad';$('msg').textContent='Try again. '+(q[1]==='corner'?'Check both street names and the neighbour.':q[1]==='between'?'Find the middle place.':q[1]==='next'?'Check the same pavement and the side.':'Look across High Street.');return}
+locked=true;if(clean)points++;$('msg').className='';$('msg').textContent='Correct! The parcel goes to the '+low(i)+'.';shops[i].classList.add('right');$('hint').hidden=true;drive(i)}
+shops.forEach((s,i)=>{s.onclick=()=>answer(i);s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();answer(i)}}});
+$('next').onclick=()=>{if(!locked||$('next').hidden)return;if(++index<8){show();shops[0].focus({preventScroll:true});return}$('frame').hidden=true;$('end').hidden=false;$('msg').textContent='';$('next').hidden=true;$('clue').textContent='Delivery round complete!';$('result').textContent=points+' out of 8 on your first try without a hint.';$('again').focus()};
+$('hint').onclick=help;$('a1').onclick=()=>start(1);$('a2').onclick=()=>start(2);$('reset').onclick=$('again').onclick=()=>start(level);start(1);
+</script></html>

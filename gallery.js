@@ -6,7 +6,9 @@ apps.push(...[["Prepositions of Time",4,"Δεκαπέντε ερωτήσεις �
 apps.push(...[["Numbers 1–10 Recognition",6,"Άκου τους αριθμούς 1–10 και διάλεξε τη σωστή αγγλική λέξη.","https://apokrit1.github.io/english-apps-lab/number-recognition/"],["Math Whiz",3,"Λύσε μια αριθμητική πράξη και σχημάτισε την αγγλική λέξη του αποτελέσματος.","https://apokrit1.github.io/english-apps-lab/math-whiz/"],["Mascot Coloring Fun",6,"Χρωμάτισε τις μασκότ Mary και Terry, άλλαξε χρώματα ή εκτύπωσε τη ζωγραφιά.","https://apokrit1.github.io/english-apps-lab/mascot-coloring/"],["World Flag Quiz",3,"Αναγνώρισε σημαίες 81 χωρών, επίλεξε ήπειρο και άκουσε την αγγλική ονομασία.","https://apokrit1.github.io/english-apps-lab/world-flag-quiz/"]]);
 apps.push(["Our Multicultural Class · ΣΤ΄ Unit 1",2,"Διάβασε και άκουσε τις ιστορίες για Ουκρανία, Αλβανία και Γεωργία και συμπλήρωσε τους πίνακες.","https://apokrit1.github.io/english-apps-lab/grade-6-unit-1-blogger/"]);
 apps.push(["Market Basket",5,"Διάβασε οκτώ λίστες για ψώνια και διάλεξε τα σωστά τρόφιμα. A1: a/an, A2: a/an/some.","https://apokrit1.github.io/english-apps-lab/market-basket/"]);
+apps.push(["Parcel Patrol · Willow Town",4,"Διάβασε στοιχεία τοποθεσίας και παράδωσε δέματα στον χάρτη της πόλης. A1–A2: next to, between, opposite, on the corner.","https://apokrit1.github.io/english-apps-lab/parcel-patrol/"]);
 const english = {
+  "https://apokrit1.github.io/english-apps-lab/parcel-patrol/": ["Parcel Patrol · Willow Town","Read location clues and deliver parcels on a town map. A1–A2: next to, between, opposite and on the corner."],
   "https://apokrit1.github.io/english-apps-lab/market-basket/": ["Market Basket","Read eight shopping lists and choose the matching food items. A1: a/an; A2: a/an/some."],
   "https://apokrit1.github.io/english-apps-lab/grade-6-unit-1-blogger/": ["Our Multicultural Class · Grade 6 Unit 1","Read and listen to reports about Ukraine, Albania and Georgia, then complete the geography tables."],
 
