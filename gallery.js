@@ -7,7 +7,9 @@ apps.push(...[["Numbers 1–10 Recognition",6,"Άκου τους αριθμού�
 apps.push(["Our Multicultural Class · ΣΤ΄ Unit 1",2,"Διάβασε και άκουσε τις ιστορίες για Ουκρανία, Αλβανία και Γεωργία και συμπλήρωσε τους πίνακες.","https://apokrit1.github.io/english-apps-lab/grade-6-unit-1-blogger/"]);
 apps.push(["Market Basket",5,"Μάθε 12 τρόφιμα με εικονογραφημένες κάρτες και ήχο. Διάβασε τις λίστες και διάλεξε προϊόντα χωρίς γραπτές ετικέτες. A1–A2: a/an/some.","https://apokrit1.github.io/english-apps-lab/market-basket/"]);
 apps.push(["Parcel Patrol · Willow Town",4,"Διάβασε στοιχεία τοποθεσίας και παράδωσε δέματα στον χάρτη της πόλης. A1–A2: next to, between, opposite, on the corner.","https://apokrit1.github.io/english-apps-lab/parcel-patrol/"]);
+apps.push(["Lost Property Office",5,"Άκου περιγραφές χαμένων αντικειμένων και αναγνώρισε χρώμα και σχέδιο. 16 αντικείμενα, 32 ηχογραφημένα μηνύματα, A1–A2.","https://apokrit1.github.io/english-apps-lab/lost-property/"]);
 const english = {
+  "https://apokrit1.github.io/english-apps-lab/lost-property/": ["Lost Property Office","Listen to lost-property messages and match both the colour and the mark. 16 objects, 32 recorded messages, A1–A2."],
   "https://apokrit1.github.io/english-apps-lab/parcel-patrol/": ["Parcel Patrol · Willow Town","Read location clues and deliver parcels on a town map. A1–A2: next to, between, opposite and on the corner."],
   "https://apokrit1.github.io/english-apps-lab/market-basket/": ["Market Basket","Study 12 foods with illustrated flashcards and audio, then match shopping lists to unlabelled product pictures. A1–A2: a/an/some."],
   "https://apokrit1.github.io/english-apps-lab/grade-6-unit-1-blogger/": ["Our Multicultural Class · Grade 6 Unit 1","Read and listen to reports about Ukraine, Albania and Georgia, then complete the geography tables."],
