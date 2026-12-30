@@ -8,7 +8,9 @@ apps.push(["Our Multicultural Class · ΣΤ΄ Unit 1",2,"Διάβασε και �
 apps.push(["Market Basket",5,"Μάθε 12 τρόφιμα με εικονογραφημένες κάρτες και ήχο. Διάβασε τις λίστες και διάλεξε προϊόντα χωρίς γραπτές ετικέτες. A1–A2: a/an/some.","https://apokrit1.github.io/english-apps-lab/market-basket/"]);
 apps.push(["Parcel Patrol · Willow Town",4,"Διάβασε στοιχεία τοποθεσίας και παράδωσε δέματα στον χάρτη της πόλης. A1–A2: next to, between, opposite, on the corner.","https://apokrit1.github.io/english-apps-lab/parcel-patrol/"]);
 apps.push(["Lost Property Office",5,"Άκου περιγραφές χαμένων αντικειμένων και αναγνώρισε χρώμα και σχέδιο. 16 αντικείμενα, 32 ηχογραφημένα μηνύματα, A1–A2.","https://apokrit1.github.io/english-apps-lab/lost-property/"]);
+apps.push(["Museum Day Planner",3,"Διάβασε τι θέλει να δει κάθε ομάδα και οργάνωσε την επίσκεψη με βάση το ωράριο. A1–A2, 16 αποστολές, πολλαπλές έγκυρες λύσεις.","https://apokrit1.github.io/english-apps-lab/museum-day/"]);
 const english = {
+  "https://apokrit1.github.io/english-apps-lab/museum-day/": ["Museum Day Planner","Read museum visitors’ requests and build a feasible timetable. A1–A2, 16 missions with valid alternative schedules."],
   "https://apokrit1.github.io/english-apps-lab/lost-property/": ["Lost Property Office","Listen to lost-property messages and match both the colour and the mark. 16 objects, 32 recorded messages, A1–A2."],
   "https://apokrit1.github.io/english-apps-lab/parcel-patrol/": ["Parcel Patrol · Willow Town","Read location clues and deliver parcels on a town map. A1–A2: next to, between, opposite and on the corner."],
   "https://apokrit1.github.io/english-apps-lab/market-basket/": ["Market Basket","Study 12 foods with illustrated flashcards and audio, then match shopping lists to unlabelled product pictures. A1–A2: a/an/some."],

@@ -1,0 +1,51 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const getEvent=id=>EVENTS.find(e=>e.id===id);
+const fmt=slot=>{let m=9*60+30*slot;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const evtName=e=>EXHIBITS[e.type].name;
+const sorted=events=>[...events].sort((a,b)=>a.slot-b.slot);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function evaluate(m,selected){
+ const e=sorted(selected);if(e.length!==m.order.length)return {ok:false,reason:'Choose exactly '+m.order.length+' activities.'};
+ if(new Set(e.map(x=>x.slot)).size!==e.length)return {ok:false,reason:'Two activities happen at the same time. Choose different times.'};
+ if(!m.order.every(type=>e.some(x=>x.type===type))){let need=m.order.find(type=>!e.some(x=>x.type===type));return {ok:false,reason:'Your plan is missing '+EXHIBITS[need].name+'. Read the request again.'}}
+ if(e.some((v,i)=>v.type!==m.order[i]))return {ok:false,reason:'The activities are not in the requested order. Check which comes first, next and last.'};
+ for(const r of m.rules){
+  if(r.op==='eq'&&e[r.i].slot!==r.slot)return {ok:false,reason:evtName(e[r.i])+' needs to start at '+fmt(r.slot)+'.'};
+  if(r.op==='lt'&&e[r.i].slot>=r.slot)return {ok:false,reason:evtName(e[r.i])+' needs to start before '+fmt(r.slot)+'.'};
+  if(r.op==='gte'&&e[r.i].slot<r.slot)return {ok:false,reason:evtName(e[r.i])+' cannot start before '+fmt(r.slot)+'.'};
+  if(r.op==='end'&&e.at(-1).slot+1>r.slot)return {ok:false,reason:'The last activity ends too late. Finish by '+fmt(r.slot)+'.'};
+  if(r.op==='gap'&&e[r.j].slot-e[r.i].slot-1<r.slot)return {ok:false,reason:'Leave at least '+(r.slot*30)+' minutes free between '+evtName(e[r.i])+' and '+evtName(e[r.j])+'.'};
+ }
+ return {ok:true};
+}
+function solutions(m){let out=[];function dfs(prefix,idx){if(prefix.length===m.order.length){if(evaluate(m,prefix).ok)out.push(sorted(prefix));return}for(let i=idx;i<EVENTS.length;i++)dfs([...prefix,EVENTS[i]],i+1)}dfs([],0);return out;}
+const img=type=>{const i=document.createElement('img');i.src='assets/images/'+type+'.svg';i.alt='';i.style.setProperty('--tint',EXHIBITS[type].color);return i};
+let current=DEMO,level='A1',round=-1,missions=[],chosen=[],records=[],checks=0,assisted=false,done=false;
+const player=new Audio();let playId=0;
+function stop(){playId++;player.pause();player.removeAttribute('src');player.load();}
+function screen(name){for(const id of ['home','studyView','game','finish'])$(id).hidden=id!==name;}
+function home(){stop();screen('home');$('startA1').focus()}
+function start(l){level=l;round=-1;missions=shuffle(MISSIONS.filter(m=>m.level===l)).slice(0,6);records=[];screen('game');load()}
+function load(){stop();current=round===-1?DEMO:missions[round];chosen=[];checks=0;assisted=false;done=false;$('roundLabel').textContent=round===-1?'Demo · not scored':'Visit '+(round+1)+' / '+missions.length;$('levelTag').textContent=round===-1?'DEMO':level+' · '+current.order.length+' activities';$('groupName').textContent=current.name;$('requestText').textContent=current.text;$('audioStatus').textContent='';$('listen').textContent='▶ Listen (support)';$('listen').disabled=false;$('hint').disabled=false;$('hintText').hidden=true;$('next').hidden=true;$('check').hidden=false;$('clear').hidden=false;$('progress').replaceChildren();for(let i=0;i<missions.length;i++){let d=document.createElement('span');d.className='dot'+(i<round?' done':i===round?' now':'');$('progress').append(d)}score();feedback('Read the request, then add activities.');renderSchedule();renderPlan();$('requestText').setAttribute('tabindex','-1');$('requestText').focus();}
+function score(){$('counter').textContent='First check: '+records.filter(r=>r.independent).length}
+function feedback(t,kind=''){$('feedback').className='feedback'+(kind?' '+kind:'');$('feedback').textContent=t;}
+function renderSchedule(){$('schedule').replaceChildren();SLOTS.forEach((types,slot)=>{const row=document.createElement('div');row.className='time-row';const time=document.createElement('div');time.className='time-cell';let small=document.createElement('small');small.textContent='to '+fmt(slot+1);time.append(fmt(slot),small);row.append(time);
+ types.forEach(type=>{const id=type+slot,b=document.createElement('button');b.type='button';b.className='event';b.dataset.event=id;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',EXHIBITS[type].name+', '+fmt(slot)+' to '+fmt(slot+1));let label=document.createElement('span');label.className='label';label.textContent=EXHIBITS[type].name;let plus=document.createElement('span');plus.className='plus';plus.setAttribute('aria-hidden','true');plus.textContent='+';b.append(img(type),label,plus);b.onclick=()=>toggle(id);row.append(b)});$('schedule').append(row)})}
+function syncSchedule(){document.querySelectorAll('.event').forEach(b=>{let yes=chosen.some(x=>x.id===b.dataset.event);b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',String(yes));b.lastElementChild.textContent=yes?'✓':'+';b.disabled=done})}
+function renderPlan(){let ordered=sorted(chosen);$('selectedCount').textContent=ordered.length+' / '+current.order.length;$('planList').replaceChildren();ordered.forEach(e=>{let li=document.createElement('li'),text=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small'),remove=document.createElement('button');b.textContent=evtName(e);sm.textContent=fmt(e.slot)+'–'+fmt(e.slot+1);text.append(b,sm);remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+evtName(e)+' at '+fmt(e.slot));remove.disabled=done;remove.onclick=()=>{toggle(e.id);document.querySelector('[data-event="'+e.id+'"]').focus()};li.append(img(e.type),text,remove);$('planList').append(li)});for(let n=ordered.length;n<current.order.length;n++){let li=document.createElement('li');li.className='empty';li.textContent='Activity '+(n+1)+' · choose a session';$('planList').append(li)}$('check').disabled=done||ordered.length!==current.order.length;$('clear').disabled=done||!ordered.length;syncSchedule()}
+function toggle(id){if(done)return;let e=getEvent(id);if(chosen.some(x=>x.id===id)){chosen=chosen.filter(x=>x.id!==id);feedback('Session removed.');}
+ else if(chosen.some(x=>x.slot===e.slot)){feedback('These two sessions overlap. Remove the other activity at '+fmt(e.slot)+' first.','wrong');return}
+ else if(chosen.length>=current.order.length){feedback('Your pass is full. Remove one activity before adding another.','wrong');return}
+ else {chosen.push(e);feedback(chosen.length===current.order.length?'Your plan is ready to check.':'Session added. Choose the next one.')}
+ renderPlan();
+}
+$('clear').onclick=()=>{if(!done){chosen=[];feedback('Visit plan cleared.');renderPlan()}};
+$('check').onclick=()=>{if(done||chosen.length!==current.order.length)return;checks++;let result=evaluate(current,chosen);if(!result.ok){feedback(result.reason+' Try again.','wrong');return;}done=true;const independent=checks===1&&!assisted;if(round>=0)records.push({mission:current,chosen:sorted(chosen),independent,checks,assisted});score();feedback(round===-1?'Great! The practice pass is valid. The demo does not count.':independent?'Pass approved! First independent check.':'Pass approved! You fixed the plan.','correct');$('check').hidden=true;$('clear').hidden=true;$('listen').disabled=true;$('hint').disabled=true;$('next').hidden=false;$('next').textContent=round===-1?'Start the missions →':round===missions.length-1?'See results →':'Next group →';renderPlan();$('next').focus();}
+$('next').onclick=()=>{if(!done)return;round++;if(round===missions.length)finish();else load()};
+$('hint').onclick=()=>{if(done)return;assisted=true;$('hintText').hidden=false;$('hintText').textContent='Find the activities in this order: '+current.order.map(k=>EXHIBITS[k].name).join(' → ')+'. Then use the time clues in the request. / Έλεγξε πρώτα τη σειρά και μετά τις ώρες.'};
+$('listen').onclick=async()=>{if(done)return;assisted=true;const id=++playId;player.pause();player.src='assets/audio/'+current.id+'.mp3';$('audioStatus').textContent='Playing…';$('listen').textContent='▶ Replay (support)';player.onerror=()=>{if(id===playId)$('audioStatus').textContent='Audio could not play. Read the request instead.'};player.onended=()=>{if(id===playId)$('audioStatus').textContent='Replay any time.'};try{await player.play()}catch(e){if(id===playId)$('audioStatus').textContent='Audio could not play. Read the request instead.'}};
+function finish(){stop();screen('finish');$('metrics').replaceChildren();for(const [v,l] of [[records.filter(r=>r.independent).length+'/'+records.length,'First independent checks'],[records.length+'/'+missions.length,'Valid plans'],[records.filter(r=>!r.independent).length,'Visits to review']]){let box=document.createElement('div'),b=document.createElement('b');box.className='metric';b.textContent=v;box.append(b,l);$('metrics').append(box)}
+ $('review').replaceChildren();let tricky=records.filter(r=>!r.independent);if(!tricky.length)$('review').textContent='All requests completed independently on the first check.';tricky.forEach(r=>{let article=document.createElement('article'),p=document.createElement('p'),s=document.createElement('p');article.className='review-item';p.textContent=r.mission.text;s.className='small';s.textContent='Your valid plan: '+r.chosen.map(e=>fmt(e.slot)+' '+evtName(e)).join(' → ');article.append(p,s);$('review').append(article)});$('again').focus();}
+$('startA1').onclick=()=>start('A1');$('startA2').onclick=()=>start('A2');$('reset').onclick=home;$('again').onclick=home;$('backHome').onclick=home;$('study').onclick=()=>{screen('studyView');$('backHome').focus()};$('help').onclick=()=>$('helpDialog').showModal();$('closeHelp').onclick=()=>$('helpDialog').close();
+Object.entries(EXHIBITS).forEach(([type,x])=>{let tile=document.createElement('div');tile.className='poster-tile';tile.style.setProperty('--tint',x.color);tile.append(img(type),x.name);$('poster').append(tile);let study=document.createElement('article');study.style.setProperty('--tint',x.color);let small=document.createElement('small');small.textContent=x.gr;study.append(img(type),x.name,small);$('studyGrid').append(study)});
