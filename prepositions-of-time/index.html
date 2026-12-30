@@ -814,7 +814,7 @@ video {
 
     </style>
 
-</head>
+<style>.why-feedback{display:block;text-align:left;background:#fff9e9;border-left:4px solid #a36910;border-radius:8px;margin:12px 0;padding:12px;color:#403315;font-size:clamp(16px,1.3vw,20px);line-height:1.45}.why-feedback p{margin:5px 0}.why-feedback p[lang="el"]{font-size:.92em}</style></head>
 
 <body class="bg-blue-50 min-h-screen flex items-center justify-center p-4">
 
@@ -828,7 +828,7 @@ video {
 
             <h1 class="text-2xl sm:text-3xl font-bold text-center text-gray-800">Activity C</h1>
 
-            <p class="text-lg text-center text-blue-600 font-medium mb-6">Prepositions of Time Quiz</p>
+            <p class="text-lg text-center text-blue-600 font-medium mb-6">Prepositions of Time Quiz · British English</p>
 
             <!-- Progress Bar -->
 
@@ -868,7 +868,7 @@ video {
 
             <!-- Feedback -->
 
-            <div id="feedback-container" class="mt-4 text-center min-h-[2.5rem] flex items-center justify-center">
+            <div id="feedback-container" role="status" aria-live="polite" class="mt-4 text-center min-h-[2.5rem]">
 
                 <!-- Feedback message will be injected here -->
 
@@ -921,38 +921,102 @@ video {
         // Questions based on the uploaded image "Activity C"
 
         const questions = [
-
-            { phrase: "Sunday", answer: "on" },
-
-            { phrase: "the morning", answer: "in" },
-
-            { phrase: "Weekdays", answer: "on" },
-
-            { phrase: "Easter", answer: "at" },
-
-            { phrase: "May 15th", answer: "on" },
-
-            { phrase: "the evening", answer: "in" },
-
-            { phrase: "2015", answer: "in" },
-
-            { phrase: "night", answer: "at" },
-
-            { phrase: "winter", answer: "in" },
-
-            { phrase: "autumn", answer: "in" },
-
-            { phrase: "September", answer: "in" },
-
-            { phrase: "6:00 o'clock", answer: "at" },
-
-            { phrase: "his birthday", answer: "on" },
-
-            { phrase: "the weekend", answer: "at" }, // 'on' is also used (BrE), but 'at' is common (AmE) and taught.
-
-            { phrase: "Christmas Day", answer: "on" } // 'on' for the specific day, 'at' for the season.
-
-        ];
+    {
+        "phrase": "Sunday",
+        "answer": "on",
+        "why": "Use on with days of the week: on Sunday.",
+        "el": "Χρησιμοποιούμε on με ημέρες της εβδομάδας: on Sunday."
+    },
+    {
+        "phrase": "the morning",
+        "answer": "in",
+        "why": "Use in with parts of the day: in the morning. Compare at night.",
+        "el": "Χρησιμοποιούμε in για μέρη της ημέρας: in the morning. Εξαίρεση: at night."
+    },
+    {
+        "phrase": "weekdays",
+        "answer": "on",
+        "why": "Use on with days, including weekdays: on weekdays.",
+        "el": "Χρησιμοποιούμε on με ημέρες: on weekdays."
+    },
+    {
+        "phrase": "Easter",
+        "answer": "at",
+        "why": "Use at for the Easter holiday period; on for a specific day, e.g. on Easter Sunday.",
+        "el": "Για την περίοδο του Πάσχα χρησιμοποιούμε at Easter· για συγκεκριμένη ημέρα on Easter Sunday.",
+        "context": "holiday period"
+    },
+    {
+        "phrase": "May 15th",
+        "answer": "on",
+        "why": "Use on with a specific date: on May 15th.",
+        "el": "Χρησιμοποιούμε on με συγκεκριμένες ημερομηνίες: on May 15th."
+    },
+    {
+        "phrase": "the evening",
+        "answer": "in",
+        "why": "Use in with parts of the day: in the evening.",
+        "el": "Χρησιμοποιούμε in για μέρη της ημέρας: in the evening."
+    },
+    {
+        "phrase": "2015",
+        "answer": "in",
+        "why": "Use in with years: in 2015.",
+        "el": "Χρησιμοποιούμε in με έτη: in 2015."
+    },
+    {
+        "phrase": "night",
+        "answer": "at",
+        "why": "At night is a fixed expression. Compare in the evening.",
+        "el": "Το at night είναι καθιερωμένη έκφραση. Σύγκρινε: in the evening."
+    },
+    {
+        "phrase": "winter",
+        "answer": "in",
+        "why": "Use in with seasons: in winter.",
+        "el": "Χρησιμοποιούμε in με εποχές: in winter."
+    },
+    {
+        "phrase": "autumn",
+        "answer": "in",
+        "why": "Use in with seasons: in autumn.",
+        "el": "Χρησιμοποιούμε in με εποχές: in autumn."
+    },
+    {
+        "phrase": "September",
+        "answer": "in",
+        "why": "Use in with months: in September.",
+        "el": "Χρησιμοποιούμε in με μήνες: in September."
+    },
+    {
+        "phrase": "six o’clock",
+        "answer": "at",
+        "why": "Use at with times on the clock: at six o’clock.",
+        "el": "Χρησιμοποιούμε at με συγκεκριμένη ώρα: at six o’clock."
+    },
+    {
+        "phrase": "his birthday",
+        "answer": "on",
+        "why": "Use on for a specific day or occasion: on his birthday.",
+        "el": "Χρησιμοποιούμε on με συγκεκριμένες ημέρες: on his birthday."
+    },
+    {
+        "phrase": "the weekend",
+        "answer": "at",
+        "why": "In British English: at the weekend. In American English: on the weekend. Both are accepted here.",
+        "el": "Στα βρετανικά Αγγλικά: at the weekend. Στα αμερικανικά: on the weekend. Και τα δύο γίνονται δεκτά.",
+        "accepted": [
+            "at",
+            "on"
+        ]
+    },
+    {
+        "phrase": "Christmas Day",
+        "answer": "on",
+        "why": "Use on for Christmas Day, a specific day; at Christmas for the holiday period.",
+        "el": "Χρησιμοποιούμε on Christmas Day για τη συγκεκριμένη ημέρα και at Christmas για την περίοδο."
+    }
+];
 
         // --- STATE ---
 
@@ -1060,7 +1124,7 @@ video {
 
                 // Update UI elements
 
-                phraseText.textContent = currentQuestion.phrase;
+                phraseText.textContent = currentQuestion.phrase + (currentQuestion.context ? ' (' + currentQuestion.context + ')' : '');
 
                 questionCounter.textContent = `Question ${currentQuestionIndex + 1} / ${questionsShuffled.length}`;
 
@@ -1106,13 +1170,18 @@ video {
 
          */
 
+        function whyMarkup(q) { return '<div class="why-feedback"><strong>Why? · Γιατί;</strong><p>'+q.why+'</p><p lang="el">'+q.el+'</p></div>'; }
+
         function handleOptionClick(e) {
 
             const selectedBtn = e.target;
 
-            const selectedAnswer = selectedBtn.textContent;
+            if (selectedBtn.disabled) return;
+            const selectedAnswer = selectedBtn.textContent.trim();
 
-            const correctAnswer = questionsShuffled[currentQuestionIndex].answer;
+            const question = questionsShuffled[currentQuestionIndex];
+            const correctAnswer = question.answer;
+            const isCorrect = (question.accepted || [correctAnswer]).includes(selectedAnswer);
 
             // Disable all buttons
 
@@ -1126,19 +1195,19 @@ video {
 
                 selected: selectedAnswer,
 
-                correct: correctAnswer
+                correct: correctAnswer, isCorrect, why: question.why, el: question.el
 
             });
 
             // Check answer and provide feedback
 
-            if (selectedAnswer === correctAnswer) {
+            if (isCorrect) {
 
                 score++;
 
                 selectedBtn.classList.add('correct');
 
-                feedbackContainer.innerHTML = `<p class="text-xl font-semibold text-green-600">Correct!</p>`;
+                feedbackContainer.innerHTML = `<p class="text-xl font-semibold text-green-600">Correct!</p>${question.accepted ? whyMarkup(question) : ""}`;
 
             } else {
 
@@ -1156,7 +1225,7 @@ video {
 
                 });
 
-                feedbackContainer.innerHTML = `<p class="text-xl font-semibold text-red-600">Incorrect. The answer is "${correctAnswer}".</p>`;
+                feedbackContainer.innerHTML = `<p class="text-xl font-semibold text-red-600">Not quite. The answer is <strong>${correctAnswer} ${question.phrase}</strong>.</p>${whyMarkup(question)}`;
 
             }
 
@@ -1208,13 +1277,13 @@ video {
 
                 let icon;
 
-                if (answer.selected === answer.correct) {
+                if (answer.isCorrect) {
 
                     li.classList.add('bg-green-50');
 
                     icon = `<svg class="w-5 h-5 text-green-600 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
 
-                    li.innerHTML = `${icon} <span class="text-gray-700"><strong class="text-green-700">${answer.correct}</strong> ${answer.phrase}</span>`;
+                    li.innerHTML = `${icon} <span class="text-gray-700"><strong class="text-green-700">${answer.selected}</strong> ${answer.phrase}</span>`;
 
                 } else {
 
@@ -1222,7 +1291,7 @@ video {
 
                     icon = `<svg class="w-5 h-5 text-red-600 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
 
-                    li.innerHTML = `${icon} <span class="text-gray-700"><span class="line-through text-red-700">${answer.selected}</span> <strong class="text-green-700">(${answer.correct})</strong> ${answer.phrase}</span>`;
+                    li.innerHTML = `${icon} <div class="text-gray-700"><span class="line-through text-red-700">${answer.selected}</span> <strong class="text-green-700">(${answer.correct})</strong> ${answer.phrase}${whyMarkup(answer)}</div>`;
 
                 }
 

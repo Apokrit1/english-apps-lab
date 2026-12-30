@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>English Verb Master - Learn Irregular Verbs</title>
-</head>
+<style>.evm-why{background:#fffaf0;color:#332c1b;border-left:4px solid #a36910;text-align:left;border-radius:10px;padding:12px;margin-top:12px;line-height:1.45;font-weight:500}.evm-why p{margin:6px 0}.evm-why p[lang="el"]{font-size:.92em}.evm-why-next{margin:16px auto 0;padding:12px 24px;min-height:44px;background:#4b4f9b;color:#fff;border:0;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}.evm-why-next:focus-visible{outline:4px solid #111;outline-offset:3px}</style></head>
 <body>
     <!-- 
         BLOGGER INSTRUCTIONS:
@@ -452,7 +452,8 @@
                             <div class="evm-quiz-verb-info" id="evm-simple-past-verb-info">Verb: go (irregular)</div>
                         </div>
                         <div class="evm-quiz-options" id="evm-simple-past-options"></div>
-                        <div id="evm-simple-past-feedback" style="display:none;" class="evm-quiz-feedback"></div>
+                        <div id="evm-simple-past-feedback" role="status" aria-live="polite" style="display:none;" class="evm-quiz-feedback"></div>
+                        <button id="evm-simple-past-next" class="evm-why-next" style="display:none" type="button">Next question →</button>
                     </div>
                     <div id="evm-simple-past-summary" style="display:none;" class="evm-game-summary">
                         <h2 class="evm-summary-title">🏆 Quiz Complete!</h2>
@@ -483,7 +484,8 @@
                             <div class="evm-quiz-verb-info" id="evm-present-perfect-verb-info">Verb: do (irregular)</div>
                         </div>
                         <div class="evm-quiz-options" id="evm-present-perfect-options"></div>
-                        <div id="evm-present-perfect-feedback" style="display:none;" class="evm-quiz-feedback"></div>
+                        <div id="evm-present-perfect-feedback" role="status" aria-live="polite" style="display:none;" class="evm-quiz-feedback"></div>
+                        <button id="evm-present-perfect-next" class="evm-why-next" style="display:none" type="button">Next question →</button>
                     </div>
                     <div id="evm-present-perfect-summary" style="display:none;" class="evm-game-summary">
                         <h2 class="evm-summary-title">🏆 Quiz Complete!</h2>
@@ -516,7 +518,7 @@
         const verbData = [
             { base: 'go', simplePast: 'went', pastParticiple: 'gone', type: 'irregular',
               simplePastSentences: ["Yesterday, I _____ to school.", "She _____ to the store last night.", "They _____ to Paris last summer."],
-              presentPerfectSentences: ["I have _____ to London twice.", "She has _____ home already.", "They have _____ to the movies."] },
+              presentPerfectSentences: ["I have _____ to London for the weekend.", "She has _____ home already.", "They have _____ to the movies."] },
             { base: 'come', simplePast: 'came', pastParticiple: 'come', type: 'irregular',
               simplePastSentences: ["He _____ to my house yesterday.", "She _____ home late last night.", "They _____ to the party together."],
               presentPerfectSentences: ["She has _____ back from vacation.", "They have _____ to visit us.", "He has _____ home early today."] },
@@ -545,7 +547,7 @@
               simplePastSentences: ["I _____ a new phone yesterday.", "She _____ lost in the city.", "They _____ married last year."],
               presentPerfectSentences: ["I have _____ better at tennis.", "She has _____ a promotion.", "They have _____ used to the new house."] },
             { base: 'know', simplePast: 'knew', pastParticiple: 'known', type: 'irregular',
-              simplePastSentences: ["I _____ the answer to the question.", "She _____ about the surprise party.", "They _____ each other since childhood."],
+              simplePastSentences: ["I _____ the answer to the question.", "She _____ about the surprise party.", "They _____ each other when they were children."],
               presentPerfectSentences: ["I have _____ him for ten years.", "She has always _____ the truth.", "They have never _____ failure."] },
             { base: 'think', simplePast: 'thought', pastParticiple: 'thought', type: 'irregular',
               simplePastSentences: ["I _____ about you all day.", "She _____ it was a good idea.", "They _____ carefully before deciding."],
@@ -569,7 +571,7 @@
               simplePastSentences: ["He _____ to the manager.", "She _____ softly on the phone.", "They _____ about their plans."],
               presentPerfectSentences: ["I have _____ to him about it.", "She has _____ at many conferences.", "They have never _____ English before."] },
             { base: 'read', simplePast: 'read', pastParticiple: 'read', type: 'irregular',
-              simplePastSentences: ["I _____ an interesting book last week.", "She _____ the newspaper every morning.", "They _____ the instructions carefully."],
+              simplePastSentences: ["I _____ an interesting book last week.", "She _____ the newspaper every morning last summer.", "They _____ the instructions carefully."],
               presentPerfectSentences: ["I have _____ all the Harry Potter books.", "She has already _____ that article.", "They have never _____ anything like it."] },
             { base: 'eat', simplePast: 'ate', pastParticiple: 'eaten', type: 'irregular',
               simplePastSentences: ["I _____ pizza for dinner.", "She _____ breakfast at 7 AM.", "They _____ all the cookies."],
@@ -588,7 +590,7 @@
               presentPerfectSentences: ["I have never _____ anything online.", "She has _____ a new dress.", "They have _____ tickets for the show."] },
             { base: 'sell', simplePast: 'sold', pastParticiple: 'sold', type: 'irregular',
               simplePastSentences: ["He _____ his old car.", "She _____ her paintings at the gallery.", "They _____ their house quickly."],
-              presentPerfectSentences: ["I have never _____ anything.", "She has _____ millions of records.", "They have _____ out all tickets."] },
+              presentPerfectSentences: ["I have never _____ anything.", "She has _____ millions of records.", "They have _____ all the tickets."] },
             { base: 'teach', simplePast: 'taught', pastParticiple: 'taught', type: 'irregular',
               simplePastSentences: ["She _____ English for 10 years.", "He _____ me how to swim.", "They _____ at the university."],
               presentPerfectSentences: ["I have _____ many students.", "She has never _____ children before.", "They have _____ us a lot."] },
@@ -948,8 +950,51 @@
                 optionsContainer.appendChild(button);
             });
             document.getElementById('evm-simple-past-feedback').style.display = 'none';
+            document.getElementById('evm-simple-past-next').style.display='none';
         }
 
+        function verbWhy(question, selected, perfect) {
+            const v=question.verb, correct=question.correctAnswer;
+            const form=perfect?'past participle':'past simple form';
+            const opening=perfect ? 'After have or has, use the past participle.' : 'For the Simple Past, use the past form of the verb.';
+            const openingEl=perfect ? 'Μετά τα have / has χρησιμοποιούμε την τρίτη μορφή του ρήματος.' : 'Στον Simple Past χρησιμοποιούμε τη δεύτερη μορφή του ρήματος.';
+            let rule,el;
+            if(v.type==='irregular'){
+                rule='This verb is irregular: '+v.base+' → '+v.simplePast+' → '+v.pastParticiple+'.';
+                el='Το ρήμα είναι ανώμαλο: '+v.base+' → '+v.simplePast+' → '+v.pastParticiple+'.';
+            }else if(v.base.endsWith('e')){
+                rule='This verb ends in e, so add -d: '+v.base+' → '+correct+'.';
+                el='Το ρήμα τελειώνει σε e, οπότε προσθέτουμε -d: '+v.base+' → '+correct+'.';
+            }else if(/[^aeiou]y$/.test(v.base)){
+                rule='After a consonant, change final y to i and add -ed: '+v.base+' → '+correct+'.';
+                el='Μετά από σύμφωνο, το τελικό y γίνεται i και προσθέτουμε -ed: '+v.base+' → '+correct+'.';
+            }else{
+                rule='This regular verb adds -ed: '+v.base+' → '+correct+'.';
+                el='Στο ομαλό ρήμα προσθέτουμε -ed: '+v.base+' → '+correct+'.';
+            }
+            if(selected===v.base && selected!==correct) {
+                rule+=' “'+selected+'” is the base form.'; el+=' Το «'+selected+'» είναι η βασική μορφή.';
+            } else if(perfect && selected===v.simplePast && selected!==correct) {
+                rule+=' “'+selected+'” is the simple past, not the past participle.'; el+=' Το «'+selected+'» είναι η δεύτερη, όχι η τρίτη μορφή.';
+            } else if(!perfect && selected===v.pastParticiple && selected!==correct) {
+                rule+=' “'+selected+'” is the past participle, not the past simple.'; el+=' Το «'+selected+'» είναι η τρίτη, όχι η δεύτερη μορφή.';
+            }
+            return {en:opening+' '+rule,el:openingEl+' '+el};
+        }
+        function showVerbWhy(feedback,question,selected,perfect) {
+            const why=verbWhy(question,selected,perfect);
+            const box=document.createElement('div');box.className='evm-why';
+            const head=document.createElement('strong');head.textContent='Why? · Γιατί;';
+            const en=document.createElement('p');en.textContent=why.en;
+            const el=document.createElement('p');el.lang='el';el.textContent=why.el;
+            box.append(head,en,el);feedback.append(box);
+        }
+        function nextVerbQuestion(slug,state,show) {
+            const next=document.getElementById('evm-'+slug+'-next');
+            next.style.display='block';
+            next.onclick=()=>{if(!state.answered)return;next.onclick=null;state.currentIndex++;show();};
+            next.focus();
+        }
         function selectSimplePastOption(selected, button) {
             if (simplePastState.answered) return;
             simplePastState.answered = true;
@@ -970,9 +1015,10 @@
             } else {
                 simplePastState.streak = 0; resetStreak(); createParticle('❌');
                 feedback.className = 'evm-quiz-feedback incorrect';
-                feedback.textContent = '❌ Incorrect. The answer is: ' + question.correctAnswer;
+                feedback.textContent = 'Not quite. The answer is: ' + question.correctAnswer;
+                showVerbWhy(feedback,question,selected,false);
             }
-            setTimeout(() => { simplePastState.currentIndex++; showCurrentSimplePastQuestion(); }, 1500);
+            nextVerbQuestion('simple-past',simplePastState,showCurrentSimplePastQuestion);
         }
 
         function endSimplePast() {
@@ -1022,6 +1068,7 @@
                 optionsContainer.appendChild(button);
             });
             document.getElementById('evm-present-perfect-feedback').style.display = 'none';
+            document.getElementById('evm-present-perfect-next').style.display='none';
         }
 
         function selectPresentPerfectOption(selected, button) {
@@ -1044,9 +1091,10 @@
             } else {
                 presentPerfectState.streak = 0; resetStreak(); createParticle('❌');
                 feedback.className = 'evm-quiz-feedback incorrect';
-                feedback.textContent = '❌ Incorrect. The answer is: ' + question.correctAnswer;
+                feedback.textContent = 'Not quite. The answer is: ' + question.correctAnswer;
+                showVerbWhy(feedback,question,selected,true);
             }
-            setTimeout(() => { presentPerfectState.currentIndex++; showCurrentPresentPerfectQuestion(); }, 1500);
+            nextVerbQuestion('present-perfect',presentPerfectState,showCurrentPresentPerfectQuestion);
         }
 
         function endPresentPerfect() {
