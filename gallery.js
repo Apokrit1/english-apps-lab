@@ -9,7 +9,9 @@ apps.push(["Market Basket",5,"Μάθε 24 τρόφιμα με εικονογρα
 apps.push(["Parcel Patrol · Willow Town",4,"Διάβασε στοιχεία τοποθεσίας και παράδωσε δέματα στον χάρτη της πόλης. A1–A2: next to, between, opposite, on the corner.","https://apokrit1.github.io/english-apps-lab/parcel-patrol/"]);
 apps.push(["Lost Property Office",5,"Άκου περιγραφές χαμένων αντικειμένων και αναγνώρισε χρώμα και σχέδιο. 16 αντικείμενα, 32 ηχογραφημένα μηνύματα, A1–A2.","https://apokrit1.github.io/english-apps-lab/lost-property/"]);
 apps.push(["Museum Day Planner",3,"Διάβασε τι θέλει να δει κάθε ομάδα και οργάνωσε την επίσκεψη με βάση το ωράριο. A1–A2, 16 αποστολές, πολλαπλές έγκυρες λύσεις.","https://apokrit1.github.io/english-apps-lab/museum-day/"]);
+apps.push(["Travel Desk · Compare & Choose",4,"Διάβασε ταξιδιωτικές απαιτήσεις, διάλεξε εισιτήριο και ολοκλήρωσε σύγκριση τιμής ή διάρκειας. A1–A2, 16 αποστολές, δίγλωσσο Why?.","https://apokrit1.github.io/english-apps-lab/travel-desk/"]);
 const english = {
+  "https://apokrit1.github.io/english-apps-lab/travel-desk/": ["Travel Desk · Compare & Choose","Read a traveller’s request, recommend a ticket and complete a comparison of price or journey time. A1–A2, 16 missions with bilingual explanations."],
   "https://apokrit1.github.io/english-apps-lab/museum-day/": ["Museum Day Planner","Read museum visitors’ requests and build a feasible timetable. A1–A2, 16 missions with valid alternative schedules."],
   "https://apokrit1.github.io/english-apps-lab/lost-property/": ["Lost Property Office","Listen to lost-property messages and match both the colour and the mark. 16 objects, 32 recorded messages, A1–A2."],
   "https://apokrit1.github.io/english-apps-lab/parcel-patrol/": ["Parcel Patrol · Willow Town","Read location clues and deliver parcels on a town map. A1–A2: next to, between, opposite and on the corner."],

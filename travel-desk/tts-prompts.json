@@ -1,0 +1,86 @@
+[
+  [
+    "demo",
+    "Hello! I want to go to Coral Bay. Find me a journey that is cheaper than the ferry."
+  ],
+  [
+    "a01",
+    "Hello! I want to go to Coral Bay. Find me a journey that is cheaper than the train."
+  ],
+  [
+    "a02",
+    "Hello! I want to go to Coral Bay. Find me a journey that is faster than the ferry."
+  ],
+  [
+    "a03",
+    "Hello! I want to go to Harbour Town. Find me a journey that is cheaper than the ferry."
+  ],
+  [
+    "a04",
+    "I want a long, relaxing journey to Harbour Town. Show me a journey that is slower than the train."
+  ],
+  [
+    "a05",
+    "Hello! I want to go to Pine Island. Find me a journey that is faster than the train."
+  ],
+  [
+    "a06",
+    "I am comparing fares for a school project. For Pine Island, find a journey that is more expensive than the bus."
+  ],
+  [
+    "a07",
+    "Hello! I want to go to Sunset City. Find me a journey that is faster than the ferry."
+  ],
+  [
+    "a08",
+    "Hello! I want to go to Sunset City. Find me a journey that is cheaper than the ferry."
+  ],
+  [
+    "b01",
+    "Hello! I want to go to Coral Bay. Find me a journey that is cheaper than the train and faster than the bus."
+  ],
+  [
+    "b02",
+    "Hello! I want to go to Coral Bay. Find me a journey that is faster than the bus and cheaper than the plane."
+  ],
+  [
+    "b03",
+    "Hello! I want to go to Harbour Town. Find me a journey that is faster than the ferry and cheaper than the train."
+  ],
+  [
+    "b04",
+    "I am comparing fares for a school project. For Harbour Town, find a journey that is more expensive than the ferry and faster than the bus."
+  ],
+  [
+    "b05",
+    "Hello! I want to go to Pine Island. Find me a journey that is cheaper than the train and faster than the bus."
+  ],
+  [
+    "b06",
+    "Hello! I want to go to Pine Island. Find me a journey that is faster than the train and cheaper than the plane."
+  ],
+  [
+    "b07",
+    "Hello! I want to go to Sunset City. Find me a journey that is cheaper than the train and faster than the bus."
+  ],
+  [
+    "b08",
+    "I am comparing fares for a school project. For Sunset City, find a journey that is faster than the ferry and more expensive than the train."
+  ],
+  [
+    "word0",
+    "cheaper"
+  ],
+  [
+    "word1",
+    "more expensive"
+  ],
+  [
+    "word2",
+    "faster"
+  ],
+  [
+    "word3",
+    "slower"
+  ]
+]
