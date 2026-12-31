@@ -16,7 +16,7 @@ class E{
  constructor(tag='div',id=''){this.tag=tag;this.id=id;this.children=[];this.dataset={};this.style={};this.hidden=false;this.disabled=false;this.attrs={};this.textContent='';this.className=''}
  append(...e){this.children.push(...e)}replaceChildren(...e){this.children=[...e]}setAttribute(k,v){this.attrs[k]=String(v)}querySelector(){return this.children[0]||null}focus(){}scrollIntoView(){}
 }
-function setup(){let els=new Map;let get=id=>els.get(id)||els.set(id,new E('div',id)).get(id);get('help').hidden=true;let document={getElementById:get,createElement:t=>new E(t)};class Audio{constructor(src){assert(fs.existsSync(src),src);this.src=src}pause(){}play(){return Promise.resolve()}}
+function setup(){let els=new Map;let get=id=>els.get(id)||els.set(id,new E('div',id)).get(id);get('help').hidden=true;get('audioPlayer').pause=()=>{};get('audioPlayer').play=()=>{assert(fs.existsSync(get('audioPlayer').src));return Promise.resolve()};let document={getElementById:get,createElement:t=>new E(t)};class Audio{constructor(src){assert(fs.existsSync(src),src);this.src=src}pause(){}play(){return Promise.resolve()}}
  let c=vm.createContext({document,window:{scrollTo(){}},Audio,TravelData:D,console});vm.runInContext(fs.readFileSync('game.js','utf8'),c);return get}
 let get=setup();get('demoBtn').onclick();assert.equal(get('customer').textContent,'Ellie');let select=id=>get('tickets').children.find(b=>b.dataset.mode===id).onclick();let choose=w=>get('proofOptions').children.find(b=>b.dataset.word===w).onclick();
 select('plane');get('checkTicket').onclick();assert(!get('feedback').hidden&&get('feedback').children[0].textContent.includes('Why'));
