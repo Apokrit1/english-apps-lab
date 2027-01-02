@@ -1,0 +1,13 @@
+import asyncio,json,pathlib
+import edge_tts
+from edge_tts.network import SSL_CTX
+SSL_CTX.load_verify_locations(cafile='/etc/ssl/certs/ca-certificates.crt')
+p=pathlib.Path(__file__).parent
+sem=asyncio.Semaphore(3)
+async def render(row):
+ async with sem:
+  voice='en-GB-SoniaNeural' if row['guest'] in ('Mia','Zoe') else 'en-GB-RyanNeural'
+  await edge_tts.Communicate(row['script'],voice,rate='-8%').save(str(p/'assets/audio'/f"{row['id']}.mp3"))
+async def main():
+ await asyncio.gather(*(render(r) for r in json.loads((p/'content.json').read_text())))
+asyncio.run(main())
